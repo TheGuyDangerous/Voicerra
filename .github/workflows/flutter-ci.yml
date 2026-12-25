@@ -102,10 +102,65 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+  build-ios:
+    name: iOS build (unsigned)
+    # Xcode 27 image; there is no Apple certificate in CI, so nothing is signed.
+    runs-on: xcode-27
+    env:
+      BUILD_VERSION: 5.0.${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Select Xcode 27.3
+        run: sudo xcode-select -s /Applications/Xcode_27.3.app
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Get dependencies
+        run: flutter pub get --enforce-lockfile
+
+      - name: Build iOS app without code signing
+        run: >-
+          flutter build ios --release --no-codesign
+          --build-name "$BUILD_VERSION"
+          --build-number "$GITHUB_RUN_NUMBER"
+
+      - name: Package unsigned IPA
+        run: |
+          mkdir -p dist/Payload
+          cp -R build/ios/iphoneos/Runner.app dist/Payload/
+          cd dist
+          zip -qry "Voicerra-v${BUILD_VERSION}-ios-unsigned.ipa" Payload
+
+      - name: Check the bundle carries no Google Cloud key
+        run: |
+          app=dist/Payload/Runner.app
+          if find "$app" -iname 'cloud*.json' -o -iname '*service*account*.json' | grep .; then
+            echo "::error::A credentials file was bundled into the app"
+            exit 1
+          fi
+          # A key JSON stores its PEM with escaped newlines: "...KEY-----\nMII...".
+          if grep -rlaF 'PRIVATE KEY-----\nMII' "$app"; then
+            echo "::error::Service-account key material found in the app bundle"
+            exit 1
+          fi
+
+      - name: Upload unsigned IPA
+        uses: actions/upload-artifact@v7
+        with:
+          name: voicerra-ios-unsigned
+          path: dist/*.ipa
+          if-no-files-found: error
+          retention-days: 7
+
   release:
     name: Release APKs
     if: github.event_name == 'push' && github.ref == 'refs/heads/master'
-    needs: [actionlint, analyze-test, build-android]
+    needs: [actionlint, analyze-test, build-android, build-ios]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -137,12 +192,22 @@ jobs:
           --build-name "$RELEASE_VERSION"
           --build-number "$GITHUB_RUN_NUMBER"
 
+      - name: Download unsigned IPA
+        uses: actions/download-artifact@v8
+        with:
+          name: voicerra-ios-unsigned
+          path: dist
+
       - name: Publish GitHub release
         uses: ncipollo/release-action@v1
         with:
           tag: v${{ env.RELEASE_VERSION }}
           name: Voicerra v${{ env.RELEASE_VERSION }}
           commit: ${{ github.sha }}
-          artifacts: build/app/outputs/flutter-apk/app-*-release.apk
+          artifacts: build/app/outputs/flutter-apk/app-*-release.apk,dist/*.ipa
+          body: |
+            **Android:** install the APK for your phone's ABI (`arm64-v8a` for almost every current phone).
+
+            **iOS:** `Voicerra-v${{ env.RELEASE_VERSION }}-ios-unsigned.ipa` is **not signed** (CI has no Apple certificate). Re-sign it while installing, for example with Sideloadly or AltStore.
           generateReleaseNotes: true
           token: ${{ secrets.GITHUB_TOKEN }}
