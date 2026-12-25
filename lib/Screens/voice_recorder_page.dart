@@ -4,7 +4,6 @@ import 'package:auto_size_text/auto_size_text.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_vibrate/flutter_vibrate.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:loading_indicator/loading_indicator.dart';
@@ -76,7 +75,6 @@ class _RecPageState extends State<RecPage>
 
   void record() async {
     Directory? applicationDirectory = await getDirectory();
-    bool canVibrate = await Vibrate.canVibrate;
     stopAudio();
 
     await _mRecorder!
@@ -87,19 +85,14 @@ class _RecPageState extends State<RecPage>
         .then((_) async {
       _stopWatchTimer.onStartTimer();
       await WakelockPlus.enable();
-      if (canVibrate) {
-        await Vibrate.feedback(FeedbackType.success);
-      }
+      await HapticFeedback.mediumImpact();
       setState(() {});
     });
   }
 
   void stopRecorder(String newTitle) async {
     await _mRecorder!.stopRecorder().then((value) async {
-      bool canVibrate = await Vibrate.canVibrate;
-      if (canVibrate) {
-        await Vibrate.feedback(FeedbackType.success);
-      }
+      await HapticFeedback.mediumImpact();
       setState(() {
         _stopWatchTimer.onResetTimer();
       });
@@ -116,10 +109,7 @@ class _RecPageState extends State<RecPage>
 
   void pauseRecorder() async {
     await _mRecorder!.pauseRecorder().then((_) async {
-      bool canVibrate = await Vibrate.canVibrate;
-      if (canVibrate) {
-        await Vibrate.feedback(FeedbackType.success);
-      }
+      await HapticFeedback.mediumImpact();
       setState(() {
         _stopWatchTimer.onStopTimer();
       });
@@ -129,10 +119,7 @@ class _RecPageState extends State<RecPage>
 
   void resumeRecorder() async {
     await _mRecorder!.resumeRecorder().then((_) async {
-      bool canVibrate = await Vibrate.canVibrate;
-      if (canVibrate) {
-        await Vibrate.feedback(FeedbackType.success);
-      }
+      await HapticFeedback.mediumImpact();
       setState(() {
         _stopWatchTimer.onStartTimer();
       });
@@ -142,12 +129,9 @@ class _RecPageState extends State<RecPage>
 
   void cancelRecord() async {
     Directory? applicationDirectory = await getDirectory();
-    bool canVibrate = await Vibrate.canVibrate;
 
     await _mRecorder!.stopRecorder().then((value) async {
-      if (canVibrate) {
-        await Vibrate.feedback(FeedbackType.success);
-      }
+      await HapticFeedback.mediumImpact();
       setState(() {
         _stopWatchTimer.onResetTimer();
         _mRecorder!.deleteRecord(

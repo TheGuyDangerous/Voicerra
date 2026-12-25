@@ -7,7 +7,9 @@ plugins {
 
 android {
     namespace = "com.voicerra.voicerra"
-    compileSdk = flutter.compileSdkVersion
+    // permission_handler_android 14.2 compiles against 37 (Flutter 3.44 defaults
+    // to 36); SDKs are backward compatible, so use the highest.
+    compileSdk = Math.max(flutter.compileSdkVersion, 37)
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
