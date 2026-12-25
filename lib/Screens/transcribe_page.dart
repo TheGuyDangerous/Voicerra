@@ -4,14 +4,12 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:google_speech/google_speech.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:loading_indicator/loading_indicator.dart';
-import 'dart:io';
 import 'dart:async';
 import 'package:iconsax/iconsax.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:sliding_up_panel/sliding_up_panel.dart';
-import 'package:voicerra/widget/BarIndicator.dart';
+import 'package:voicerra/widget/bar_indicator.dart';
 import 'package:voicerra/widget/customappbar.dart';
-import 'package:clipboard/clipboard.dart';
 
 class TranscribePage extends StatefulWidget {
   final String title;
@@ -29,9 +27,8 @@ Transcriber
 class _TranscribePageState extends State<TranscribePage> {
   bool isTranscribing = false;
   String content = 'Select any audio from Storage';
-  File? file;
 
-  void transcribe() async {
+  Future<void> transcribe() async {
     setState(() {
       isTranscribing = true;
     });
@@ -47,6 +44,10 @@ class _TranscribePageState extends State<TranscribePage> {
         languageCode: 'en-US');
 
     final audio = await _getAudioContent('temp.wav');
+    if (audio == null) {
+      setState(() => isTranscribing = false);
+      return;
+    }
     await speechToText.recognize(config, audio).then((value) {
       setState(() {
         content = value.results
@@ -60,16 +61,12 @@ class _TranscribePageState extends State<TranscribePage> {
     });
   }
 
-  Future _getAudioContent(String name) async {
-    final result = await FilePicker.platform.pickFiles(
-      allowMultiple: false,
+  Future<List<int>?> _getAudioContent(String name) async {
+    final file = await FilePicker.pickFile(
       type: FileType.custom,
       allowedExtensions: ['wav'],
     );
-    if (result == null) return;
-    final path = result.files.single.path!;
-    setState(() => file = File(path));
-    return File(path).readAsBytesSync().toList();
+    return file?.readAsBytes();
   }
 
   @override
@@ -78,7 +75,7 @@ class _TranscribePageState extends State<TranscribePage> {
     super.initState();
   }
 
-  void setPermissions() async {
+  Future<void> setPermissions() async {
     await Permission.manageExternalStorage.request();
     await Permission.storage.request();
   }
@@ -123,7 +120,7 @@ class _TranscribePageState extends State<TranscribePage> {
                       style: TextStyle(
                         fontSize: 24.0,
                         fontFamily: 'Raleway',
-                        color: Theme.of(context).colorScheme.onBackground,
+                        color: Theme.of(context).colorScheme.onSurface,
                         fontWeight: FontWeight.w400,
                       ),
                     ),
@@ -138,7 +135,7 @@ class _TranscribePageState extends State<TranscribePage> {
                         style: TextStyle(
                           fontFamily: 'Raleway',
                           fontSize: 24.0,
-                          color: Theme.of(context).colorScheme.onBackground,
+                          color: Theme.of(context).colorScheme.onSurface,
                           fontWeight: FontWeight.w400,
                         ),
                       ),
@@ -161,7 +158,7 @@ class _TranscribePageState extends State<TranscribePage> {
                       child: Text(
                         "Swipe Up for more",
                         style: TextStyle(
-                            color: Theme.of(context).colorScheme.onBackground,
+                            color: Theme.of(context).colorScheme.onSurface,
                             fontFamily: 'Raleway'),
                       ),
                     ),
@@ -176,7 +173,7 @@ class _TranscribePageState extends State<TranscribePage> {
                         style: TextStyle(
                           fontFamily: 'Raleway',
                           fontSize: 24.0,
-                          color: Theme.of(context).colorScheme.onBackground,
+                          color: Theme.of(context).colorScheme.onSurface,
                           fontWeight: FontWeight.w400,
                         ),
                       ),
@@ -229,12 +226,14 @@ class _TranscribePageState extends State<TranscribePage> {
                                           size: 30,
                                           color: Theme.of(context)
                                               .colorScheme
-                                              .onBackground,
+                                              .onSurface,
                                         ),
                                         const SizedBox(
                                           width: 25.0,
                                         ),
-                                        Center(
+                                        // Flexible so narrow screens wrap
+                                        // instead of overflowing.
+                                        Flexible(
                                           child: Text(
                                             'Pick an audio file',
                                             textAlign: TextAlign.center,
@@ -243,7 +242,7 @@ class _TranscribePageState extends State<TranscribePage> {
                                               fontWeight: FontWeight.bold,
                                               color: Theme.of(context)
                                                   .colorScheme
-                                                  .onBackground,
+                                                  .onSurface,
                                               fontSize: 17.0,
                                               letterSpacing: 2,
                                             ),
@@ -267,8 +266,8 @@ class _TranscribePageState extends State<TranscribePage> {
   }
 
   void _copy() async {
-    await FlutterClipboard.copy(content);
-    Fluttertoast.showToast(
+    await Clipboard.setData(ClipboardData(text: content));
+    await Fluttertoast.showToast(
       msg: "✓   Copied to Clipboard",
       toastLength: Toast.LENGTH_SHORT,
     );

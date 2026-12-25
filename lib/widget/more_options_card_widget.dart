@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 
 class OptionsCard extends StatelessWidget {
-  final iconName;
-  final cardTitle;
-  final pageName;
-  Color darkGradientColor;
-  Color lightGradientColor;
-  Color iconColor;
-  Color titleColor;
+  final IconData iconName;
+  final String cardTitle;
+  final Widget pageName;
+  final Color darkGradientColor;
+  final Color lightGradientColor;
+  final Color iconColor;
+  final Color titleColor;
 
-  OptionsCard({
+  const OptionsCard({
     super.key,
     required this.iconName,
     required this.cardTitle,
@@ -28,7 +28,7 @@ class OptionsCard extends StatelessWidget {
         onTap: () {
           Navigator.push(
             context,
-            MaterialPageRoute(builder: (context) => pageName),
+            MaterialPageRoute<void>(builder: (context) => pageName),
           );
         },
         child: Container(

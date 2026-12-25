@@ -1,4 +1,4 @@
-part of sound_stream;
+part of 'sound_stream.dart';
 
 class PlayerStream {
   static final PlayerStream _instance = PlayerStream._internal();
@@ -33,8 +33,10 @@ class PlayerStream {
 
   /// Push audio [data] (PCM 16bit data) to player buffer as Uint8List
   /// to play audio. Chunks will be queued/scheduled to play sequentially
-  Future<dynamic> writeChunk(Uint8List data) => _methodChannel
-      .invokeMethod("writeChunk", <String, dynamic>{"data": data});
+  Future<dynamic> writeChunk(Uint8List data) => _methodChannel.invokeMethod(
+    "writeChunk",
+    <String, dynamic>{"data": data},
+  );
 
   /// Current status of the [PlayerStream]
   Stream<SoundStreamStatus> get status => _playerStatusController.stream;
@@ -48,10 +50,12 @@ class PlayerStream {
     switch (eventName) {
       case "playerStatus":
         final String status = event["data"] ?? "Unset";
-        _playerStatusController.add(SoundStreamStatus.values.firstWhere(
-          (value) => _enumToString(value) == status,
-          orElse: () => SoundStreamStatus.Unset,
-        ));
+        _playerStatusController.add(
+          SoundStreamStatus.values.firstWhere(
+            (value) => _enumToString(value) == status,
+            orElse: () => SoundStreamStatus.Unset,
+          ),
+        );
         break;
     }
   }

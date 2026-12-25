@@ -10,14 +10,14 @@ import 'package:intl/intl.dart';
 import 'package:loading_indicator/loading_indicator.dart';
 import 'package:logger/logger.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:sliding_sheet/sliding_sheet.dart';
 import 'package:flutter_sound/flutter_sound.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:sliding_up_panel/sliding_up_panel.dart';
 import 'package:stop_watch_timer/stop_watch_timer.dart';
 import 'package:voicerra/utils/utils.dart';
-import 'package:voicerra/widget/BarIndicator.dart';
-import 'package:wakelock/wakelock.dart';
+import 'package:voicerra/widget/bar_indicator.dart';
+import 'package:voicerra/widget/sheet_dialog.dart';
+import 'package:wakelock_plus/wakelock_plus.dart';
 
 class RecPage extends StatefulWidget {
   const RecPage({super.key});
@@ -52,7 +52,7 @@ class _RecPageState extends State<RecPage>
   }
 
   @override
-  void dispose() async {
+  void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     audioPlayer!.closePlayer();
     audioPlayer = null;
@@ -60,6 +60,7 @@ class _RecPageState extends State<RecPage>
     _mRecorder!.closeRecorder();
     _mRecorder = null;
 
+    _stopWatchTimer.dispose();
     super.dispose();
   }
 
@@ -69,7 +70,7 @@ class _RecPageState extends State<RecPage>
       throw RecordingPermissionException('Microphone permission denied');
     }
 
-    await _mRecorder?.setLogLevel(Level.nothing);
+    _mRecorder?.setLogLevel(Level.off);
     await _mRecorder!.openRecorder();
   }
 
@@ -78,16 +79,16 @@ class _RecPageState extends State<RecPage>
     bool canVibrate = await Vibrate.canVibrate;
     stopAudio();
 
-    _mRecorder!
+    await _mRecorder!
         .startRecorder(
       toFile: '${applicationDirectory.path}/temp.$_fileExtension',
       codec: _codec,
     )
         .then((_) async {
-      _stopWatchTimer.onExecute.add(StopWatchExecute.start);
-      await Wakelock.enable();
+      _stopWatchTimer.onStartTimer();
+      await WakelockPlus.enable();
       if (canVibrate) {
-        Vibrate.feedback(FeedbackType.success);
+        await Vibrate.feedback(FeedbackType.success);
       }
       setState(() {});
     });
@@ -97,10 +98,10 @@ class _RecPageState extends State<RecPage>
     await _mRecorder!.stopRecorder().then((value) async {
       bool canVibrate = await Vibrate.canVibrate;
       if (canVibrate) {
-        Vibrate.feedback(FeedbackType.success);
+        await Vibrate.feedback(FeedbackType.success);
       }
       setState(() {
-        _stopWatchTimer.onExecute.add(StopWatchExecute.reset);
+        _stopWatchTimer.onResetTimer();
       });
 
       Directory? applicationDirectory = await getDirectory();
@@ -109,7 +110,7 @@ class _RecPageState extends State<RecPage>
 
       await audioFile
           .rename('${applicationDirectory.path}/$newTitle.$_fileExtension');
-      await Wakelock.disable();
+      await WakelockPlus.disable();
     });
   }
 
@@ -117,12 +118,12 @@ class _RecPageState extends State<RecPage>
     await _mRecorder!.pauseRecorder().then((_) async {
       bool canVibrate = await Vibrate.canVibrate;
       if (canVibrate) {
-        Vibrate.feedback(FeedbackType.success);
+        await Vibrate.feedback(FeedbackType.success);
       }
       setState(() {
-        _stopWatchTimer.onExecute.add(StopWatchExecute.stop);
+        _stopWatchTimer.onStopTimer();
       });
-      await Wakelock.disable();
+      await WakelockPlus.disable();
     });
   }
 
@@ -130,12 +131,12 @@ class _RecPageState extends State<RecPage>
     await _mRecorder!.resumeRecorder().then((_) async {
       bool canVibrate = await Vibrate.canVibrate;
       if (canVibrate) {
-        Vibrate.feedback(FeedbackType.success);
+        await Vibrate.feedback(FeedbackType.success);
       }
       setState(() {
-        _stopWatchTimer.onExecute.add(StopWatchExecute.start);
+        _stopWatchTimer.onStartTimer();
       });
-      await Wakelock.enable();
+      await WakelockPlus.enable();
     });
   }
 
@@ -145,14 +146,14 @@ class _RecPageState extends State<RecPage>
 
     await _mRecorder!.stopRecorder().then((value) async {
       if (canVibrate) {
-        Vibrate.feedback(FeedbackType.success);
+        await Vibrate.feedback(FeedbackType.success);
       }
       setState(() {
-        _stopWatchTimer.onExecute.add(StopWatchExecute.reset);
+        _stopWatchTimer.onResetTimer();
         _mRecorder!.deleteRecord(
             fileName: '${applicationDirectory.path}/temp.$_fileExtension');
       });
-      await Wakelock.disable();
+      await WakelockPlus.disable();
     });
   }
 
@@ -201,17 +202,13 @@ class _RecPageState extends State<RecPage>
     void saveAudioBottomSheet() async {
       //TO SAVE AUDIO USING BOTTOM SHEET
       TextEditingController recordingTitle = TextEditingController();
-      String? selectedCategory;
 
-      await showSlidingBottomSheet(
+      await showSheetDialog<void>(
         context,
-        builder: (BuildContext context) {
-          //record bottom sheet builder
-          return SlidingSheetDialog(
             elevation: 8,
             cornerRadius: 15,
             color: Theme.of(context).colorScheme.onSecondary,
-            builder: (context, state) {
+            builder: (context) {
               return Material(
                 child: StatefulBuilder(
                   builder: (BuildContext context,
@@ -231,7 +228,7 @@ class _RecPageState extends State<RecPage>
                                 fontFamily: 'Raleway',
                                 fontSize: 20.0,
                                 color:
-                                    Theme.of(context).colorScheme.onBackground,
+                                    Theme.of(context).colorScheme.onSurface,
                                 fontWeight: FontWeight.w500,
                               ),
                             ),
@@ -265,7 +262,7 @@ class _RecPageState extends State<RecPage>
                 ),
               );
             },
-            footerBuilder: (context, state) {
+            footerBuilder: (context) {
               //SAVE OR CANCEL BOTTOM SHEET BUTTONS
               return Container(
                 color: Theme.of(context).colorScheme.onSecondary,
@@ -295,7 +292,7 @@ class _RecPageState extends State<RecPage>
                                   fontSize: 16.0,
                                   color: Theme.of(context)
                                       .colorScheme
-                                      .onBackground,
+                                      .onSurface,
                                   fontWeight: FontWeight.w500,
                                 ),
                               ),
@@ -310,18 +307,10 @@ class _RecPageState extends State<RecPage>
                             height: 40,
                             child: ElevatedButton(
                               onPressed: () {
-                                String now =
-                                    DateFormat('h_mm a - EEE, d MMM, yyyy')
-                                        .format(DateTime.now());
-                                String title =
-                                    recordingTitle.text.trim().isEmpty
-                                        ? 'Recording_$now'
-                                        : recordingTitle.text.trim();
-
-                                if (selectedCategory != null &&
-                                    selectedCategory.isNotEmpty) {
-                                  title = '$selectedCategory/$title';
-                                }
+                                final title = recordingTitleOrDefault(
+                                  recordingTitle.text,
+                                  DateTime.now(),
+                                );
 
                                 stopRecorder(title);
                                 Navigator.pop(context);
@@ -331,7 +320,7 @@ class _RecPageState extends State<RecPage>
                                   .style!
                                   .copyWith(
                                       backgroundColor:
-                                          MaterialStateProperty.all(
+                                          WidgetStateProperty.all(
                                               Theme.of(context)
                                                   .buttonTheme
                                                   .colorScheme
@@ -340,7 +329,7 @@ class _RecPageState extends State<RecPage>
                                 'Save', //save button of record bottom sheet
                                 style: Theme.of(context)
                                     .textTheme
-                                    .bodyText1!
+                                    .bodyLarge!
                                     .copyWith(
                                         fontSize: 16,
                                         color: Theme.of(context)
@@ -357,8 +346,6 @@ class _RecPageState extends State<RecPage>
                 ),
               );
             },
-          );
-        },
       );
     }
 
@@ -367,17 +354,14 @@ class _RecPageState extends State<RecPage>
       String path = file.path;
 
       TextEditingController recordingTitle = TextEditingController();
-      String? selectedCategory;
 
-      await showSlidingBottomSheet(
+      await showSheetDialog<void>(
         //rename bottom sheet builder
         context,
-        builder: (BuildContext context) {
-          return SlidingSheetDialog(
             elevation: 8,
             cornerRadius: 15,
             color: Colors.transparent, //rename bottom sheet color
-            builder: (context, state) {
+            builder: (context) {
               return Material(
                 child: StatefulBuilder(
                   builder: (BuildContext context,
@@ -395,7 +379,7 @@ class _RecPageState extends State<RecPage>
                               'Rename', //rename bottom sheet title
                               style: Theme.of(context)
                                   .textTheme
-                                  .headline2!
+                                  .displayMedium!
                                   .copyWith(fontSize: 20),
                             ),
                           ),
@@ -406,7 +390,7 @@ class _RecPageState extends State<RecPage>
                             controller: recordingTitle,
                             style: Theme.of(context)
                                 .textTheme
-                                .subtitle1!
+                                .titleMedium!
                                 .copyWith(fontSize: 16),
                             maxLength: 30,
                             inputFormatters: [
@@ -426,7 +410,7 @@ class _RecPageState extends State<RecPage>
                 ),
               );
             },
-            footerBuilder: (context, state) {
+            footerBuilder: (context) {
               return Container(
                 //bottom Save or Cancel buttons of record bottom sheet
                 color: Theme.of(context).colorScheme.onSecondary,
@@ -447,7 +431,7 @@ class _RecPageState extends State<RecPage>
                                   .style!
                                   .copyWith(
                                       backgroundColor:
-                                          MaterialStateProperty.all(
+                                          WidgetStateProperty.all(
                                               Theme.of(context)
                                                   .buttonTheme
                                                   .colorScheme
@@ -456,7 +440,7 @@ class _RecPageState extends State<RecPage>
                                 'Cancel', //cancel button of rename bottom sheet
                                 style: Theme.of(context)
                                     .textTheme
-                                    .bodyText1!
+                                    .bodyLarge!
                                     .copyWith(fontSize: 16),
                               ),
                             ),
@@ -471,24 +455,16 @@ class _RecPageState extends State<RecPage>
                             child: ElevatedButton(
                               //save button for rename
                               onPressed: () async {
-                                String now =
-                                    DateFormat.yMMMMd().format(DateTime.now());
-                                String title =
-                                    recordingTitle.text.trim().isEmpty
-                                        ? 'Recording_$now'
-                                        : recordingTitle.text.trim();
-                                int lastSeparator =
-                                    path.lastIndexOf(Platform.pathSeparator);
-
-                                if (selectedCategory != null &&
-                                    selectedCategory.isNotEmpty) {
-                                  title = '$selectedCategory/$title';
-                                }
-
-                                String newPath =
-                                    path.substring(0, lastSeparator + 1) +
-                                        title +
-                                        _fileExtension;
+                                final title = recordingTitleOrDefault(
+                                  recordingTitle.text,
+                                  DateTime.now(),
+                                  DateFormat.yMMMMd(),
+                                );
+                                final newPath = renamedRecordingPath(
+                                  path,
+                                  title,
+                                  _fileExtension,
+                                );
 
                                 await file.rename(newPath);
                                 // ignore: use_build_context_synchronously
@@ -499,7 +475,7 @@ class _RecPageState extends State<RecPage>
                                   .style!
                                   .copyWith(
                                       backgroundColor:
-                                          MaterialStateProperty.all(
+                                          WidgetStateProperty.all(
                                               Theme.of(context)
                                                   .buttonTheme
                                                   .colorScheme
@@ -508,7 +484,7 @@ class _RecPageState extends State<RecPage>
                                 'Save', //save of rename bottom sheet
                                 style: Theme.of(context)
                                     .textTheme
-                                    .bodyText1!
+                                    .bodyLarge!
                                     .copyWith(
                                         fontSize: 16,
                                         color: Theme.of(context)
@@ -525,8 +501,6 @@ class _RecPageState extends State<RecPage>
                 ),
               );
             },
-          );
-        },
       );
     }
 
@@ -561,7 +535,7 @@ class _RecPageState extends State<RecPage>
                         .elevatedButtonTheme
                         .style!
                         .copyWith(
-                            backgroundColor: MaterialStateProperty.all(
+                            backgroundColor: WidgetStateProperty.all(
                                 Theme.of(context)
                                     .buttonTheme
                                     .colorScheme
@@ -570,7 +544,7 @@ class _RecPageState extends State<RecPage>
                       'No', //No button for delete popup dialogue
                       style: Theme.of(context)
                           .textTheme
-                          .bodyText1!
+                          .bodyLarge!
                           .copyWith(fontSize: 16),
                     ),
                   ),
@@ -591,14 +565,14 @@ class _RecPageState extends State<RecPage>
                         .elevatedButtonTheme
                         .style!
                         .copyWith(
-                            backgroundColor: MaterialStateProperty.all(
+                            backgroundColor: WidgetStateProperty.all(
                                 Theme.of(context)
                                     .buttonTheme
                                     .colorScheme
                                     ?.primary)),
                     child: Text(
                       'Yes', // yes button for delete popup dialogue
-                      style: Theme.of(context).textTheme.bodyText1!.copyWith(
+                      style: Theme.of(context).textTheme.bodyLarge!.copyWith(
                           fontSize: 16,
                           color: Theme.of(context)
                               .buttonTheme
@@ -634,7 +608,7 @@ class _RecPageState extends State<RecPage>
                         'Recorder',
                         style: GoogleFonts.bebasNeue(
                           fontSize: 52,
-                          color: Theme.of(context).colorScheme.onBackground,
+                          color: Theme.of(context).colorScheme.onSurface,
                         ),
                       ),
                     ),
@@ -661,7 +635,7 @@ class _RecPageState extends State<RecPage>
                             : Icon(
                                 FluentIcons.record_12_regular,
                                 color:
-                                    Theme.of(context).colorScheme.onBackground,
+                                    Theme.of(context).colorScheme.onSurface,
                                 size: 36,
                               )),
                   ),
@@ -695,7 +669,7 @@ class _RecPageState extends State<RecPage>
                         style: TextStyle(
                           fontSize: 24.0,
                           fontFamily: 'Raleway',
-                          color: Theme.of(context).colorScheme.onBackground,
+                          color: Theme.of(context).colorScheme.onSurface,
                           fontWeight: FontWeight.w400,
                         ),
                       ),
@@ -710,12 +684,12 @@ class _RecPageState extends State<RecPage>
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              FutureBuilder(
+                              FutureBuilder<Directory>(
                                 future: getDirectory(),
                                 builder: (BuildContext context,
-                                    AsyncSnapshot<dynamic> snapshot) {
+                                    AsyncSnapshot<Directory> snapshot) {
                                   if (snapshot.hasData) {
-                                    Directory dir = snapshot.data;
+                                    Directory dir = snapshot.data!;
                                     List<FileSystemEntity?> audiosFiles = dir
                                         .listSync(
                                             recursive: true, followLinks: false)
@@ -735,7 +709,7 @@ class _RecPageState extends State<RecPage>
                                           'No recordings', // show when there are no recordings saved
                                           style: Theme.of(context)
                                               .textTheme
-                                              .bodyText1,
+                                              .bodyLarge,
                                         ),
                                       );
                                     }
@@ -799,14 +773,14 @@ class _RecPageState extends State<RecPage>
                                                         maxLines: 1,
                                                         style: Theme.of(context)
                                                             .textTheme
-                                                            .headline2,
+                                                            .displayMedium,
                                                       ),
                                                     ),
                                                     Text(
                                                       createdAtFormatted,
                                                       style: Theme.of(context)
                                                           .textTheme
-                                                          .subtitle2,
+                                                          .titleSmall,
                                                     )
                                                   ],
                                                 ),
@@ -822,13 +796,13 @@ class _RecPageState extends State<RecPage>
                                                             duration),
                                                         style: Theme.of(context)
                                                             .textTheme
-                                                            .subtitle2,
+                                                            .titleSmall,
                                                       ),
                                                     Text(
                                                       fileSize, //file size of the recording as a subtitle in the list widget of the recorder
                                                       style: Theme.of(context)
                                                           .textTheme
-                                                          .subtitle2,
+                                                          .titleSmall,
                                                     )
                                                   ],
                                                 ),
@@ -845,9 +819,12 @@ class _RecPageState extends State<RecPage>
                                                   onSelected: (value) {
                                                     switch (value) {
                                                       case 'Share':
-                                                        Share.shareFiles(
-                                                            [audioFile.path],
-                                                            text: fileName);
+                                                        SharePlus.instance.share(
+                                                          ShareParams(
+                                                            files: [XFile(audioFile.path)],
+                                                            text: fileName,
+                                                          ),
+                                                        );
                                                         break;
                                                       case 'Rename':
                                                         rename(audioFile);
@@ -873,7 +850,7 @@ class _RecPageState extends State<RecPage>
                                                               color: Theme.of(
                                                                       context)
                                                                   .colorScheme
-                                                                  .onBackground,
+                                                                  .onSurface,
                                                               fontFamily:
                                                                   'Raleway',
                                                               fontSize: 18,
@@ -948,7 +925,7 @@ class _RecPageState extends State<RecPage>
                       child: Text(
                         "Swipe Up for more",
                         style: TextStyle(
-                            color: Theme.of(context).colorScheme.onBackground,
+                            color: Theme.of(context).colorScheme.onSurface,
                             fontFamily: 'Raleway'),
                       ),
                     ),
@@ -962,13 +939,13 @@ class _RecPageState extends State<RecPage>
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            FutureBuilder(
+                            FutureBuilder<Directory>(
                               //list builder for when sliding up panel is closed
                               future: getDirectory(),
                               builder: (BuildContext context,
-                                  AsyncSnapshot<dynamic> snapshot) {
+                                  AsyncSnapshot<Directory> snapshot) {
                                 if (snapshot.hasData) {
-                                  Directory dir = snapshot.data;
+                                  Directory dir = snapshot.data!;
                                   List<FileSystemEntity?> audiosFiles = dir
                                       .listSync(
                                           recursive: true, followLinks: false)
@@ -988,7 +965,7 @@ class _RecPageState extends State<RecPage>
                                         'No recordings', // show when there are no recordings saved
                                         style: Theme.of(context)
                                             .textTheme
-                                            .bodyText1,
+                                            .bodyLarge,
                                       ),
                                     );
                                   }
@@ -1052,14 +1029,14 @@ class _RecPageState extends State<RecPage>
                                                       maxLines: 1,
                                                       style: Theme.of(context)
                                                           .textTheme
-                                                          .headline2,
+                                                          .displayMedium,
                                                     ),
                                                   ),
                                                   Text(
                                                     createdAtFormatted,
                                                     style: Theme.of(context)
                                                         .textTheme
-                                                        .subtitle2,
+                                                        .titleSmall,
                                                   )
                                                 ],
                                               ),
@@ -1074,13 +1051,13 @@ class _RecPageState extends State<RecPage>
                                                       durationFormat(duration),
                                                       style: Theme.of(context)
                                                           .textTheme
-                                                          .subtitle2,
+                                                          .titleSmall,
                                                     ),
                                                   Text(
                                                     fileSize, //file size of the recording as a subtitle in the list widget of the recorder
                                                     style: Theme.of(context)
                                                         .textTheme
-                                                        .subtitle2,
+                                                        .titleSmall,
                                                   )
                                                 ],
                                               ),
@@ -1096,9 +1073,12 @@ class _RecPageState extends State<RecPage>
                                                 onSelected: (value) {
                                                   switch (value) {
                                                     case 'Share':
-                                                      Share.shareFiles(
-                                                          [audioFile.path],
-                                                          text: fileName);
+                                                      SharePlus.instance.share(
+                                                          ShareParams(
+                                                            files: [XFile(audioFile.path)],
+                                                            text: fileName,
+                                                          ),
+                                                        );
                                                       break;
                                                     case 'Rename':
                                                       rename(audioFile);
@@ -1124,7 +1104,7 @@ class _RecPageState extends State<RecPage>
                                                             color: Theme.of(
                                                                     context)
                                                                 .colorScheme
-                                                                .onBackground,
+                                                                .onSurface,
                                                             fontFamily:
                                                                 'Raleway',
                                                             fontSize: 18,
@@ -1195,9 +1175,9 @@ class _RecPageState extends State<RecPage>
                       final displayTime = StopWatchTimer.getDisplayTime(value!);
                       return Text(
                         displayTime,
-                        style: Theme.of(context).textTheme.headline1!.copyWith(
+                        style: Theme.of(context).textTheme.displayLarge!.copyWith(
                               fontSize: 38,
-                              color: Theme.of(context).colorScheme.onBackground,
+                              color: Theme.of(context).colorScheme.onSurface,
                             ),
                       );
                     },
@@ -1206,7 +1186,7 @@ class _RecPageState extends State<RecPage>
                     padding: const EdgeInsets.only(bottom: 40.0),
                     child: Text(
                       'High Quality', //Text below the timer in record tab
-                      style: Theme.of(context).textTheme.subtitle1,
+                      style: Theme.of(context).textTheme.titleMedium,
                     ),
                   ),
                   const SizedBox(
@@ -1229,7 +1209,7 @@ class _RecPageState extends State<RecPage>
                             onPressed: () => cancelRecord(),
                             icon: Icon(
                               Icons.close,
-                              color: Theme.of(context).colorScheme.onBackground,
+                              color: Theme.of(context).colorScheme.onSurface,
                             ), //x button to cancel the recording to be saved
                           ),
                         ),
@@ -1267,7 +1247,7 @@ class _RecPageState extends State<RecPage>
                               icon: Icon(
                                 Icons.check,
                                 color:
-                                    Theme.of(context).colorScheme.onBackground,
+                                    Theme.of(context).colorScheme.onSurface,
                               ), //tick button to proceed to save the recording to storage
                             ),
                           ),

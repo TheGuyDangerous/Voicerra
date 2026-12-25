@@ -1,3 +1,8 @@
+## 0.4.0
+* Vendored copy updated for Dart 3 / Flutter 3.44
+* Android: v2 embedding only (removed `Registrar`), AGP 8 namespace, Java/Kotlin 17
+* Android: guard against failed `AudioRecord.read` calls
+
 ## 0.3.0
 * Migrate to null-safety
 

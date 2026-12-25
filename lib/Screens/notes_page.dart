@@ -17,11 +17,10 @@ class NotesPage extends StatefulWidget {
 }
 
 class _NotesPageState extends State<NotesPage> {
-  Widget buildNotes() => StaggeredGridView.countBuilder(
+  Widget buildNotes() => MasonryGridView.count(
         padding: const EdgeInsets.symmetric(vertical: 14.0, horizontal: 8.0),
         itemCount: notes.length,
-        staggeredTileBuilder: (index) => const StaggeredTile.fit(2),
-        crossAxisCount: 4,
+        crossAxisCount: 2,
         mainAxisSpacing: 4,
         crossAxisSpacing: 4,
         itemBuilder: (context, index) {
@@ -29,11 +28,11 @@ class _NotesPageState extends State<NotesPage> {
 
           return GestureDetector(
             onTap: () async {
-              await Navigator.of(context).push(MaterialPageRoute(
+              await Navigator.of(context).push(MaterialPageRoute<void>(
                 builder: (context) => NoteDetailPage(noteId: note.id!),
               ));
 
-              refreshNotes();
+              await refreshNotes();
             },
             child: NoteCardWidget(note: note, index: index),
           );
@@ -57,7 +56,7 @@ class _NotesPageState extends State<NotesPage> {
     super.dispose();
   }
 
-  Future refreshNotes() async {
+  Future<void> refreshNotes() async {
     setState(() => isLoading = true);
 
     notes = await NotesDatabase.instance.readAllNotes();
@@ -65,12 +64,12 @@ class _NotesPageState extends State<NotesPage> {
     setState(() => isLoading = false);
   }
 
-  _add() async {
+  Future<void> _add() async {
     await Navigator.of(context).push(
-      MaterialPageRoute(builder: (context) => const AddEditNotePage()),
+      MaterialPageRoute<void>(builder: (context) => const AddEditNotePage()),
     );
 
-    refreshNotes();
+    await refreshNotes();
   }
 
   @override

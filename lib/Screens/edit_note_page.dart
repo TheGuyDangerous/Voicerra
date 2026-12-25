@@ -8,9 +8,9 @@ class AddEditNotePage extends StatefulWidget {
   final Note? note;
 
   const AddEditNotePage({
-    Key? key,
+    super.key,
     this.note,
-  }) : super(key: key);
+  });
   @override
   State<AddEditNotePage> createState() => _AddEditNotePageState();
 }
@@ -58,8 +58,6 @@ class _AddEditNotePageState extends State<AddEditNotePage> {
       );
 
   Widget buildButton() {
-    final isFormValid = title.isNotEmpty && description.isNotEmpty;
-
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
       child: GestureDetector(
@@ -75,7 +73,7 @@ class _AddEditNotePageState extends State<AddEditNotePage> {
           child: Icon(
             Iconsax.book_saved,
             size: 36,
-            color: Theme.of(context).colorScheme.onBackground.withOpacity(0.5),
+            color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
           ),
         ),
       ),
@@ -99,7 +97,7 @@ class _AddEditNotePageState extends State<AddEditNotePage> {
     }
   }
 
-  Future updateNote() async {
+  Future<void> updateNote() async {
     final note = widget.note!.copy(
       isImportant: isImportant,
       number: number,
@@ -110,7 +108,7 @@ class _AddEditNotePageState extends State<AddEditNotePage> {
     await NotesDatabase.instance.update(note);
   }
 
-  Future addNote() async {
+  Future<void> addNote() async {
     final note = Note(
       title: title,
       isImportant: true,

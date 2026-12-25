@@ -7,7 +7,6 @@ import android.content.pm.PackageManager
 import android.media.*
 import android.media.AudioRecord.OnRecordPositionUpdateListener
 import android.util.Log
-import androidx.annotation.NonNull
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import io.flutter.embedding.engine.plugins.FlutterPlugin
@@ -19,7 +18,6 @@ import io.flutter.plugin.common.MethodChannel
 import io.flutter.plugin.common.MethodChannel.MethodCallHandler
 import io.flutter.plugin.common.MethodChannel.Result
 import io.flutter.plugin.common.PluginRegistry
-import io.flutter.plugin.common.PluginRegistry.Registrar
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.nio.ShortBuffer
@@ -42,7 +40,7 @@ enum class SoundStreamStatus {
 }
 
 /** SoundStreamPlugin */
-public class SoundStreamPlugin : FlutterPlugin,
+class SoundStreamPlugin : FlutterPlugin,
         MethodCallHandler,
         PluginRegistry.RequestPermissionsResultListener,
         ActivityAware {
@@ -77,30 +75,11 @@ public class SoundStreamPlugin : FlutterPlugin,
 
     /** ======== Basic Plugin initialization ======== **/
 
-    override fun onAttachedToEngine(@NonNull flutterPluginBinding: FlutterPlugin.FlutterPluginBinding) {
+    override fun onAttachedToEngine(flutterPluginBinding: FlutterPlugin.FlutterPluginBinding) {
         onAttachedToEngine(flutterPluginBinding.applicationContext, flutterPluginBinding.binaryMessenger)
     }
 
-    // This static function is optional and equivalent to onAttachedToEngine. It supports the old
-    // pre-Flutter-1.12 Android projects. You are encouraged to continue supporting
-    // plugin registration via this function while apps migrate to use the new Android APIs
-    // post-flutter-1.12 via https://flutter.dev/go/android-project-migration.
-    //
-    // It is encouraged to share logic between onAttachedToEngine and registerWith to keep
-    // them functionally equivalent. Only one of onAttachedToEngine or registerWith will be called
-    // depending on the user's project. onAttachedToEngine or registerWith must both be defined
-    // in the same class.
-    companion object {
-        @JvmStatic
-        fun registerWith(registrar: Registrar) {
-            val plugin = SoundStreamPlugin()
-            plugin.currentActivity = registrar.activity()
-            registrar.addRequestPermissionsResultListener(plugin)
-            plugin.onAttachedToEngine(registrar.context(), registrar.messenger())
-        }
-    }
-
-    override fun onMethodCall(@NonNull call: MethodCall, @NonNull result: Result) {
+    override fun onMethodCall(call: MethodCall, result: Result) {
         try {
             when (call.method) {
                 "hasPermission" -> hasPermission(result)
@@ -126,10 +105,9 @@ public class SoundStreamPlugin : FlutterPlugin,
         methodChannel.setMethodCallHandler(this)
     }
 
-    override fun onDetachedFromEngine(@NonNull binding: FlutterPlugin.FlutterPluginBinding) {
+    override fun onDetachedFromEngine(binding: FlutterPlugin.FlutterPluginBinding) {
         methodChannel.setMethodCallHandler(null)
-        mListener?.onMarkerReached(null)
-        mListener?.onPeriodicNotification(null)
+        mRecorder?.setRecordPositionUpdateListener(null)
         mListener = null
         mRecorder?.stop()
         mRecorder?.release()
@@ -183,10 +161,8 @@ public class SoundStreamPlugin : FlutterPlugin,
                                             grantResults: IntArray): Boolean {
         when (requestCode) {
             audioRecordPermissionCode -> {
-                if (grantResults != null) {
-                    permissionToRecordAudio = grantResults.isNotEmpty() &&
-                            grantResults[0] == PackageManager.PERMISSION_GRANTED
-                }
+                permissionToRecordAudio = grantResults.isNotEmpty() &&
+                        grantResults[0] == PackageManager.PERMISSION_GRANTED
                 completeInitializeRecorder()
                 return true
             }
@@ -194,7 +170,7 @@ public class SoundStreamPlugin : FlutterPlugin,
         return false
     }
 
-    private fun initializeRecorder(@NonNull call: MethodCall, @NonNull result: Result) {
+    private fun initializeRecorder(call: MethodCall, result: Result) {
         mRecordSampleRate = call.argument<Int>("sampleRate") ?: mRecordSampleRate
         debugLogging = call.argument<Boolean>("showLogs") ?: false
         mPeriodFrames = AudioRecord.getMinBufferSize(mRecordSampleRate, AudioFormat.CHANNEL_IN_MONO, mRecordFormat)
@@ -297,7 +273,7 @@ public class SoundStreamPlugin : FlutterPlugin,
         sendEventMethod("recorderStatus", status.name)
     }
 
-    private fun initializePlayer(@NonNull call: MethodCall, @NonNull result: Result) {
+    private fun initializePlayer(call: MethodCall, result: Result) {
         mPlayerSampleRate = call.argument<Int>("sampleRate") ?: mPlayerSampleRate
         debugLogging = call.argument<Boolean>("showLogs") ?: false
         mPlayerFormat = AudioFormat.Builder()
@@ -322,7 +298,7 @@ public class SoundStreamPlugin : FlutterPlugin,
         sendPlayerStatus(SoundStreamStatus.Initialized)
     }
 
-    private fun writeChunk(@NonNull call: MethodCall, @NonNull result: Result) {
+    private fun writeChunk(call: MethodCall, result: Result) {
         val data = call.argument<ByteArray>("data")
         if (data != null) {
             pushPlayerChunk(data, result)
@@ -385,10 +361,12 @@ public class SoundStreamPlugin : FlutterPlugin,
             override fun onPeriodicNotification(recorder: AudioRecord) {
                 val data = audioData!!
                 val shortOut = recorder.read(data, 0, mPeriodFrames)
+                // read() returns a negative error code on failure.
+                if (shortOut <= 0) return
                 // https://flutter.io/platform-channels/#codec
                 // convert short to int because of platform-channel's limitation
                 val byteBuffer = ByteBuffer.allocate(shortOut * 2)
-                byteBuffer.order(ByteOrder.LITTLE_ENDIAN).asShortBuffer().put(data)
+                byteBuffer.order(ByteOrder.LITTLE_ENDIAN).asShortBuffer().put(data, 0, shortOut)
 
                 sendEventMethod("dataPeriod", byteBuffer.array())
             }

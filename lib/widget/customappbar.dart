@@ -1,19 +1,17 @@
 import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter/material.dart';
 
-// ignore: must_be_immutable
 class MyAppBar extends StatelessWidget {
   final String title;
-  VoidCallback onIconTap;
-  // ignore: prefer_typing_uninitialized_variables
-  final iconName;
+  final VoidCallback onIconTap;
+  final IconData iconName;
 
-  MyAppBar({
-    Key? key,
+  const MyAppBar({
+    super.key,
     required this.onIconTap,
     required this.title,
     required this.iconName,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +27,7 @@ class MyAppBar extends StatelessWidget {
                 title,
                 style: GoogleFonts.bebasNeue(
                   fontSize: 42,
-                  color: Theme.of(context).colorScheme.onBackground,
+                  color: Theme.of(context).colorScheme.onSurface,
                 ),
               ),
             ),
@@ -46,7 +44,7 @@ class MyAppBar extends StatelessWidget {
               child: Icon(
                 iconName,
                 size: 36,
-                color: Theme.of(context).colorScheme.onBackground,
+                color: Theme.of(context).colorScheme.onSurface,
               ),
             ),
           ),

@@ -6,7 +6,7 @@ import 'package:translator/translator.dart';
 import '../widget/customappbar.dart';
 
 class TranslatePage extends StatefulWidget {
-  const TranslatePage({Key? key}) : super(key: key);
+  const TranslatePage({super.key});
 
   @override
   State<TranslatePage> createState() => _TranslatePageState();
@@ -34,7 +34,7 @@ class _TranslatePageState extends State<TranslatePage> {
                   Text(
                     ' English ( US )',
                     style: TextStyle(
-                      color: Theme.of(context).colorScheme.onBackground,
+                      color: Theme.of(context).colorScheme.onSurface,
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -65,7 +65,7 @@ class _TranslatePageState extends State<TranslatePage> {
                       fontSize: 36,
                       fontFamily: 'Raleway',
                       fontWeight: FontWeight.bold,
-                      color: Theme.of(context).colorScheme.onBackground,
+                      color: Theme.of(context).colorScheme.onSurface,
                     ),
                   ),
                 ],
@@ -77,7 +77,7 @@ class _TranslatePageState extends State<TranslatePage> {
 
   void _copy() async {
     await Clipboard.setData(ClipboardData(text: translated));
-    Fluttertoast.showToast(
+    await Fluttertoast.showToast(
       msg: "✓   Copied to Clipboard",
       toastLength: Toast.LENGTH_SHORT,
     );
