@@ -42,3 +42,10 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Credentials: never commit or bundle Google Cloud service-account keys.
+# Online transcription takes the key at runtime (Settings > Online transcription).
+cloud*.json
+*service-account*.json
+*service_account*.json
+*-credentials.json

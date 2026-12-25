@@ -3,10 +3,17 @@ import 'package:iconsax/iconsax.dart';
 import 'package:line_icons/line_icons.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher_string.dart';
+import 'package:voicerra/Screens/cloud_credentials_page.dart';
+import 'package:voicerra/services/cloud_credentials.dart';
 import 'package:voicerra/widget/customappbar.dart';
 
 class AboutPage extends StatefulWidget {
-  const AboutPage({super.key});
+  const AboutPage({
+    super.key,
+    this.credentials = const CloudCredentialsRepository(),
+  });
+
+  final CloudCredentialsRepository credentials;
 
   @override
   State<AboutPage> createState() => _AboutPageState();
@@ -18,11 +25,29 @@ class _AboutPageState extends State<AboutPage> {
   String version = '';
   String buildNumber = '';
 
+  bool _cloudKeyConfigured = false;
+
   @override
   void initState() {
     super.initState();
     getAppInfo();
     _initPackageInfo();
+    _loadCloudKeyStatus();
+  }
+
+  Future<void> _loadCloudKeyStatus() async {
+    final key = await widget.credentials.load();
+    if (!mounted) return;
+    setState(() => _cloudKeyConfigured = key != null);
+  }
+
+  Future<void> _openCloudCredentials() async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => CloudCredentialsPage(repository: widget.credentials),
+      ),
+    );
+    await _loadCloudKeyStatus();
   }
 
   Future<void> _open(String url) async {
@@ -104,6 +129,32 @@ class _AboutPageState extends State<AboutPage> {
                         ),
                       ),
                       subtitle: Text(_packageInfo.version),
+                    ),
+                  ),
+                  InkWell(
+                    borderRadius: BorderRadius.circular(15.0),
+                    onTap: _openCloudCredentials,
+                    child: ListTile(
+                      key: const Key('settings-online-transcription'),
+                      leading: const CircleAvatar(
+                        backgroundColor: Color(0xffd1ffeb),
+                        foregroundColor: Color(0xff006a53),
+                        child: Icon(Icons.cloud_outlined),
+                      ),
+                      title: Text(
+                        'Online transcription',
+                        style: TextStyle(
+                          color: Theme.of(context).colorScheme.onSurface,
+                        ),
+                      ),
+                      subtitle: Text(
+                        _cloudKeyConfigured
+                            ? 'Google Cloud key configured'
+                            : 'Add a Google Cloud key to turn it on',
+                        style: TextStyle(
+                          color: Theme.of(context).colorScheme.onSurface,
+                        ),
+                      ),
                     ),
                   ),
                   Padding(
