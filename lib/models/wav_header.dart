@@ -3,6 +3,8 @@ import 'dart:math';
 import 'dart:typed_data';
 
 class WavHeader {
+  static const FormatException notWav = FormatException('not a WAV file');
+
   final Uint8List format;
   final int audioStart;
   final int audioLength;
@@ -18,7 +20,6 @@ class WavHeader {
       ByteData.sublistView(format).getUint16(12, Endian.little);
 
   static Future<WavHeader> read(RandomAccessFile file) async {
-    const notWav = FormatException('not a WAV file');
     final fileLength = await file.length();
     await file.setPosition(0);
     final start = String.fromCharCodes(await file.read(12));
