@@ -1,4 +1,4 @@
-part of sound_stream;
+part of 'sound_stream.dart';
 
 class RecorderStream {
   static final RecorderStream _instance = RecorderStream._internal();
@@ -48,10 +48,12 @@ class RecorderStream {
         break;
       case "recorderStatus":
         final String status = event["data"] ?? "Unset";
-        _recorderStatusController.add(SoundStreamStatus.values.firstWhere(
-          (value) => _enumToString(value) == status,
-          orElse: () => SoundStreamStatus.Unset,
-        ));
+        _recorderStatusController.add(
+          SoundStreamStatus.values.firstWhere(
+            (value) => _enumToString(value) == status,
+            orElse: () => SoundStreamStatus.Unset,
+          ),
+        );
         break;
     }
   }

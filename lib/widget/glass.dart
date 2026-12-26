@@ -4,10 +4,10 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:loading_indicator/loading_indicator.dart';
 
 class Glass extends StatelessWidget {
-  bool listening;
-  final confidence;
+  final bool listening;
+  final double confidence;
 
-  Glass({
+  const Glass({
     super.key,
     required this.listening,
     required this.confidence,
@@ -25,8 +25,8 @@ class Glass extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            Theme.of(context).colorScheme.onBackground.withOpacity(0.05),
-            Theme.of(context).colorScheme.onBackground.withOpacity(0.05),
+            Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.05),
+            Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.05),
           ],
           stops: const [
             0.1,
@@ -36,8 +36,8 @@ class Glass extends StatelessWidget {
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
         colors: [
-          Theme.of(context).colorScheme.onBackground.withOpacity(0.05),
-          Theme.of(context).colorScheme.onBackground.withOpacity(0.05),
+          Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.05),
+          Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.05),
         ],
       ),
       child: Center(
@@ -61,7 +61,7 @@ class Glass extends StatelessWidget {
                   style: GoogleFonts.bebasNeue(
                     fontSize: 34,
                     fontWeight: FontWeight.w400,
-                    color: Theme.of(context).colorScheme.onBackground,
+                    color: Theme.of(context).colorScheme.onSurface,
                   ),
                 ),
         ),

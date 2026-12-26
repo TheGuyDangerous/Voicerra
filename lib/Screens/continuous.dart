@@ -6,7 +6,7 @@ import 'package:sliding_up_panel/sliding_up_panel.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'package:sound_stream/sound_stream.dart';
-import 'package:voicerra/widget/BarIndicator.dart';
+import 'package:voicerra/widget/bar_indicator.dart';
 import 'package:voicerra/widget/customappbar.dart';
 import 'package:web_socket_channel/io.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -16,7 +16,7 @@ const serverUrl =
 const apiKey = '// add api key';
 
 class ContinuousVoiceApp extends StatefulWidget {
-  const ContinuousVoiceApp({Key? key}) : super(key: key);
+  const ContinuousVoiceApp({super.key});
 
   @override
   State<ContinuousVoiceApp> createState() => _ContinuousVoiceAppState();
@@ -27,10 +27,10 @@ class _ContinuousVoiceAppState extends State<ContinuousVoiceApp> {
 
   final RecorderStream _recorder = RecorderStream();
 
-  late StreamSubscription _recorderStatus;
-  late StreamSubscription _audioStream;
+  StreamSubscription<SoundStreamStatus>? _recorderStatus;
+  StreamSubscription<Uint8List>? _audioStream;
 
-  late IOWebSocketChannel channel;
+  IOWebSocketChannel? channel;
 
   bool _isServiceActive = false;
 
@@ -43,25 +43,31 @@ class _ContinuousVoiceAppState extends State<ContinuousVoiceApp> {
 
   @override
   void dispose() {
-    _recorderStatus.cancel();
-    _audioStream.cancel();
-    channel.sink.close();
+    // Nothing is open until recording has started at least once.
+    _recorderStatus?.cancel();
+    _audioStream?.cancel();
+    channel?.sink.close();
 
     super.dispose();
   }
 
   Future<void> _initStream() async {
-    channel = IOWebSocketChannel.connect(Uri.parse(serverUrl),
+    final socket = IOWebSocketChannel.connect(Uri.parse(serverUrl),
         headers: {'Authorization': 'Token $apiKey'});
+    channel = socket;
 
-    channel.stream.listen((event) async {
-      final parsedJson = jsonDecode(event);
-
-      updateText(parsedJson['channel']['alternatives'][0]['transcript']);
+    socket.stream.listen((event) {
+      if (event is! String) return;
+      final Object? parsedJson = jsonDecode(event);
+      // Deepgram also sends metadata messages without a transcript.
+      if (parsedJson is! Map) return;
+      final transcript =
+          (parsedJson['channel'] as Map?)?['alternatives']?[0]?['transcript'];
+      if (transcript is String) updateText(transcript);
     });
 
     _audioStream = _recorder.audioStream.listen((data) {
-      channel.sink.add(data);
+      socket.sink.add(data);
     });
 
     _recorderStatus = _recorder.status.listen((status) {
@@ -77,7 +83,7 @@ class _ContinuousVoiceAppState extends State<ContinuousVoiceApp> {
 
   void _startRecord() async {
     resetText();
-    _initStream();
+    await _initStream();
 
     await _recorder.start();
 
@@ -95,9 +101,9 @@ class _ContinuousVoiceAppState extends State<ContinuousVoiceApp> {
     setState(() {});
   }
 
-  void updateText(newText) {
+  void updateText(String newText) {
     setState(() {
-      myText = myText + ' ' + newText;
+      myText = '$myText $newText';
     });
   }
 
@@ -151,7 +157,7 @@ class _ContinuousVoiceAppState extends State<ContinuousVoiceApp> {
                           style: TextStyle(
                             fontSize: 24.0,
                             fontFamily: 'Raleway',
-                            color: Theme.of(context).colorScheme.onBackground,
+                            color: Theme.of(context).colorScheme.onSurface,
                             fontWeight: FontWeight.w400,
                           ),
                         ),
@@ -171,7 +177,7 @@ class _ContinuousVoiceAppState extends State<ContinuousVoiceApp> {
                             style: TextStyle(
                               fontFamily: 'Raleway',
                               fontSize: 24.0,
-                              color: Theme.of(context).colorScheme.onBackground,
+                              color: Theme.of(context).colorScheme.onSurface,
                               fontWeight: FontWeight.w400,
                             ),
                           ),
@@ -196,7 +202,7 @@ class _ContinuousVoiceAppState extends State<ContinuousVoiceApp> {
                       child: Text(
                         "Swipe Up for more",
                         style: TextStyle(
-                            color: Theme.of(context).colorScheme.onBackground,
+                            color: Theme.of(context).colorScheme.onSurface,
                             fontFamily: 'Raleway'),
                       ),
                     ),
@@ -215,7 +221,7 @@ class _ContinuousVoiceAppState extends State<ContinuousVoiceApp> {
                           style: TextStyle(
                             fontFamily: 'Raleway',
                             fontSize: 24.0,
-                            color: Theme.of(context).colorScheme.onBackground,
+                            color: Theme.of(context).colorScheme.onSurface,
                             fontWeight: FontWeight.w400,
                           ),
                         ),
@@ -249,14 +255,14 @@ class _ContinuousVoiceAppState extends State<ContinuousVoiceApp> {
                           _startRecord();
                         }
                       },
-                      child: Icon(_isServiceActive ? Icons.stop : Icons.mic,size: 40,),
                       style: ElevatedButton.styleFrom(
                         shape: CircleBorder(),
                         padding: EdgeInsets.all(15),
                         backgroundColor: _isServiceActive
                             ? Colors.red
                             : Colors.green,
-                      )
+                      ),
+                      child: Icon(_isServiceActive ? Icons.stop : Icons.mic,size: 40,)
                     ),
                   )
                 ],
@@ -270,7 +276,7 @@ class _ContinuousVoiceAppState extends State<ContinuousVoiceApp> {
 
   void _copy() async {
     await Clipboard.setData(ClipboardData(text: myText));
-    Fluttertoast.showToast(
+    await Fluttertoast.showToast(
       msg: "✓   Copied to Clipboard",
       toastLength: Toast.LENGTH_SHORT,
     );

@@ -4,7 +4,7 @@ import 'package:speech_to_text/speech_recognition_result.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 
 class BetaVoice extends StatefulWidget {
-  const BetaVoice({Key? key}) : super(key: key);
+  const BetaVoice({super.key});
 
   @override
   State<BetaVoice> createState() => _BetaVoiceState();
@@ -17,7 +17,7 @@ class _BetaVoiceState extends State<BetaVoice> {
   String _lastWords = '';
   String _currentWords = '';
 
-  printLocales() async {
+  Future<void> printLocales() async {
     var locales = await _speechToText.locales();
     for (var local in locales) {
       debugPrint(local.name);
@@ -54,14 +54,17 @@ class _BetaVoiceState extends State<BetaVoice> {
   }
 
   /// Each time to start a speech recognition session
-  Future _startListening() async {
+  Future<void> _startListening() async {
     await _stopListening();
-    await Future.delayed(const Duration(milliseconds: 50));
+    await Future<void>.delayed(const Duration(milliseconds: 50));
     await _speechToText.listen(
-        onResult: _onSpeechResult,
+      onResult: _onSpeechResult,
+      listenOptions: SpeechListenOptions(
         cancelOnError: true,
         partialResults: true,
-        listenMode: ListenMode.dictation);
+        listenMode: ListenMode.dictation,
+      ),
+    );
     setState(() {
       _speechEnabled = true;
     });
@@ -71,7 +74,7 @@ class _BetaVoiceState extends State<BetaVoice> {
   /// Note that there are also timeouts that each platform enforces
   /// and the SpeechToText plugin supports setting timeouts on the
   /// listen method.
-  Future _stopListening() async {
+  Future<void> _stopListening() async {
     setState(() {
       _speechEnabled = false;
     });

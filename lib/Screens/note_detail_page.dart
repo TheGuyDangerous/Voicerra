@@ -9,9 +9,9 @@ class NoteDetailPage extends StatefulWidget {
   final int noteId;
 
   const NoteDetailPage({
-    Key? key,
+    super.key,
     required this.noteId,
-  }) : super(key: key);
+  });
 
   @override
   State<NoteDetailPage> createState() => _NoteDetailPageState();
@@ -28,7 +28,7 @@ class _NoteDetailPageState extends State<NoteDetailPage> {
     refreshNote();
   }
 
-  Future refreshNote() async {
+  Future<void> refreshNote() async {
     setState(() => isLoading = true);
 
     note = await NotesDatabase.instance.readNote(widget.noteId);
@@ -71,7 +71,7 @@ class _NoteDetailPageState extends State<NoteDetailPage> {
                       Text(
                         note.description,
                         style: TextStyle(
-                            color: Theme.of(context).colorScheme.onBackground,
+                            color: Theme.of(context).colorScheme.onSurface,
                             fontSize: 20),
                       )
                     ],
@@ -85,11 +85,11 @@ class _NoteDetailPageState extends State<NoteDetailPage> {
       onPressed: () async {
         if (isLoading) return;
 
-        await Navigator.of(context).push(MaterialPageRoute(
+        await Navigator.of(context).push(MaterialPageRoute<void>(
           builder: (context) => AddEditNotePage(note: note),
         ));
 
-        refreshNote();
+        await refreshNote();
       });
 
   Widget deleteButton() => Padding(

@@ -3,10 +3,17 @@ import 'package:iconsax/iconsax.dart';
 import 'package:line_icons/line_icons.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher_string.dart';
+import 'package:voicerra/Screens/cloud_credentials_page.dart';
+import 'package:voicerra/services/cloud_credentials.dart';
 import 'package:voicerra/widget/customappbar.dart';
 
 class AboutPage extends StatefulWidget {
-  const AboutPage({super.key});
+  const AboutPage({
+    super.key,
+    this.credentials = const CloudCredentialsRepository(),
+  });
+
+  final CloudCredentialsRepository credentials;
 
   @override
   State<AboutPage> createState() => _AboutPageState();
@@ -18,11 +25,41 @@ class _AboutPageState extends State<AboutPage> {
   String version = '';
   String buildNumber = '';
 
+  bool _cloudKeyConfigured = false;
+
   @override
   void initState() {
+    super.initState();
     getAppInfo();
     _initPackageInfo();
-    super.initState();
+    _loadCloudKeyStatus();
+  }
+
+  Future<void> _loadCloudKeyStatus() async {
+    final key = await widget.credentials.load();
+    if (!mounted) return;
+    setState(() => _cloudKeyConfigured = key != null);
+  }
+
+  Future<void> _openCloudCredentials() async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => CloudCredentialsPage(repository: widget.credentials),
+      ),
+    );
+    await _loadCloudKeyStatus();
+  }
+
+  Future<void> _open(String url) async {
+    final opened = await launchUrlString(
+      url,
+      mode: LaunchMode.externalApplication,
+    );
+    if (!opened && mounted) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Could not open $url')));
+    }
   }
 
   Future<void> _initPackageInfo() async {
@@ -32,7 +69,7 @@ class _AboutPageState extends State<AboutPage> {
     });
   }
 
-  getAppInfo() async {
+  Future<void> getAppInfo() async {
     PackageInfo packageInfo = await PackageInfo.fromPlatform();
     appName = packageInfo.appName;
     packageName = packageInfo.packageName;
@@ -56,7 +93,8 @@ class _AboutPageState extends State<AboutPage> {
         children: [
           SingleChildScrollView(
             physics: const BouncingScrollPhysics(
-                parent: AlwaysScrollableScrollPhysics()),
+              parent: AlwaysScrollableScrollPhysics(),
+            ),
             child: Container(
               height: MediaQuery.of(context).size.height,
               width: MediaQuery.of(context).size.width,
@@ -67,7 +105,8 @@ class _AboutPageState extends State<AboutPage> {
               padding: const EdgeInsets.all(10),
               child: ListView(
                 physics: const BouncingScrollPhysics(
-                    parent: AlwaysScrollableScrollPhysics()),
+                  parent: AlwaysScrollableScrollPhysics(),
+                ),
                 children: [
                   MyAppBar(
                     title: 'Settings',
@@ -86,10 +125,36 @@ class _AboutPageState extends State<AboutPage> {
                       title: Text(
                         'App Version',
                         style: TextStyle(
-                          color: Theme.of(context).colorScheme.onBackground,
+                          color: Theme.of(context).colorScheme.onSurface,
                         ),
                       ),
                       subtitle: Text(_packageInfo.version),
+                    ),
+                  ),
+                  InkWell(
+                    borderRadius: BorderRadius.circular(15.0),
+                    onTap: _openCloudCredentials,
+                    child: ListTile(
+                      key: const Key('settings-online-transcription'),
+                      leading: const CircleAvatar(
+                        backgroundColor: Color(0xffd1ffeb),
+                        foregroundColor: Color(0xff006a53),
+                        child: Icon(Icons.cloud_outlined),
+                      ),
+                      title: Text(
+                        'Online transcription',
+                        style: TextStyle(
+                          color: Theme.of(context).colorScheme.onSurface,
+                        ),
+                      ),
+                      subtitle: Text(
+                        _cloudKeyConfigured
+                            ? 'Google Cloud key configured'
+                            : 'Add a Google Cloud key to turn it on',
+                        style: TextStyle(
+                          color: Theme.of(context).colorScheme.onSurface,
+                        ),
+                      ),
                     ),
                   ),
                   Padding(
@@ -99,22 +164,17 @@ class _AboutPageState extends State<AboutPage> {
                       child: Text(
                         'Contributors',
                         style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.w600,
-                            color: Theme.of(context).colorScheme.onBackground),
+                          fontSize: 18,
+                          fontWeight: FontWeight.w600,
+                          color: Theme.of(context).colorScheme.onSurface,
+                        ),
                       ),
                     ),
                   ),
                   InkWell(
                     borderRadius: BorderRadius.circular(15.0),
-                    onTap: () async {
-                      const url = 'https://www.linkedin.com/in/sannidhyadubey';
-                      if (await launchUrlString(url)) {
-                        await launchUrlString(url);
-                      } else {
-                        throw 'Could not launch $url';
-                      }
-                    },
+                    onTap: () =>
+                        _open('https://www.linkedin.com/in/sannidhyadubey'),
                     child: ListTile(
                       leading: const CircleAvatar(
                         backgroundColor: Color(0xffd1ffeb),
@@ -124,27 +184,20 @@ class _AboutPageState extends State<AboutPage> {
                       title: Text(
                         'Sannidhya Dubey',
                         style: TextStyle(
-                          color: Theme.of(context).colorScheme.onBackground,
+                          color: Theme.of(context).colorScheme.onSurface,
                         ),
                       ),
                       subtitle: Text(
                         'Lead Dev & App Design',
                         style: TextStyle(
-                          color: Theme.of(context).colorScheme.onBackground,
+                          color: Theme.of(context).colorScheme.onSurface,
                         ),
                       ),
                     ),
                   ),
                   InkWell(
                     borderRadius: BorderRadius.circular(15.0),
-                    onTap: () async {
-                      const url = 'https://www.linkedin.com/in/roy15';
-                      if (await launchUrlString(url)) {
-                        await launchUrlString(url);
-                      } else {
-                        throw 'Could not launch $url';
-                      }
-                    },
+                    onTap: () => _open('https://www.linkedin.com/in/roy15'),
                     child: ListTile(
                       leading: const CircleAvatar(
                         backgroundColor: Color(0xffd1ffeb),
@@ -154,28 +207,22 @@ class _AboutPageState extends State<AboutPage> {
                       title: Text(
                         'Bishal Roy',
                         style: TextStyle(
-                          color: Theme.of(context).colorScheme.onBackground,
+                          color: Theme.of(context).colorScheme.onSurface,
                         ),
                       ),
                       subtitle: Text(
                         'Lead Designer',
                         style: TextStyle(
-                          color: Theme.of(context).colorScheme.onBackground,
+                          color: Theme.of(context).colorScheme.onSurface,
                         ),
                       ),
                     ),
                   ),
                   InkWell(
                     borderRadius: BorderRadius.circular(15.0),
-                    onTap: () async {
-                      const url =
-                          'https://www.linkedin.com/in/sneha-soni-918224236';
-                      if (await launchUrlString(url)) {
-                        await launchUrlString(url);
-                      } else {
-                        throw 'Could not launch $url';
-                      }
-                    },
+                    onTap: () => _open(
+                      'https://www.linkedin.com/in/sneha-soni-918224236',
+                    ),
                     child: ListTile(
                       leading: const CircleAvatar(
                         backgroundColor: Color(0xffd1ffeb),
@@ -185,13 +232,13 @@ class _AboutPageState extends State<AboutPage> {
                       title: Text(
                         'Sneha Soni',
                         style: TextStyle(
-                          color: Theme.of(context).colorScheme.onBackground,
+                          color: Theme.of(context).colorScheme.onSurface,
                         ),
                       ),
                       subtitle: Text(
                         'Lead Design and Doccumentation',
                         style: TextStyle(
-                          color: Theme.of(context).colorScheme.onBackground,
+                          color: Theme.of(context).colorScheme.onSurface,
                         ),
                       ),
                     ),
@@ -208,13 +255,13 @@ class _AboutPageState extends State<AboutPage> {
                       title: Text(
                         'Abhidha Dixit',
                         style: TextStyle(
-                          color: Theme.of(context).colorScheme.onBackground,
+                          color: Theme.of(context).colorScheme.onSurface,
                         ),
                       ),
                       subtitle: Text(
                         'Lead Design and Doccumentation',
                         style: TextStyle(
-                          color: Theme.of(context).colorScheme.onBackground,
+                          color: Theme.of(context).colorScheme.onSurface,
                         ),
                       ),
                     ),
@@ -226,24 +273,17 @@ class _AboutPageState extends State<AboutPage> {
                       child: Text(
                         'Links',
                         style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.w600,
-                            color: Theme.of(context).colorScheme.onBackground),
+                          fontSize: 18,
+                          fontWeight: FontWeight.w600,
+                          color: Theme.of(context).colorScheme.onSurface,
+                        ),
                       ),
                     ),
                   ),
                   InkWell(
                     borderRadius: BorderRadius.circular(15.0),
-                    onTap: () async {
-                      if (await launchUrlString(
-                          'https://www.linkedin.com/in/sannidhyadubey')) {
-                        await launchUrlString(
-                          'https://www.linkedin.com/in/sannidhyadubey',
-                        );
-                      } else {
-                        throw 'Could not launch';
-                      }
-                    },
+                    onTap: () =>
+                        _open('https://www.linkedin.com/in/sannidhyadubey'),
                     child: ListTile(
                       leading: const CircleAvatar(
                         backgroundColor: Color(0xffd1ffeb),
@@ -253,29 +293,21 @@ class _AboutPageState extends State<AboutPage> {
                       title: Text(
                         'LinkedIn Profile',
                         style: TextStyle(
-                          color: Theme.of(context).colorScheme.onBackground,
+                          color: Theme.of(context).colorScheme.onSurface,
                         ),
                       ),
                       subtitle: Text(
                         'Latest news about the dev',
                         style: TextStyle(
-                          color: Theme.of(context).colorScheme.onBackground,
+                          color: Theme.of(context).colorScheme.onSurface,
                         ),
                       ),
                     ),
                   ),
                   InkWell(
                     borderRadius: BorderRadius.circular(15.0),
-                    onTap: () async {
-                      if (await launchUrlString(
-                          'https://github.com/TheGuyDangerous/Voicerra')) {
-                        await launchUrlString(
-                          'https://github.com/TheGuyDangerous/Voicerra',
-                        );
-                      } else {
-                        throw 'Could not launch';
-                      }
-                    },
+                    onTap: () =>
+                        _open('https://github.com/TheGuyDangerous/Voicerra'),
                     child: ListTile(
                       leading: const CircleAvatar(
                         backgroundColor: Color(0xffd1ffeb),
@@ -285,29 +317,22 @@ class _AboutPageState extends State<AboutPage> {
                       title: Text(
                         'Github',
                         style: TextStyle(
-                          color: Theme.of(context).colorScheme.onBackground,
+                          color: Theme.of(context).colorScheme.onSurface,
                         ),
                       ),
                       subtitle: Text(
                         'Check out our source code',
                         style: TextStyle(
-                          color: Theme.of(context).colorScheme.onBackground,
+                          color: Theme.of(context).colorScheme.onSurface,
                         ),
                       ),
                     ),
                   ),
                   InkWell(
                     borderRadius: BorderRadius.circular(15.0),
-                    onTap: () async {
-                      if (await launchUrlString(
-                          'https://github.com/TheGuyDangerous/Voicerra/issues/new')) {
-                        await launchUrlString(
-                          'https://github.com/TheGuyDangerous/Voicerra/issues/new',
-                        );
-                      } else {
-                        throw 'Could not launch';
-                      }
-                    },
+                    onTap: () => _open(
+                      'https://github.com/TheGuyDangerous/Voicerra/issues/new',
+                    ),
                     child: ListTile(
                       leading: const CircleAvatar(
                         backgroundColor: Color(0xffd1ffeb),
@@ -317,29 +342,20 @@ class _AboutPageState extends State<AboutPage> {
                       title: Text(
                         'Report Bug',
                         style: TextStyle(
-                          color: Theme.of(context).colorScheme.onBackground,
+                          color: Theme.of(context).colorScheme.onSurface,
                         ),
                       ),
                       subtitle: Text(
                         'Found a bug? Report here.',
                         style: TextStyle(
-                          color: Theme.of(context).colorScheme.onBackground,
+                          color: Theme.of(context).colorScheme.onSurface,
                         ),
                       ),
                     ),
                   ),
                   InkWell(
                     borderRadius: BorderRadius.circular(15.0),
-                    onTap: () async {
-                      if (await launchUrlString(
-                          'https://paypal.me/GuyDangerous')) {
-                        await launchUrlString(
-                          'https://paypal.me/GuyDangerous',
-                        );
-                      } else {
-                        throw 'Could not launch';
-                      }
-                    },
+                    onTap: () => _open('https://paypal.me/GuyDangerous'),
                     child: ListTile(
                       leading: const CircleAvatar(
                         backgroundColor: Color(0xffd1ffeb),
@@ -349,13 +365,13 @@ class _AboutPageState extends State<AboutPage> {
                       title: Text(
                         'Donate us!',
                         style: TextStyle(
-                          color: Theme.of(context).colorScheme.onBackground,
+                          color: Theme.of(context).colorScheme.onSurface,
                         ),
                       ),
                       subtitle: Text(
                         'using PayPal',
                         style: TextStyle(
-                          color: Theme.of(context).colorScheme.onBackground,
+                          color: Theme.of(context).colorScheme.onSurface,
                         ),
                       ),
                     ),
@@ -370,6 +386,8 @@ class _AboutPageState extends State<AboutPage> {
   }
 
   void _version() {
-    print('hihi');
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text('Voicerra ${_packageInfo.version}')));
   }
 }

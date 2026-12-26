@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 
 class BarIndicator extends StatelessWidget {
   const BarIndicator({
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {

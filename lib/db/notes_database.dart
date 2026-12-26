@@ -23,7 +23,7 @@ class NotesDatabase {
     return await openDatabase(path, version: 1, onCreate: _createDB);
   }
 
-  Future _createDB(Database db, int version) async {
+  Future<void> _createDB(Database db, int version) async {
     final idType = 'INTEGER PRIMARY KEY AUTOINCREMENT';
     final textType = 'TEXT NOT NULL';
     final boolType = 'BOOLEAN NOT NULL';
@@ -106,9 +106,9 @@ CREATE TABLE $tableNotes (
     );
   }
 
-  Future close() async {
+  Future<void> close() async {
     final db = await instance.database;
 
-    db.close();
+    await db.close();
   }
 }

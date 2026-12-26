@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:voicerra/Screens/about_page.dart';
 import 'package:voicerra/Screens/continuous.dart';
 import 'package:voicerra/Screens/translate.dart';
-import 'package:voicerra/widget/BarIndicator.dart';
+import 'package:voicerra/widget/bar_indicator.dart';
 import 'package:voicerra/widget/customappbar.dart';
 import 'package:sliding_up_panel/sliding_up_panel.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
@@ -13,7 +13,7 @@ import 'package:voicerra/widget/glass.dart';
 import 'package:voicerra/widget/more_options_card_widget.dart';
 
 class VoiceApp extends StatefulWidget {
-  const VoiceApp({Key? key}) : super(key: key);
+  const VoiceApp({super.key});
 
   @override
   State<VoiceApp> createState() => _VoiceAppState();
@@ -85,7 +85,7 @@ class _VoiceAppState extends State<VoiceApp> {
                                     fontFamily: 'Raleway',
                                     color: Theme.of(context)
                                         .colorScheme
-                                        .onBackground,
+                                        .onSurface,
                                     fontWeight: FontWeight.w400,
                                   ),
                                 ),
@@ -126,7 +126,7 @@ class _VoiceAppState extends State<VoiceApp> {
                             style: TextStyle(
                               fontFamily: 'Raleway',
                               fontSize: 24.0,
-                              color: Theme.of(context).colorScheme.onBackground,
+                              color: Theme.of(context).colorScheme.onSurface,
                               fontWeight: FontWeight.w400,
                             ),
                           ),
@@ -151,7 +151,7 @@ class _VoiceAppState extends State<VoiceApp> {
                       child: Text(
                         "Swipe Up for more",
                         style: TextStyle(
-                            color: Theme.of(context).colorScheme.onBackground,
+                            color: Theme.of(context).colorScheme.onSurface,
                             fontFamily: 'Raleway'),
                       ),
                     ),
@@ -170,7 +170,7 @@ class _VoiceAppState extends State<VoiceApp> {
                           style: TextStyle(
                             fontFamily: 'Raleway',
                             fontSize: 24.0,
-                            color: Theme.of(context).colorScheme.onBackground,
+                            color: Theme.of(context).colorScheme.onSurface,
                             fontWeight: FontWeight.w400,
                           ),
                         ),
@@ -245,7 +245,7 @@ class _VoiceAppState extends State<VoiceApp> {
       );
       if (available) {
         setState(() => _isListening = true);
-        _speech.listen(
+        await _speech.listen(
           onResult: (val) => setState(() {
             _text = val.recognizedWords;
             if (val.hasConfidenceRating && val.confidence > 0) {
@@ -256,13 +256,13 @@ class _VoiceAppState extends State<VoiceApp> {
       }
     } else {
       setState(() => _isListening = false);
-      _speech.stop();
+      await _speech.stop();
     }
   }
 
   void _copy() async {
     await Clipboard.setData(ClipboardData(text: _text));
-    Fluttertoast.showToast(
+    await Fluttertoast.showToast(
       msg: "✓   Copied to Clipboard",
       toastLength: Toast.LENGTH_SHORT,
     );

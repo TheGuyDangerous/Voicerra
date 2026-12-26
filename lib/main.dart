@@ -52,37 +52,37 @@ class MyApp extends StatelessWidget {
           ),
         ),
         textTheme: TextTheme(
-          headline1: GoogleFonts.getFont(
+          displayLarge: GoogleFonts.getFont(
             'Raleway',
             fontSize: 24,
             fontWeight: FontWeight.bold,
             color: const Color(0xa3ffffff),
           ),
-          headline2: GoogleFonts.getFont(
+          displayMedium: GoogleFonts.getFont(
             'Raleway',
             fontSize: 17,
             fontWeight: FontWeight.w500,
             color: const Color(0xC5000000),
           ),
-          subtitle1: GoogleFonts.getFont(
+          titleMedium: GoogleFonts.getFont(
             'Raleway',
             fontSize: 24,
             fontWeight: FontWeight.w300,
             color: const Color(0xFF777777),
           ),
-          subtitle2: GoogleFonts.getFont(
+          titleSmall: GoogleFonts.getFont(
             'Raleway',
             fontSize: 13,
             fontWeight: FontWeight.w500,
             color: const Color(0xFF777777),
           ),
-          bodyText1: GoogleFonts.getFont(
+          bodyLarge: GoogleFonts.getFont(
             'Raleway',
             fontSize: 20,
             fontWeight: FontWeight.w500,
             color: const Color(0xffd1ffeb),
           ),
-          bodyText2: GoogleFonts.getFont(
+          bodyMedium: GoogleFonts.getFont(
             'Raleway',
             fontSize: 20,
             fontWeight: FontWeight.w500,
@@ -130,37 +130,37 @@ class MyApp extends StatelessWidget {
           ),
         ),
         textTheme: TextTheme(
-          headline1: GoogleFonts.getFont(
+          displayLarge: GoogleFonts.getFont(
             'Raleway',
             fontSize: 24,
             fontWeight: FontWeight.bold,
             color: const Color(0xa3ffffff),
           ),
-          headline2: GoogleFonts.getFont(
+          displayMedium: GoogleFonts.getFont(
             'Raleway',
             fontSize: 17,
             fontWeight: FontWeight.w500,
             color: const Color(0xecffffff),
           ),
-          subtitle1: GoogleFonts.getFont(
+          titleMedium: GoogleFonts.getFont(
             'Raleway',
             fontSize: 24,
             fontWeight: FontWeight.w300,
             color: const Color(0xFF777777),
           ),
-          subtitle2: GoogleFonts.getFont(
+          titleSmall: GoogleFonts.getFont(
             'Raleway',
             fontSize: 13,
             fontWeight: FontWeight.w500,
             color: const Color(0xFF777777),
           ),
-          bodyText1: GoogleFonts.getFont(
+          bodyLarge: GoogleFonts.getFont(
             'Raleway',
             fontSize: 20,
             fontWeight: FontWeight.w500,
             color: const Color(0xffd1ffeb),
           ),
-          bodyText2: GoogleFonts.getFont(
+          bodyMedium: GoogleFonts.getFont(
             'Raleway',
             fontSize: 20,
             fontWeight: FontWeight.w500,
@@ -239,7 +239,7 @@ class _MainPageState extends State<MainPage> {
                               top: BorderSide(
                                   width: 3.0,
                                   color: Color(
-                                      0xffffff))) //for animation in bottom navigation bar
+                                      0x00ffffff))) //for animation in bottom navigation bar
                           : null,
                     ),
                     child: Icon(

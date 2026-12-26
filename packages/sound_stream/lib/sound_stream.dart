@@ -1,24 +1,22 @@
-library sound_stream;
+// The enum values mirror the native plugin's status names.
+// ignore_for_file: constant_identifier_names
+
+library;
 
 import 'dart:async';
-import 'dart:typed_data';
 
 import 'package:flutter/services.dart';
 
 part 'recorder_stream.dart';
 part 'player_stream.dart';
 
-const MethodChannel _methodChannel =
-    const MethodChannel('vn.casperpas.sound_stream:methods');
+const MethodChannel _methodChannel = MethodChannel(
+  'vn.casperpas.sound_stream:methods',
+);
 
 final _eventsStreamController = StreamController<dynamic>.broadcast();
 
-enum SoundStreamStatus {
-  Unset,
-  Initialized,
-  Playing,
-  Stopped,
-}
+enum SoundStreamStatus { Unset, Initialized, Playing, Stopped }
 
 class SoundStream {
   static final SoundStream _instance = SoundStream._internal();
