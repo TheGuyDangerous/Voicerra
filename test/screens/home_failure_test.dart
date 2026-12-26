@@ -29,4 +29,20 @@ void main() {
     expect(find.textContaining('stopped listening'), findsOneWidget);
     expect(find.byType(ListeningWave), findsNothing);
   });
+
+  testWidgets('says when listening cannot start', (tester) async {
+    mockChannel('flutter.baseflow.com/permissions/methods', (_) => {7: 1});
+    mockChannel('plugin.csdcorp.com/speech_to_text', (call) {
+      if (call.method != 'listen') return true;
+      throw PlatformException(code: 'noRecognizerError');
+    });
+    await pumpScreen(tester, const HomeScreen());
+
+    await tester.tap(find.byTooltip('Start listening'));
+    await tester.pump();
+    await tester.pump();
+
+    expect(find.textContaining('no speech recognition'), findsOneWidget);
+    expect(find.byType(ListeningWave), findsNothing);
+  });
 }

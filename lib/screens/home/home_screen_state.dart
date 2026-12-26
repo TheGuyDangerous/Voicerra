@@ -39,21 +39,20 @@ class HomeScreenState extends State<HomeScreen> {
   Future<void> _toggleListening() async {
     if (_isListening) return _stopListening();
     if (!await askForMicrophone(context) || !mounted) return;
-    final bool isAvailable;
     try {
-      isAvailable = await _speech.initialize(
+      final isAvailable = await _speech.initialize(
         onStatus: (status) {
           if (status == SpeechToText.doneStatus) _showListening(false);
         },
         onError: (_) => _showFailure(speechStopped),
       );
+      if (!mounted) return;
+      if (!isAvailable) return showPermissionMessage(context, speechDenied);
+      _showListening(true);
+      await _speech.listen(onResult: _showResult);
     } catch (_) {
-      return _showFailure(speechMissing);
+      _showFailure(speechMissing);
     }
-    if (!mounted) return;
-    if (!isAvailable) return showPermissionMessage(context, speechDenied);
-    _showListening(true);
-    await _speech.listen(onResult: _showResult);
   }
 
   Future<void> _stopListening() async {
