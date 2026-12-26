@@ -8,16 +8,16 @@ import 'package:voicerra/services/recordings_service.dart';
 import 'package:voicerra/utils/messages.dart';
 import 'package:voicerra/utils/permissions.dart';
 import 'package:voicerra/utils/recording_names.dart';
-import 'package:voicerra/widgets/common/page_header.dart';
 import 'package:voicerra/widgets/common/sliding_panel.dart';
-import 'package:voicerra/widgets/recorder/recorder_controls.dart';
-import 'package:voicerra/widgets/recorder/recorder_status.dart';
-import 'package:voicerra/widgets/recorder/recorder_timer.dart';
+import 'package:voicerra/widgets/recorder/recorder_body.dart';
 import 'package:voicerra/widgets/recorder/recording_list.dart';
 import 'package:voicerra/widgets/recorder/title_sheet.dart';
 
 class RecorderScreenState extends State<RecorderScreen> {
-  final RecorderController _recorder = RecorderController();
+  late final RecorderController _recorder = RecorderController(
+    onEndedBySystem: () =>
+        _recoverDraft('The phone ended the recording. It is saved.'),
+  );
   final PlayerController _player = PlayerController();
   late final AppLifecycleListener _lifecycle;
   List<File> _recordings = [];
@@ -26,7 +26,7 @@ class RecorderScreenState extends State<RecorderScreen> {
   void initState() {
     super.initState();
     _lifecycle = AppLifecycleListener(onHide: _recorder.pause);
-    _loadRecordings();
+    _recoverDraft('An unsaved recording is back in the Recorder.');
   }
 
   @override
@@ -37,19 +37,26 @@ class RecorderScreenState extends State<RecorderScreen> {
     super.dispose();
   }
 
+  Future<void> _recoverDraft(String message) async {
+    await attempt(context, () async {
+      final isRecovered = await _recorder.recoverDraft();
+      if (isRecovered && mounted) showMessage(context, message);
+    }, onError: 'Saving failed. The recording is kept for the next try.');
+    await _loadRecordings();
+  }
+
   Future<void> _loadRecordings() async {
     final recordings = await const RecordingsService().list();
     if (mounted) setState(() => _recordings = recordings);
   }
 
   Future<void> _record() async {
-    if (!await askForMicrophone(context)) return;
-    await _player.stop();
-    try {
+    if (!await askForMicrophone(context) || !mounted) return;
+    await attempt(context, () async {
+      await _player.stop();
       await _recorder.start();
-    } catch (_) {
-      if (mounted) showMessage(context, 'The recording could not start.');
-    }
+    }, onError: 'The recording could not start.');
+    await _loadRecordings();
   }
 
   Future<void> _save() async {
@@ -58,9 +65,14 @@ class RecorderScreenState extends State<RecorderScreen> {
       heading: 'Save Recording',
       label: 'Name the recording',
     );
-    if (title == null) return;
-    await _recorder.save(recordingTitle(title, DateTime.now()));
-    await _loadRecordings();
+    if (title == null || !mounted) return;
+    final name = recordingTitle(title, DateTime.now());
+    await attempt(
+      context,
+      () => _recorder.save(name),
+      onError: 'The recording could not be saved.',
+    );
+    await _recoverDraft('The recording was saved under its date.');
   }
 
   @override
@@ -68,21 +80,10 @@ class RecorderScreenState extends State<RecorderScreen> {
     return Scaffold(
       resizeToAvoidBottomInset: false,
       body: SlidingPanel(
-        body: Column(
-          children: [
-            PageHeader(
-              title: 'Recorder',
-              trailing: RecorderStatus(recorder: _recorder),
-            ),
-            RecorderTimer(stopWatch: _recorder.stopWatch),
-            const Spacer(),
-            RecorderControls(
-              recorder: _recorder,
-              onRecord: _record,
-              onSave: _save,
-            ),
-            const Spacer(),
-          ],
+        body: RecorderBody(
+          recorder: _recorder,
+          onRecord: _record,
+          onSave: _save,
         ),
         children: [
           RecordingList(

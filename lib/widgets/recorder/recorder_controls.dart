@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/screens/recorder/recorder_controller.dart';
+import 'package:voicerra/utils/messages.dart';
 import 'package:voicerra/widgets/common/round_button.dart';
 
 class RecorderControls extends StatelessWidget {
@@ -14,10 +15,18 @@ class RecorderControls extends StatelessWidget {
     required this.onSave,
   });
 
-  VoidCallback get _onMainPressed {
-    if (recorder.isRecording) return recorder.pause;
-    if (recorder.isPaused) return recorder.resume;
-    return onRecord;
+  void _pressMain(BuildContext context) {
+    if (recorder.isRecording) {
+      recorder.pause();
+    } else if (recorder.isPaused) {
+      attempt(
+        context,
+        recorder.resume,
+        onError: 'The recording could not go on.',
+      );
+    } else {
+      onRecord();
+    }
   }
 
   @override
@@ -33,7 +42,11 @@ class RecorderControls extends StatelessWidget {
             maintainAnimation: true,
             maintainState: true,
             child: IconButton(
-              onPressed: recorder.cancel,
+              onPressed: () => attempt(
+                context,
+                recorder.cancel,
+                onError: 'The recording could not be discarded.',
+              ),
               tooltip: 'Discard',
               icon: const Icon(Icons.close),
             ),
@@ -44,7 +57,7 @@ class RecorderControls extends StatelessWidget {
                 : Icons.fiber_manual_record,
             color: recorder.isRecording ? Colors.red : Colors.green,
             tooltip: recorder.isRecording ? 'Pause' : 'Record',
-            onPressed: _onMainPressed,
+            onPressed: () => _pressMain(context),
           ),
           Visibility(
             visible: recorder.isPaused,

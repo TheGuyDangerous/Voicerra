@@ -5,6 +5,7 @@ import 'package:path/path.dart' as p;
 import 'package:voicerra/services/recordings_service.dart';
 
 import '../helpers/app_driver.dart';
+import '../helpers/wav_bytes.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -20,7 +21,7 @@ void main() {
   Future<File> record(String title) async {
     final draft = await service.draft();
     draft.writeAsBytesSync([1, 2, 3]);
-    return service.save(draft, title);
+    return service.save(title);
   }
 
   test('a saved draft is listed under its title', () async {
@@ -46,5 +47,27 @@ void main() {
     expect(p.basename(renamed.path), 'Interview.wav');
     expect(renamed.parent.path, recording.parent.path);
     expect((await service.rename(renamed, 'Interview')).path, renamed.path);
+  });
+
+  test('a draft that was never closed is saved with its length', () async {
+    final draft = await service.draft();
+    draft.writeAsBytesSync(List.filled(44, 0) + List.filled(96000, 7));
+
+    expect(await service.recoverDraft(), isTrue);
+
+    final header = await readHeader((await service.list()).single);
+    expect(header.audioLength, 96000);
+    expect(header.byteRate, 96000);
+    expect(draft.existsSync(), isFalse);
+  });
+
+  test('there is nothing to recover without audio', () async {
+    expect(await service.recoverDraft(), isFalse);
+
+    final draft = await service.draft();
+    draft.writeAsBytesSync(List.filled(44, 0));
+
+    expect(await service.recoverDraft(), isFalse);
+    expect(await service.list(), isEmpty);
   });
 }

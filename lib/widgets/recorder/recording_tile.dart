@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
 import 'package:voicerra/screens/recorder/player_controller.dart';
 import 'package:voicerra/utils/format.dart';
+import 'package:voicerra/utils/messages.dart';
 import 'package:voicerra/widgets/common/round_button.dart';
 import 'package:voicerra/widgets/recorder/recording_menu.dart';
 
@@ -43,7 +44,13 @@ class RecordingTile extends StatelessWidget {
           icon: isPlaying ? Icons.stop : Icons.play_arrow,
           color: Colors.green,
           tooltip: isPlaying ? 'Stop' : 'Play',
-          onPressed: canPlay ? () => player.toggle(recording) : null,
+          onPressed: canPlay
+              ? () => attempt(
+                  context,
+                  () => player.toggle(recording),
+                  onError: 'This recording could not be played.',
+                )
+              : null,
         ),
         title: Text(
           p.basenameWithoutExtension(recording.path),

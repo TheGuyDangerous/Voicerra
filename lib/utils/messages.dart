@@ -1,5 +1,17 @@
 import 'package:material_ui/material_ui.dart';
 
+Future<void> attempt(
+  BuildContext context,
+  Future<void> Function() action, {
+  required String onError,
+}) async {
+  try {
+    await action();
+  } catch (_) {
+    if (context.mounted) showMessage(context, onError);
+  }
+}
+
 void showMessage(
   BuildContext context,
   String message, {

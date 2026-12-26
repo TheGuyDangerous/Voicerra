@@ -5,6 +5,7 @@ import 'package:path/path.dart' as p;
 import 'package:share_plus/share_plus.dart';
 import 'package:voicerra/screens/recorder/player_controller.dart';
 import 'package:voicerra/services/recordings_service.dart';
+import 'package:voicerra/utils/messages.dart';
 import 'package:voicerra/utils/recording_names.dart';
 import 'package:voicerra/widgets/recorder/delete_dialog.dart';
 import 'package:voicerra/widgets/recorder/title_sheet.dart';
@@ -38,19 +39,21 @@ class RecordingMenu extends StatelessWidget {
       heading: 'Rename',
       label: 'New Name',
     );
-    if (title == null) return;
-    await player.stop();
-    await const RecordingsService().rename(
-      recording,
-      recordingTitle(title, DateTime.now()),
-    );
+    if (title == null || !context.mounted) return;
+    final name = recordingTitle(title, DateTime.now());
+    await attempt(context, () async {
+      await player.stop();
+      await const RecordingsService().rename(recording, name);
+    }, onError: 'The recording could not be renamed.');
     onChanged();
   }
 
   Future<void> _delete(BuildContext context) async {
-    if (!await confirmDelete(context)) return;
-    await player.stop();
-    await recording.delete();
+    if (!await confirmDelete(context) || !context.mounted) return;
+    await attempt(context, () async {
+      await player.stop();
+      await recording.delete();
+    }, onError: 'The recording could not be deleted.');
     onChanged();
   }
 

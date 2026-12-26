@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:record/record.dart';
@@ -11,25 +9,33 @@ class RecorderController with ChangeNotifier {
   static const RecordingsService _recordings = RecordingsService();
   static const RecordConfig _config = RecordConfig(
     encoder: AudioEncoder.wav,
-    sampleRate: 48000,
+    sampleRate: RecordingsService.sampleRate,
     numChannels: 1,
   );
 
+  final VoidCallback onEndedBySystem;
   final StopWatchTimer stopWatch = StopWatchTimer();
   AudioRecorder? _recorder;
   RecordState _state = RecordState.stop;
+
+  RecorderController({required this.onEndedBySystem});
 
   bool get isRecording => _state == RecordState.record;
   bool get isPaused => _state == RecordState.pause;
   bool get isIdle => _state == RecordState.stop;
 
+  Future<bool> recoverDraft() async =>
+      _recorder == null && await _recordings.recoverDraft();
+
   Future<void> start() async {
     if (_recorder != null) return;
     final recorder = AudioRecorder();
     _recorder = recorder;
-    recorder.onStateChanged().listen(_showState);
-    final draft = await _recordings.draft();
+    recorder.onStateChanged().listen(_showState, onError: (_) {});
+    recorder.onStopped().listen(_handleStop);
     try {
+      await _recordings.recoverDraft();
+      final draft = await _recordings.draft();
       await recorder.start(_config, path: draft.path);
     } catch (_) {
       await _close();
@@ -43,15 +49,28 @@ class RecorderController with ChangeNotifier {
 
   Future<void> resume() async => _recorder?.resume();
 
-  Future<File> save(String title) async {
-    await _recorder?.stop();
-    await _close();
-    return _recordings.save(await _recordings.draft(), title);
+  Future<void> save(String title) async {
+    if (_recorder == null) return;
+    try {
+      await _recorder?.stop();
+    } finally {
+      await _close();
+    }
+    await _recordings.save(title);
   }
 
   Future<void> cancel() async {
-    await _recorder?.cancel();
+    try {
+      await _recorder?.cancel();
+    } finally {
+      await _close();
+    }
+  }
+
+  Future<void> _handleStop(RecordStop stop) async {
+    if (stop.reason == RecordStopReason.stop) return;
     await _close();
+    onEndedBySystem();
   }
 
   Future<void> _close() async {

@@ -17,7 +17,13 @@ class PlayerController with ChangeNotifier {
     await session.configure(const AudioSessionConfiguration.speech());
     final player = AudioPlayer();
     _player = player;
-    duration = await player.setFilePath(recording.path) ?? Duration.zero;
+    try {
+      duration = await player.setFilePath(recording.path) ?? Duration.zero;
+    } catch (_) {
+      if (_player != player) return;
+      await stop();
+      rethrow;
+    }
     if (_player != player) return;
     playingPath = recording.path;
     notifyListeners();
