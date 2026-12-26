@@ -67,4 +67,16 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     expect(service.isRunning, isFalse);
   });
+
+  testWidgets('stops in the background', (tester) async {
+    mockChannel(permissions, (_) => {7: 1});
+    final service = FakeDeepgramService();
+    await pumpScreen(tester, NonstopScreen(service: service));
+    await tester.tap(find.byTooltip('Start'));
+    await tester.pumpAndSettle();
+
+    sendToBackground(tester);
+
+    expect(service.isRunning, isFalse);
+  });
 }

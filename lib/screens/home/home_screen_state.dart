@@ -39,6 +39,7 @@ class HomeScreenState extends State<HomeScreen> {
 
   Future<void> _toggleListening() async {
     if (_isListening) return _stopListening();
+    if (!await askForMicrophone(context) || !mounted) return;
     final isAvailable = await _speech.initialize(
       onStatus: (status) {
         if (status == SpeechToText.doneStatus) _showListening(false);

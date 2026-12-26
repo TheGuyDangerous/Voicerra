@@ -7,7 +7,15 @@ import 'package:voicerra/widgets/common/listening_wave.dart';
 import '../helpers/app_driver.dart';
 
 void main() {
+  void mockMicrophone({required bool isAllowed}) {
+    mockChannel(
+      'flutter.baseflow.com/permissions/methods',
+      (_) => {7: isAllowed ? 1 : 0},
+    );
+  }
+
   List<MethodCall> mockSpeech({required bool isAllowed}) {
+    mockMicrophone(isAllowed: true);
     return mockChannel(
       'plugin.csdcorp.com/speech_to_text',
       (call) => call.method == 'stop' ? null : isAllowed,
@@ -20,7 +28,19 @@ void main() {
     await tester.pump();
   }
 
-  testWidgets('says what to do when the permission is denied', (tester) async {
+  testWidgets('does not listen without the microphone', (tester) async {
+    final calls = mockSpeech(isAllowed: true);
+    mockMicrophone(isAllowed: false);
+    await pumpScreen(tester, const HomeScreen());
+
+    await startListening(tester);
+
+    expect(find.textContaining('Voicerra cannot hear you'), findsOneWidget);
+    expect(find.byType(ListeningWave), findsNothing);
+    expect(calls, isEmpty);
+  });
+
+  testWidgets('says what to do when speech is denied', (tester) async {
     mockSpeech(isAllowed: false);
     await pumpScreen(tester, const HomeScreen());
 
@@ -62,6 +82,17 @@ void main() {
 
     expect(calls.map((call) => call.method), contains('stop'));
     await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 5));
+  });
+
+  testWidgets('releases the microphone in the background', (tester) async {
+    final calls = mockSpeech(isAllowed: true);
+    await pumpScreen(tester, const HomeScreen());
+    await startListening(tester);
+
+    sendToBackground(tester);
+
+    expect(calls.map((call) => call.method), contains('stop'));
     await tester.pump(const Duration(seconds: 5));
   });
 }

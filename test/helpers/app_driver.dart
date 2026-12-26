@@ -33,3 +33,14 @@ List<MethodCall> mockChannel(
   addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
   return calls;
 }
+
+void sendToBackground(WidgetTester tester) {
+  tester.binding
+    ..handleAppLifecycleStateChanged(AppLifecycleState.inactive)
+    ..handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+  addTearDown(
+    () => tester.binding
+      ..handleAppLifecycleStateChanged(AppLifecycleState.inactive)
+      ..handleAppLifecycleStateChanged(AppLifecycleState.resumed),
+  );
+}
