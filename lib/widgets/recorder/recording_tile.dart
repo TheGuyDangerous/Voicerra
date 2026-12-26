@@ -25,10 +25,11 @@ class RecordingTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isPlaying = player.playingPath == recording.path;
+    final stat = recording.statSync();
     final details = [
       if (isPlaying) formatDuration(player.duration),
-      formatFileSize(recording.lengthSync()),
-      formatRecordedAt(recording.lastModifiedSync(), DateTime.now()),
+      formatFileSize(stat.size),
+      formatRecordedAt(stat.modified, DateTime.now()),
     ];
 
     return Card(
