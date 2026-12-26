@@ -5,14 +5,11 @@ import 'package:voicerra/main.dart';
 import 'package:voicerra/theme/color_scheme.dart';
 
 void main() {
-  // Importing main.dart compiles every screen and its plugins' Dart code, so
-  // an API break in a dependency fails here even without a device.
   test('MyApp is the root widget', () {
     expect(const MyApp(), isA<StatelessWidget>());
   });
 
   testWidgets('home screen renders its shortcuts', (tester) async {
-    // Wide enough for the square glyphs of the test font.
     tester.view.physicalSize = const Size(1600, 3200);
     tester.view.devicePixelRatio = 2.5;
     addTearDown(tester.view.reset);

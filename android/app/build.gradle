@@ -1,14 +1,11 @@
 plugins {
     id "com.android.application"
     id "org.jetbrains.kotlin.android"
-    // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id "dev.flutter.flutter-gradle-plugin"
 }
 
 android {
     namespace = "com.voicerra.voicerra"
-    // permission_handler_android 14.2 compiles against 37 (Flutter 3.44 defaults
-    // to 36); SDKs are backward compatible, so use the highest.
     compileSdk = Math.max(flutter.compileSdkVersion, 37)
     ndkVersion = flutter.ndkVersion
 
@@ -18,7 +15,6 @@ android {
     }
 
     defaultConfig {
-        // Kept as-is so existing installs keep updating in place.
         applicationId = "com.voicerra"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
@@ -28,8 +24,6 @@ android {
 
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
             signingConfig = signingConfigs.debug
         }
     }

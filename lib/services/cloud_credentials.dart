@@ -2,13 +2,6 @@ import 'dart:convert';
 
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
-/// A Google Cloud service-account key that the user supplied at runtime.
-///
-/// Online transcription used to read a key bundled in the app's assets, which
-/// shipped the private key inside every APK. The key is now pasted (or
-/// imported) by the user in Settings and kept in [SecretStore].
-///
-/// [toString] never includes key material, so instances are safe to log.
 class ServiceAccountKey {
   const ServiceAccountKey._({
     required this.clientEmail,
@@ -16,28 +9,17 @@ class ServiceAccountKey {
     required this.json,
   });
 
-  /// The service account's e-mail, e.g. `name@project.iam.gserviceaccount.com`.
   final String clientEmail;
 
-  /// The Google Cloud project the key belongs to, if the JSON names one.
   final String? projectId;
 
-  /// The key as compact JSON, ready for `ServiceAccount.fromString`.
-  ///
-  /// Contains the private key: never log or display it.
   final String json;
 
-  /// Largest input accepted; real keys are about 2.3 KB.
   static const int maxLength = 64 * 1024;
 
   static const String _pemHeader = '-----BEGIN PRIVATE KEY-----';
   static const String _pemFooter = '-----END PRIVATE KEY-----';
 
-  /// Parses and validates a service-account key file's contents.
-  ///
-  /// Checks the fields Google's auth library needs (`type`, `client_email`,
-  /// `client_id`, `private_key`) so mistakes are reported when the key is
-  /// saved rather than when a transcription fails.
   static ServiceAccountKeyResult parse(String input) {
     final text = input.trim();
     if (text.isEmpty) {
@@ -110,7 +92,6 @@ class ServiceAccountKey {
       'ServiceAccountKey($clientEmail${projectId == null ? '' : ', $projectId'})';
 }
 
-/// Result of [ServiceAccountKey.parse].
 sealed class ServiceAccountKeyResult {
   const ServiceAccountKeyResult();
 }
@@ -124,11 +105,9 @@ final class ValidServiceAccountKey extends ServiceAccountKeyResult {
 final class InvalidServiceAccountKey extends ServiceAccountKeyResult {
   const InvalidServiceAccountKey(this.message);
 
-  /// A message that can be shown to the user. Never contains key material.
   final String message;
 }
 
-/// Minimal key-value store for secrets, so storage can be faked in tests.
 abstract interface class SecretStore {
   Future<String?> read(String key);
 
@@ -137,7 +116,6 @@ abstract interface class SecretStore {
   Future<void> delete(String key);
 }
 
-/// [SecretStore] backed by the Android Keystore / iOS Keychain.
 class SecureSecretStore implements SecretStore {
   const SecureSecretStore([this._storage = const FlutterSecureStorage()]);
 
@@ -154,20 +132,15 @@ class SecureSecretStore implements SecretStore {
   Future<void> delete(String key) => _storage.delete(key: key);
 }
 
-/// Loads and saves the Google Cloud credentials used for online transcription.
 class CloudCredentialsRepository {
   const CloudCredentialsRepository({
     SecretStore store = const SecureSecretStore(),
   }) : _store = store;
 
-  /// Storage key for the service-account JSON.
   static const String storageKey = 'google_cloud_service_account_json';
 
   final SecretStore _store;
 
-  /// Returns the saved key, or `null` when none is configured.
-  ///
-  /// A stored value that no longer validates is treated as not configured.
   Future<ServiceAccountKey?> load() async {
     final raw = await _store.read(storageKey);
     if (raw == null || raw.isEmpty) return null;
@@ -177,7 +150,6 @@ class CloudCredentialsRepository {
     };
   }
 
-  /// Validates [input] and saves it when valid. Invalid input is not stored.
   Future<ServiceAccountKeyResult> save(String input) async {
     final result = ServiceAccountKey.parse(input);
     if (result is ValidServiceAccountKey) {
@@ -186,6 +158,5 @@ class CloudCredentialsRepository {
     return result;
   }
 
-  /// Removes the saved key, turning online transcription off.
   Future<void> clear() => _store.delete(storageKey);
 }

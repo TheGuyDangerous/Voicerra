@@ -1,10 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Shows a modal bottom sheet made of a body and a footer that stay above the
-/// keyboard.
-///
-/// Replaces `showSlidingBottomSheet`/`SlidingSheetDialog` from the
-/// unmaintained `sliding_sheet` package, which no longer compiles.
 Future<T?> showSheetDialog<T>(
   BuildContext context, {
   required WidgetBuilder builder,

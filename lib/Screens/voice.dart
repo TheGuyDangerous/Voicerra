@@ -48,14 +48,12 @@ class _VoiceAppState extends State<VoiceApp> {
             SlidingUpPanel(
               minHeight: panelHeightClosed,
               maxHeight: panelHeightOpen,
-              backdropEnabled: true, //darken background if panel is open
+              backdropEnabled: true,
               parallaxEnabled: true,
               color: Colors.transparent,
               panel: Container(
                 decoration: BoxDecoration(
-                  // background color of panel
                   color: Theme.of(context).colorScheme.onSecondary,
-                  // rounded corners of panel
                   borderRadius: const BorderRadius.only(
                     topLeft: Radius.circular(24.0),
                     topRight: Radius.circular(24.0),

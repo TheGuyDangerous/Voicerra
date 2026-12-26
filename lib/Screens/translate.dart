@@ -46,10 +46,10 @@ class _TranslatePageState extends State<TranslatePage> {
                     maxLines: 5,
                     decoration: const InputDecoration(
                       hintText: ' Enter text ',
-                    ), // Input Decoration
+                    ),
                     onChanged: (text) async {
                       final translation = await text.translate(
-                          from: 'auto', //Detect Language
+                          from: 'auto',
                           to: 'en');
                       setState(() {
                         translated = translation.text;
@@ -72,7 +72,7 @@ class _TranslatePageState extends State<TranslatePage> {
               ),
             ),
           ],
-        ), // Card
+        ),
       );
 
   void _copy() async {

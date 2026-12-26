@@ -47,12 +47,10 @@ extension FileExtention on FileSystemEntity {
 String durationFormat(Duration duration) =>
     duration.toString().split('.').first.padLeft(8, "0");
 
-/// Timestamp format used in the default name of a new recording.
 final DateFormat recordingTimestampFormat = DateFormat(
   'h_mm a - EEE, d MMM, yyyy',
 );
 
-/// The trimmed [input], or `Recording_<timestamp>` when it is blank.
 String recordingTitleOrDefault(
   String input,
   DateTime now, [
@@ -63,8 +61,5 @@ String recordingTitleOrDefault(
   return 'Recording_${(format ?? recordingTimestampFormat).format(now)}';
 }
 
-/// Path of the recording at [path] after renaming it to [title].
-///
-/// Keeps the directory and appends `.extension`.
 String renamedRecordingPath(String path, String title, String extension) =>
     p.join(p.dirname(path), '$title.$extension');

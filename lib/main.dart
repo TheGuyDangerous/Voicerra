@@ -239,7 +239,7 @@ class _MainPageState extends State<MainPage> {
                               top: BorderSide(
                                   width: 3.0,
                                   color: Color(
-                                      0x00ffffff))) //for animation in bottom navigation bar
+                                      0x00ffffff)))
                           : null,
                     ),
                     child: Icon(

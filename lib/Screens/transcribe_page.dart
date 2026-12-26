@@ -11,7 +11,6 @@ import 'package:voicerra/services/cloud_credentials.dart';
 import 'package:voicerra/widget/bar_indicator.dart';
 import 'package:voicerra/widget/customappbar.dart';
 
-/// Picks a WAV file and returns its bytes, or `null` if cancelled.
 typedef AudioPicker = Future<List<int>?> Function();
 
 Future<List<int>?> _pickWavFromStorage() async {
@@ -72,7 +71,6 @@ class _TranscribePageState extends State<TranscribePage> {
   }
 
   Future<void> transcribe() async {
-    // The key may have been removed in Settings since the page was built.
     final key = await widget.credentials.load();
     if (!mounted) return;
     if (key == null) {
@@ -107,7 +105,6 @@ class _TranscribePageState extends State<TranscribePage> {
             : transcript;
       });
     } catch (error) {
-      // Only the type is logged: messages from the auth layer can quote input.
       debugPrint('Online transcription failed: ${error.runtimeType}');
       if (!mounted) return;
       setState(() {
@@ -140,14 +137,12 @@ class _TranscribePageState extends State<TranscribePage> {
             SlidingUpPanel(
               minHeight: panelHeightClosed,
               maxHeight: panelHeightOpen,
-              backdropEnabled: true, //darken background if panel is open
+              backdropEnabled: true,
               parallaxEnabled: true,
               color: Colors.transparent,
               panel: Container(
                 decoration: BoxDecoration(
-                  // background color of panel
                   color: Theme.of(context).colorScheme.onSecondary,
-                  // rounded corners of panel
                   borderRadius: const BorderRadius.only(
                     topLeft: Radius.circular(24.0),
                     topRight: Radius.circular(24.0),
@@ -315,7 +310,6 @@ class _TranscribePageState extends State<TranscribePage> {
                   const SizedBox(width: 35.0),
                   Icon(Iconsax.folder, size: 30, color: onSurface),
                   const SizedBox(width: 25.0),
-                  // Flexible so narrow screens wrap instead of overflowing.
                   Flexible(
                     child: Text(
                       'Pick an audio file',

@@ -4,7 +4,6 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:voicerra/services/cloud_credentials.dart';
 
-/// Reads a key file picked by the user, or returns `null` if cancelled.
 typedef KeyFilePicker = Future<String?> Function();
 
 Future<String?> _pickKeyFileFromStorage() async {
@@ -16,8 +15,6 @@ Future<String?> _pickKeyFileFromStorage() async {
   return utf8.decode(await file.readAsBytes());
 }
 
-/// Settings screen where the user supplies the Google Cloud service-account
-/// key used for online transcription.
 class CloudCredentialsPage extends StatefulWidget {
   const CloudCredentialsPage({
     super.key,
@@ -70,7 +67,6 @@ class _CloudCredentialsPageState extends State<CloudCredentialsPage> {
         case ValidServiceAccountKey(:final key):
           _current = key;
           _error = null;
-          // Do not leave the private key on screen.
           _controller.clear();
         case InvalidServiceAccountKey(:final message):
           _error = message;

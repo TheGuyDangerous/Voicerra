@@ -46,14 +46,12 @@ class _BetaVoiceState extends State<BetaVoice> {
     }
   }
 
-  /// This has to happen only once per app
   void _initSpeech() async {
     _speechAvailable = await _speechToText.initialize(
         onError: errorListener, onStatus: statusListener);
     setState(() {});
   }
 
-  /// Each time to start a speech recognition session
   Future<void> _startListening() async {
     await _stopListening();
     await Future<void>.delayed(const Duration(milliseconds: 50));
@@ -70,10 +68,6 @@ class _BetaVoiceState extends State<BetaVoice> {
     });
   }
 
-  /// Manually stop the active speech recognition session
-  /// Note that there are also timeouts that each platform enforces
-  /// and the SpeechToText plugin supports setting timeouts on the
-  /// listen method.
   Future<void> _stopListening() async {
     setState(() {
       _speechEnabled = false;
@@ -81,8 +75,6 @@ class _BetaVoiceState extends State<BetaVoice> {
     await _speechToText.stop();
   }
 
-  /// This is the callback that the SpeechToText plugin calls when
-  /// the platform returns recognized words.
   void _onSpeechResult(SpeechRecognitionResult result) {
     setState(() {
       _currentWords = result.recognizedWords;

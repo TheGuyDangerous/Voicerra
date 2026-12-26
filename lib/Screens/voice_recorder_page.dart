@@ -184,7 +184,6 @@ class _RecPageState extends State<RecPage>
   @override
   Widget build(BuildContext context) {
     void saveAudioBottomSheet() async {
-      //TO SAVE AUDIO USING BOTTOM SHEET
       TextEditingController recordingTitle = TextEditingController();
 
       await showSheetDialog<void>(
@@ -207,7 +206,7 @@ class _RecPageState extends State<RecPage>
                           Padding(
                             padding: const EdgeInsets.only(bottom: 12.0),
                             child: Text(
-                              'Save Recording', //record bottom sheet title
+                              'Save Recording',
                               style: TextStyle(
                                 fontFamily: 'Raleway',
                                 fontSize: 20.0,
@@ -236,7 +235,7 @@ class _RecPageState extends State<RecPage>
                             textCapitalization: TextCapitalization.sentences,
                             decoration: const InputDecoration(
                               labelText:
-                                  'Name the recording', //record bottom sheet hint text
+                                  'Name the recording',
                             ),
                           ),
                         ],
@@ -247,7 +246,6 @@ class _RecPageState extends State<RecPage>
               );
             },
             footerBuilder: (context) {
-              //SAVE OR CANCEL BOTTOM SHEET BUTTONS
               return Container(
                 color: Theme.of(context).colorScheme.onSecondary,
                 child: Padding(
@@ -270,7 +268,7 @@ class _RecPageState extends State<RecPage>
                                 ),
                               ),
                               child: Text(
-                                'Cancel', //cancel button of record bottom sheet
+                                'Cancel',
                                 style: TextStyle(
                                   fontFamily: 'Raleway',
                                   fontSize: 16.0,
@@ -310,7 +308,7 @@ class _RecPageState extends State<RecPage>
                                                   .colorScheme
                                                   ?.primary)),
                               child: Text(
-                                'Save', //save button of record bottom sheet
+                                'Save',
                                 style: Theme.of(context)
                                     .textTheme
                                     .bodyLarge!
@@ -334,17 +332,15 @@ class _RecPageState extends State<RecPage>
     }
 
     void rename(File file) async {
-      //rename function
       String path = file.path;
 
       TextEditingController recordingTitle = TextEditingController();
 
       await showSheetDialog<void>(
-        //rename bottom sheet builder
         context,
             elevation: 8,
             cornerRadius: 15,
-            color: Colors.transparent, //rename bottom sheet color
+            color: Colors.transparent,
             builder: (context) {
               return Material(
                 child: StatefulBuilder(
@@ -360,7 +356,7 @@ class _RecPageState extends State<RecPage>
                           Padding(
                             padding: const EdgeInsets.only(bottom: 12.0),
                             child: Text(
-                              'Rename', //rename bottom sheet title
+                              'Rename',
                               style: Theme.of(context)
                                   .textTheme
                                   .displayMedium!
@@ -384,7 +380,7 @@ class _RecPageState extends State<RecPage>
                             textCapitalization: TextCapitalization.sentences,
                             decoration: const InputDecoration(
                               labelText:
-                                  'New Name', //rename bottom sheet hint text
+                                  'New Name',
                             ),
                           ),
                         ],
@@ -396,7 +392,6 @@ class _RecPageState extends State<RecPage>
             },
             footerBuilder: (context) {
               return Container(
-                //bottom Save or Cancel buttons of record bottom sheet
                 color: Theme.of(context).colorScheme.onSecondary,
                 child: Padding(
                   padding: const EdgeInsets.only(
@@ -421,7 +416,7 @@ class _RecPageState extends State<RecPage>
                                                   .colorScheme
                                                   ?.secondary)),
                               child: Text(
-                                'Cancel', //cancel button of rename bottom sheet
+                                'Cancel',
                                 style: Theme.of(context)
                                     .textTheme
                                     .bodyLarge!
@@ -437,7 +432,6 @@ class _RecPageState extends State<RecPage>
                           child: SizedBox(
                             height: 40,
                             child: ElevatedButton(
-                              //save button for rename
                               onPressed: () async {
                                 final title = recordingTitleOrDefault(
                                   recordingTitle.text,
@@ -465,7 +459,7 @@ class _RecPageState extends State<RecPage>
                                                   .colorScheme
                                                   ?.primary)),
                               child: Text(
-                                'Save', //save of rename bottom sheet
+                                'Save',
                                 style: Theme.of(context)
                                     .textTheme
                                     .bodyLarge!
@@ -493,7 +487,6 @@ class _RecPageState extends State<RecPage>
         context: context,
         builder: (BuildContext context) {
           return AlertDialog(
-            //popup dialogue fo delete option
             elevation: 8,
             backgroundColor: Theme.of(context).colorScheme.onTertiary,
             shape: RoundedRectangleBorder(
@@ -525,7 +518,7 @@ class _RecPageState extends State<RecPage>
                                     .colorScheme
                                     ?.secondary)),
                     child: Text(
-                      'No', //No button for delete popup dialogue
+                      'No',
                       style: Theme.of(context)
                           .textTheme
                           .bodyLarge!
@@ -555,7 +548,7 @@ class _RecPageState extends State<RecPage>
                                     .colorScheme
                                     ?.primary)),
                     child: Text(
-                      'Yes', // yes button for delete popup dialogue
+                      'Yes',
                       style: Theme.of(context).textTheme.bodyLarge!.copyWith(
                           fontSize: 16,
                           color: Theme.of(context)
@@ -575,7 +568,6 @@ class _RecPageState extends State<RecPage>
     final panelHeightClosed = MediaQuery.of(context).size.height * 0.3;
     final panelHeightOpen = MediaQuery.of(context).size.height * 0.7;
     return Scaffold(
-      //scaffold of the recording page
       backgroundColor: Theme.of(context).colorScheme.surface,
       body: SafeArea(
         child: Stack(
@@ -629,14 +621,12 @@ class _RecPageState extends State<RecPage>
             SlidingUpPanel(
               minHeight: panelHeightClosed,
               maxHeight: panelHeightOpen,
-              backdropEnabled: true, //darken background if panel is open
+              backdropEnabled: true,
               parallaxEnabled: true,
               color: Colors.transparent,
               panel: Container(
                 decoration: BoxDecoration(
-                  // background color of panel
                   color: Theme.of(context).colorScheme.onSecondary,
-                  // rounded corners of panel
                   borderRadius: const BorderRadius.only(
                     topLeft: Radius.circular(24.0),
                     topRight: Radius.circular(24.0),
@@ -690,7 +680,7 @@ class _RecPageState extends State<RecPage>
                                     if (audiosFiles.isEmpty) {
                                       return Center(
                                         child: Text(
-                                          'No recordings', // show when there are no recordings saved
+                                          'No recordings',
                                           style: Theme.of(context)
                                               .textTheme
                                               .bodyLarge,
@@ -699,11 +689,9 @@ class _RecPageState extends State<RecPage>
                                     }
 
                                     return ListView.builder(
-                                      //builds for sliding panel is open
-                                      //list view to display the recordings in a list
                                       shrinkWrap: true,
                                       physics:
-                                          const BouncingScrollPhysics(), //bouncing physics
+                                          const BouncingScrollPhysics(),
                                       itemCount: audiosFiles.length,
                                       itemBuilder:
                                           (BuildContext context, int index) {
@@ -718,7 +706,7 @@ class _RecPageState extends State<RecPage>
                                             audioFile.lastModifiedSync();
                                         String createdAtFormatted = '';
                                         String fileName = audioFile.name ??
-                                            'Recording'; //checks if file name starts with recording
+                                            'Recording';
 
                                         if (createdAt.isToday()) {
                                           createdAtFormatted =
@@ -753,7 +741,7 @@ class _RecPageState extends State<RecPage>
                                                   children: [
                                                     Expanded(
                                                       child: Text(
-                                                        fileName, //name of the file formatting inside the list of recordings
+                                                        fileName,
                                                         maxLines: 1,
                                                         style: Theme.of(context)
                                                             .textTheme
@@ -775,7 +763,6 @@ class _RecPageState extends State<RecPage>
                                                   children: [
                                                     if (isPlaying(index))
                                                       Text(
-                                                        //duration of the recording
                                                         durationFormat(
                                                             duration),
                                                         style: Theme.of(context)
@@ -783,7 +770,7 @@ class _RecPageState extends State<RecPage>
                                                             .titleSmall,
                                                       ),
                                                     Text(
-                                                      fileSize, //file size of the recording as a subtitle in the list widget of the recorder
+                                                      fileSize,
                                                       style: Theme.of(context)
                                                           .textTheme
                                                           .titleSmall,
@@ -799,7 +786,6 @@ class _RecPageState extends State<RecPage>
                                                       .colorScheme
                                                       .onSecondary,
 
-                                                  //rename share delete buttons inside a popup menu
                                                   onSelected: (value) {
                                                     switch (value) {
                                                       case 'Share':
@@ -820,7 +806,6 @@ class _RecPageState extends State<RecPage>
                                                   },
                                                   itemBuilder:
                                                       (BuildContext context) {
-                                                    //item builder of the popup button
                                                     return [
                                                       'Share',
                                                       'Rename',
@@ -847,7 +832,6 @@ class _RecPageState extends State<RecPage>
                                                   },
                                                 ),
                                                 leading: CircleAvatar(
-                                                  //play pause circle avatar for leading icon
                                                   radius: 35,
                                                   backgroundColor: Colors.green,
                                                   child: IconButton(
@@ -924,7 +908,6 @@ class _RecPageState extends State<RecPage>
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             FutureBuilder<Directory>(
-                              //list builder for when sliding up panel is closed
                               future: getDirectory(),
                               builder: (BuildContext context,
                                   AsyncSnapshot<Directory> snapshot) {
@@ -946,7 +929,7 @@ class _RecPageState extends State<RecPage>
                                   if (audiosFiles.isEmpty) {
                                     return Center(
                                       child: Text(
-                                        'No recordings', // show when there are no recordings saved
+                                        'No recordings',
                                         style: Theme.of(context)
                                             .textTheme
                                             .bodyLarge,
@@ -955,11 +938,9 @@ class _RecPageState extends State<RecPage>
                                   }
 
                                   return ListView.builder(
-                                    //for closed sliding up panel
-                                    //list view to display the recordings in a list
                                     shrinkWrap: true,
                                     physics:
-                                        const BouncingScrollPhysics(), //bouncing physics
+                                        const BouncingScrollPhysics(),
                                     itemCount: audiosFiles.length,
                                     itemBuilder:
                                         (BuildContext context, int index) {
@@ -974,7 +955,7 @@ class _RecPageState extends State<RecPage>
                                           audioFile.lastModifiedSync();
                                       String createdAtFormatted = '';
                                       String fileName = audioFile.name ??
-                                          'Recording'; //checks if file name starts with recording
+                                          'Recording';
 
                                       if (createdAt.isToday()) {
                                         createdAtFormatted =
@@ -1009,7 +990,7 @@ class _RecPageState extends State<RecPage>
                                                 children: [
                                                   Expanded(
                                                     child: AutoSizeText(
-                                                      fileName, //name of the file formatting inside the list of recordings
+                                                      fileName,
                                                       maxLines: 1,
                                                       style: Theme.of(context)
                                                           .textTheme
@@ -1031,14 +1012,13 @@ class _RecPageState extends State<RecPage>
                                                 children: [
                                                   if (isPlaying(index))
                                                     Text(
-                                                      //duration of the recording
                                                       durationFormat(duration),
                                                       style: Theme.of(context)
                                                           .textTheme
                                                           .titleSmall,
                                                     ),
                                                   Text(
-                                                    fileSize, //file size of the recording as a subtitle in the list widget of the recorder
+                                                    fileSize,
                                                     style: Theme.of(context)
                                                         .textTheme
                                                         .titleSmall,
@@ -1053,7 +1033,6 @@ class _RecPageState extends State<RecPage>
                                                 color: Theme.of(context)
                                                     .colorScheme
                                                     .onSecondary,
-                                                //rename share delete buttons inside a popup menu
                                                 onSelected: (value) {
                                                   switch (value) {
                                                     case 'Share':
@@ -1074,7 +1053,6 @@ class _RecPageState extends State<RecPage>
                                                 },
                                                 itemBuilder:
                                                     (BuildContext context) {
-                                                  //item builder of the popup button
                                                   return [
                                                     'Share',
                                                     'Rename',
@@ -1101,7 +1079,6 @@ class _RecPageState extends State<RecPage>
                                                 },
                                               ),
                                               leading: CircleAvatar(
-                                                //play pause circle avatar for leading icon
                                                 radius: 35,
                                                 backgroundColor: Colors.green,
                                                 child: IconButton(
@@ -1150,7 +1127,7 @@ class _RecPageState extends State<RecPage>
                 children: [
                   const SizedBox(
                       height:
-                          150), // spacing between the recording timer and tab bar
+                          150),
                   StreamBuilder<int>(
                     stream: _stopWatchTimer.rawTime,
                     initialData: 0,
@@ -1169,16 +1146,14 @@ class _RecPageState extends State<RecPage>
                   Padding(
                     padding: const EdgeInsets.only(bottom: 40.0),
                     child: Text(
-                      'High Quality', //Text below the timer in record tab
+                      'High Quality',
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
                   ),
                   const SizedBox(
                     height: 50,
-                  ), // TODO space between countdown and animation
-                  //auto spacing for the upcoming record button
+                  ),
                   Padding(
-                    //record button starts
                     padding: const EdgeInsets.only(
                         bottom: 24.0, left: 24.0, right: 24.0),
                     child: Row(
@@ -1194,7 +1169,7 @@ class _RecPageState extends State<RecPage>
                             icon: Icon(
                               Icons.close,
                               color: Theme.of(context).colorScheme.onSurface,
-                            ), //x button to cancel the recording to be saved
+                            ),
                           ),
                         ),
                         SizedBox(
@@ -1232,7 +1207,7 @@ class _RecPageState extends State<RecPage>
                                 Icons.check,
                                 color:
                                     Theme.of(context).colorScheme.onSurface,
-                              ), //tick button to proceed to save the recording to storage
+                              ),
                             ),
                           ),
                         ),

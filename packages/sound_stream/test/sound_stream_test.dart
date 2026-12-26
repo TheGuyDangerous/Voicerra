@@ -6,7 +6,6 @@ const _channelName = 'vn.casperpas.sound_stream:methods';
 const _channel = MethodChannel(_channelName);
 const _codec = StandardMethodCodec();
 
-/// Simulates the native side calling `platformEvent` on the Dart side.
 Future<void> _sendPlatformEvent(String name, Object? data) async {
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;

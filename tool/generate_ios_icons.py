@@ -1,10 +1,3 @@
-"""Regenerates the iOS app icons from assets/images/icon.png.
-
-The source is a dark microphone on a transparent background; App Store
-icons must be opaque, so it is centred on a white square. Run from the
-repository root:  python3 tool/generate_ios_icons.py   (needs Pillow)
-"""
-
 import json
 from pathlib import Path
 
@@ -14,13 +7,12 @@ ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "assets" / "images" / "icon.png"
 ICONSET = ROOT / "ios" / "Runner" / "Assets.xcassets" / "AppIcon.appiconset"
 BACKGROUND = (255, 255, 255)
-# Share of the icon's height taken by the microphone.
 FILL = 0.74
 
 
 def master_icon(size: int = 1024) -> Image.Image:
     mic = Image.open(SOURCE).convert("RGBA")
-    mic = mic.crop(mic.getbbox())  # drop transparent margins
+    mic = mic.crop(mic.getbbox())
     scale = FILL * size / mic.height
     mic = mic.resize(
         (round(mic.width * scale), round(mic.height * scale)), Image.LANCZOS

@@ -43,7 +43,6 @@ class _ContinuousVoiceAppState extends State<ContinuousVoiceApp> {
 
   @override
   void dispose() {
-    // Nothing is open until recording has started at least once.
     _recorderStatus?.cancel();
     _audioStream?.cancel();
     channel?.sink.close();
@@ -59,7 +58,6 @@ class _ContinuousVoiceAppState extends State<ContinuousVoiceApp> {
     socket.stream.listen((event) {
       if (event is! String) return;
       final Object? parsedJson = jsonDecode(event);
-      // Deepgram also sends metadata messages without a transcript.
       if (parsedJson is! Map) return;
       final transcript =
           (parsedJson['channel'] as Map?)?['alternatives']?[0]?['transcript'];
@@ -131,14 +129,12 @@ class _ContinuousVoiceAppState extends State<ContinuousVoiceApp> {
             SlidingUpPanel(
               minHeight: panelHeightClosed,
               maxHeight: panelHeightOpen,
-              backdropEnabled: true, //darken background if panel is open
+              backdropEnabled: true,
               parallaxEnabled: true,
               color: Colors.transparent,
               panel: Container(
                 decoration: BoxDecoration(
-                  // background color of panel
                   color: Theme.of(context).colorScheme.onSecondary,
-                  // rounded corners of panel
                   borderRadius: BorderRadius.only(
                     topLeft: Radius.circular(24.0),
                     topRight: Radius.circular(24.0),
@@ -234,14 +230,12 @@ class _ContinuousVoiceAppState extends State<ContinuousVoiceApp> {
                 children: [
                   const SizedBox(
                       height:
-                          150), // spacing between the recording timer and tab bar
+                          150),
 
                   const SizedBox(
                     height: 150,
-                  ), // TODO space between countdown and animation
-                  //auto spacing for the upcoming record button
+                  ),
                   Padding(
-                    //record button starts
                     padding: const EdgeInsets.only(
                         bottom: 24.0, left: 24.0, right: 24.0),
                     child: ElevatedButton(

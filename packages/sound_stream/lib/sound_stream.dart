@@ -1,4 +1,3 @@
-// The enum values mirror the native plugin's status names.
 // ignore_for_file: constant_identifier_names
 
 library;
@@ -25,10 +24,8 @@ class SoundStream {
     _methodChannel.setMethodCallHandler(_onMethodCall);
   }
 
-  /// Return [RecorderStream] instance (Singleton).
   RecorderStream get recorder => RecorderStream();
 
-  /// Return [PlayerStream] instance (Singleton).
   PlayerStream get player => PlayerStream();
 
   Future<dynamic> _onMethodCall(MethodCall call) async {

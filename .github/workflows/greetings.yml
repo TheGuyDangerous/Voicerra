@@ -14,7 +14,6 @@ jobs:
   greeting:
     runs-on: ubuntu-latest
     steps:
-      # No checkout: pull_request_target must never run code from the PR.
       - uses: actions/first-interaction@v3
         with:
           repo_token: ${{ secrets.GITHUB_TOKEN }}

@@ -39,7 +39,6 @@ enum class SoundStreamStatus {
     Stopped,
 }
 
-/** SoundStreamPlugin */
 class SoundStreamPlugin : FlutterPlugin,
         MethodCallHandler,
         PluginRegistry.RequestPermissionsResultListener,
@@ -54,26 +53,22 @@ class SoundStreamPlugin : FlutterPlugin,
     private var activeResult: Result? = null
     private var debugLogging: Boolean = false
 
-    //========= Recorder's vars
     private val mRecordFormat = AudioFormat.ENCODING_PCM_16BIT
-    private var mRecordSampleRate = 16000 // 16Khz
+    private var mRecordSampleRate = 16000
     private var mRecorderBufferSize = 8192
     private var mPeriodFrames = 8192
     private var audioData: ShortArray? = null
     private var mRecorder: AudioRecord? = null
     private var mListener: OnRecordPositionUpdateListener? = null
 
-    //========= Player's vars
     private var mAudioTrack: AudioTrack? = null
-    private var mPlayerSampleRate = 16000 // 16Khz
+    private var mPlayerSampleRate = 16000
     private var mPlayerBufferSize = 10240
     private var mPlayerFormat: AudioFormat = AudioFormat.Builder()
             .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
             .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
             .setSampleRate(mPlayerSampleRate)
             .build()
-
-    /** ======== Basic Plugin initialization ======== **/
 
     override fun onAttachedToEngine(flutterPluginBinding: FlutterPlugin.FlutterPluginBinding) {
         onAttachedToEngine(flutterPluginBinding.applicationContext, flutterPluginBinding.binaryMessenger)
@@ -114,9 +109,7 @@ class SoundStreamPlugin : FlutterPlugin,
         mRecorder = null
     }
 
-    override fun onDetachedFromActivity() {
-//        currentActivity
-    }
+    override fun onDetachedFromActivity() {}
 
     override fun onReattachedToActivityForConfigChanges(binding: ActivityPluginBinding) {
         currentActivity = binding.activity
@@ -128,11 +121,7 @@ class SoundStreamPlugin : FlutterPlugin,
         binding.addRequestPermissionsResultListener(this)
     }
 
-    override fun onDetachedFromActivityForConfigChanges() {
-//        currentActivity = null
-    }
-
-    /** ======== Plugin methods ======== **/
+    override fun onDetachedFromActivityForConfigChanges() {}
 
     private fun hasRecordPermission(): Boolean {
         if (permissionToRecordAudio) return true
@@ -361,10 +350,7 @@ class SoundStreamPlugin : FlutterPlugin,
             override fun onPeriodicNotification(recorder: AudioRecord) {
                 val data = audioData!!
                 val shortOut = recorder.read(data, 0, mPeriodFrames)
-                // read() returns a negative error code on failure.
                 if (shortOut <= 0) return
-                // https://flutter.io/platform-channels/#codec
-                // convert short to int because of platform-channel's limitation
                 val byteBuffer = ByteBuffer.allocate(shortOut * 2)
                 byteBuffer.order(ByteOrder.LITTLE_ENDIAN).asShortBuffer().put(data, 0, shortOut)
 

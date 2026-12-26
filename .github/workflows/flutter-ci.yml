@@ -12,7 +12,6 @@ permissions:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  # Superseded PR runs are cancelled; pushes to master (releases) never are.
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
@@ -104,7 +103,6 @@ jobs:
 
   build-ios:
     name: iOS build (unsigned)
-    # Xcode 27 image; there is no Apple certificate in CI, so nothing is signed.
     runs-on: xcode-27
     env:
       BUILD_VERSION: 5.0.${{ github.run_number }}
@@ -143,7 +141,6 @@ jobs:
             echo "::error::A credentials file was bundled into the app"
             exit 1
           fi
-          # A key JSON stores its PEM with escaped newlines: "...KEY-----\nMII...".
           if grep -rlaF 'PRIVATE KEY-----\nMII' "$app"; then
             echo "::error::Service-account key material found in the app bundle"
             exit 1
@@ -165,8 +162,6 @@ jobs:
     permissions:
       contents: write
     env:
-      # Keeps the historical v5.0.<run number> tag scheme (latest before this
-      # workflow was rebuilt: v5.0.28).
       RELEASE_VERSION: 5.0.${{ github.run_number }}
     steps:
       - uses: actions/checkout@v7

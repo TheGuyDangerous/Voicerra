@@ -24,26 +24,22 @@ public class SwiftSoundStreamPlugin: NSObject, FlutterPlugin {
     private var hasPermission: Bool = false
     private var debugLogging: Bool = false
     
-    //========= Recorder's vars
     private let mAudioEngine = AVAudioEngine()
     private let mRecordBus = 0
     private var mInputNode: AVAudioInputNode
-    private var mRecordSampleRate: Double = 16000 // 16Khz
+    private var mRecordSampleRate: Double = 16000
     private var mRecordBufferSize: AVAudioFrameCount = 8192
     private var mRecordChannel = 0
     private var mRecordSettings: [String:Int]!
     private var mRecordFormat: AVAudioFormat!
     
-    //========= Player's vars
-    private let PLAYER_OUTPUT_SAMPLE_RATE: Double = 32000   // 32Khz
+    private let PLAYER_OUTPUT_SAMPLE_RATE: Double = 32000
     private let mPlayerBus = 0
     private let mPlayerNode = AVAudioPlayerNode()
-    private var mPlayerSampleRate: Double = 16000 // 16Khz
+    private var mPlayerSampleRate: Double = 16000
     private var mPlayerBufferSize: AVAudioFrameCount = 8192
     private var mPlayerOutputFormat: AVAudioFormat!
     private var mPlayerInputFormat: AVAudioFormat!
-    
-    /** ======== Basic Plugin initialization ======== **/
     
     public static func register(with registrar: FlutterPluginRegistrar) {
         let channel = FlutterMethodChannel(name: "vn.casperpas.sound_stream:methods", binaryMessenger: registrar.messenger())
@@ -96,8 +92,6 @@ public class SwiftSoundStreamPlugin: NSObject, FlutterPlugin {
             self.channel.invokeMethod( method, arguments: arguments )
         }
     }
-    
-    /** ======== Plugin methods ======== **/
     
     private func checkAndRequestPermission(completion callback: @escaping ((Bool) -> Void)) {
         if (hasPermission) {
@@ -326,7 +320,6 @@ public class SwiftSoundStreamPlugin: NSObject, FlutterPlugin {
         let bytesPerFrame = audioBuffer.format.streamDescription.pointee.mBytesPerFrame
         let numBytes = Int(bytesPerFrame * audioBuffer.frameLength)
         
-        // initialize bytes by 0
         var audioByteArray = [UInt8](repeating: 0, count: numBytes)
         
         srcLeft.withMemoryRebound(to: UInt8.self, capacity: numBytes) { srcByteData in
