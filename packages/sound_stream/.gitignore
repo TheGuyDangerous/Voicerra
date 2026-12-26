@@ -1,9 +1,0 @@
-.build/
-.cxx/
-.dart_tool/
-.gradle/
-.swiftpm/
-build/
-local.properties
-pubspec.lock
-*.iml

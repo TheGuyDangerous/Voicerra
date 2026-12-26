@@ -10,12 +10,14 @@ import 'package:voicerra/widgets/recorder/recording_menu.dart';
 class RecordingTile extends StatelessWidget {
   final File recording;
   final PlayerController player;
+  final bool canPlay;
   final VoidCallback onChanged;
 
   const RecordingTile({
     super.key,
     required this.recording,
     required this.player,
+    required this.canPlay,
     required this.onChanged,
   });
 
@@ -40,7 +42,7 @@ class RecordingTile extends StatelessWidget {
           icon: isPlaying ? Icons.stop : Icons.play_arrow,
           color: Colors.green,
           tooltip: isPlaying ? 'Stop' : 'Play',
-          onPressed: () => player.toggle(recording),
+          onPressed: canPlay ? () => player.toggle(recording) : null,
         ),
         title: Text(
           p.basenameWithoutExtension(recording.path),

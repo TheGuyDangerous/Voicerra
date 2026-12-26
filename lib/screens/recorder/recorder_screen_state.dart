@@ -87,6 +87,7 @@ class RecorderScreenState extends State<RecorderScreen> {
           RecordingList(
             recordings: _recordings,
             player: _player,
+            recorder: _recorder,
             onChanged: _loadRecordings,
           ),
         ],

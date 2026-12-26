@@ -47,22 +47,14 @@ jobs:
       - name: Get dependencies
         run: flutter pub get --enforce-lockfile
 
-      - name: Get sound_stream dependencies
-        working-directory: packages/sound_stream
-        run: flutter pub get
-
       - name: Check formatting
-        run: dart format --output=none --set-exit-if-changed lib test packages
+        run: dart format --output=none --set-exit-if-changed lib test
 
       - name: Analyze
         run: flutter analyze --fatal-infos --fatal-warnings
 
       - name: Test
         run: flutter test --coverage
-
-      - name: Test sound_stream plugin
-        working-directory: packages/sound_stream
-        run: flutter test
 
       - name: Upload coverage
         uses: actions/upload-artifact@v7

@@ -2,12 +2,10 @@ import 'dart:io';
 
 import 'package:audio_session/audio_session.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter_sound/flutter_sound.dart';
-import 'package:logger/logger.dart';
+import 'package:just_audio/just_audio.dart';
 
 class PlayerController with ChangeNotifier {
-  final FlutterSoundPlayer _player = FlutterSoundPlayer(logLevel: Level.off);
-
+  AudioPlayer? _player;
   String? playingPath;
   Duration duration = Duration.zero;
 
@@ -17,30 +15,29 @@ class PlayerController with ChangeNotifier {
     if (wasPlaying) return;
     final session = await AudioSession.instance;
     await session.configure(const AudioSessionConfiguration.speech());
-    await _player.openPlayer();
-    final length = await _player.startPlayer(
-      fromURI: recording.path,
-      whenFinished: _finish,
-    );
-    duration = length ?? Duration.zero;
+    final player = AudioPlayer();
+    _player = player;
+    duration = await player.setFilePath(recording.path) ?? Duration.zero;
+    if (_player != player) return;
     playingPath = recording.path;
     notifyListeners();
+    await player.play();
+    if (_player == player) await stop();
   }
 
   Future<void> stop() async {
-    if (playingPath == null) return;
-    await _player.stopPlayer();
-    _finish();
-  }
-
-  void _finish() {
+    final player = _player;
+    if (player == null) return;
+    _player = null;
     playingPath = null;
     notifyListeners();
+    await player.dispose();
   }
 
   @override
   void dispose() {
-    _player.closePlayer();
+    _player?.dispose();
+    _player = null;
     super.dispose();
   }
 }
