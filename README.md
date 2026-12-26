@@ -68,6 +68,14 @@ flutter pub get
 flutter run
 ```
 
+Voicerra needs Flutter 3.50 or newer. Nonstop mode uses [Deepgram](https://deepgram.com); pass your own key to turn it on:
+
+```
+flutter run --dart-define=DEEPGRAM_API_KEY=your-key
+```
+
+The app icons for Android and iOS are generated from `assets/images/icon.png` with `python3 tool/generate_icons.py`.
+
 
 ---
 
