@@ -8,40 +8,37 @@ environment:
   flutter: ">=3.50.0"
 
 dependencies:
-  flutter:
-    sdk: flutter
-
-  auto_size_text: ^3.0.0
+  audio_session: ^0.2.4
   file_picker: ^13.6.3
   fluentui_system_icons: ^1.1.273
+  flutter:
+    sdk: flutter
   flutter_secure_storage: ^11.2.0
   flutter_sound: ^9.30.0
   flutter_staggered_grid_view: ^0.9.0
   fluttertoast: ^10.0.3
-  glassmorphism: ^4.0.0
-  google_fonts: ^9.0.0
-  google_speech: ^5.3.0
-  iconsax: ^0.0.8
-  intl: ^0.20.2
-  line_icons: ^2.0.3
+  font_awesome_flutter: ^11.0.0
+  googleapis_auth: ^2.4.0
+  http: ^1.7.0
+  iconsax_flutter: ^1.0.1
+  intl: ^0.20.3
   loading_indicator: ^4.0.2
   logger: ^2.8.0
+  material_ui: ^1.14.0
   package_info_plus: ^10.2.2
   path: ^1.9.1
-  path_provider: ^2.1.6
+  path_provider: ^2.1.7
   permission_handler: ^13.1.1
   share_plus: ^13.3.1
-  sliding_up_panel: ^2.0.0+1
   sound_stream:
     path: ./packages/sound_stream
   speech_to_text: ^7.5.0
   sqflite: ^2.4.8
-  stop_watch_timer: ^3.1.1
+  stop_watch_timer: ^3.2.2
   translator: ^1.0.4+1
   url_launcher: ^6.3.3
   wakelock_plus: ^1.8.2
   web_socket_channel: ^3.0.3
-  material_ui: ^1.14.0
 
 dev_dependencies:
   flutter_lints: ^6.0.0
@@ -52,13 +49,17 @@ flutter:
   uses-material-design: true
 
   fonts:
+    - family: BebasNeue
+      fonts:
+        - asset: assets/fonts/BebasNeue-Regular.ttf
     - family: Raleway
       fonts:
-        - asset: assets/fonts/Raleway-Regular.ttf
         - asset: assets/fonts/Raleway-Light.ttf
-    - family: poppins
-      fonts:
-        - asset: assets/fonts/Poppins-Regular.ttf
-
-  assets:
-    - assets/images/
+          weight: 300
+        - asset: assets/fonts/Raleway-Regular.ttf
+        - asset: assets/fonts/Raleway-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Raleway-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Raleway-Bold.ttf
+          weight: 700
