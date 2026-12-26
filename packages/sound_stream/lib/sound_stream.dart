@@ -1,41 +1,9 @@
-// ignore_for_file: constant_identifier_names
-
-library;
-
-import 'dart:async';
-
 import 'package:flutter/services.dart';
 
-part 'recorder_stream.dart';
-part 'player_stream.dart';
+const EventChannel _channel = EventChannel('vn.casperpas.sound_stream');
 
-const MethodChannel _methodChannel = MethodChannel(
-  'vn.casperpas.sound_stream:methods',
-);
-
-final _eventsStreamController = StreamController<dynamic>.broadcast();
-
-enum SoundStreamStatus { Unset, Initialized, Playing, Stopped }
-
-class SoundStream {
-  static final SoundStream _instance = SoundStream._internal();
-  factory SoundStream() => _instance;
-  SoundStream._internal() {
-    _methodChannel.setMethodCallHandler(_onMethodCall);
-  }
-
-  RecorderStream get recorder => RecorderStream();
-
-  PlayerStream get player => PlayerStream();
-
-  Future<dynamic> _onMethodCall(MethodCall call) async {
-    switch (call.method) {
-      case "platformEvent":
-        _eventsStreamController.add(call.arguments);
-        break;
-    }
-    return null;
-  }
+Stream<Uint8List> microphoneStream({int sampleRate = 16000}) {
+  return _channel.receiveBroadcastStream(sampleRate).map((chunk) {
+    return chunk as Uint8List;
+  });
 }
-
-String _enumToString(Object o) => o.toString().split('.').last;

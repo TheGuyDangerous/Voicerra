@@ -1,6 +1,6 @@
 name: sound_stream
-description: A Flutter plugin for streaming audio data from Mic and data to Audio engine without using a file.
-version: 0.4.0
+description: Streams PCM 16 bit audio from the microphone on Android and iOS.
+version: 0.5.0
 homepage: https://github.com/CasperPas/flutter-sound-stream
 publish_to: 'none'
 

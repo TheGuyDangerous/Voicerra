@@ -1,3 +1,10 @@
+## 0.5.0
+* One call, `microphoneStream`, replaces `SoundStream`, `RecorderStream` and `PlayerStream`
+* iOS: cancelling stops the audio engine, so the microphone is really released
+* iOS: Swift Package Manager instead of CocoaPods
+* Android: Gradle Kotlin DSL, AGP 9
+* The app asks for the microphone permission, not the plugin
+
 ## 0.4.0
 * Vendored copy updated for Dart 3 / Flutter 3.44
 * Android: v2 embedding only (removed `Registrar`), AGP 8 namespace, Java/Kotlin 17

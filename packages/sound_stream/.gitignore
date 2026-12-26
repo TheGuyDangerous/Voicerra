@@ -1,9 +1,9 @@
-.DS_Store
+.build/
+.cxx/
 .dart_tool/
-.idea/
-
-.packages
-.pub/
-
+.gradle/
+.swiftpm/
 build/
-**/*.wav
+local.properties
+pubspec.lock
+*.iml

@@ -25,9 +25,6 @@ class ContinuousVoiceApp extends StatefulWidget {
 class _ContinuousVoiceAppState extends State<ContinuousVoiceApp> {
   String myText = "To start transcribing your voice, press start.";
 
-  final RecorderStream _recorder = RecorderStream();
-
-  StreamSubscription<SoundStreamStatus>? _recorderStatus;
   StreamSubscription<Uint8List>? _audioStream;
 
   IOWebSocketChannel? channel;
@@ -43,7 +40,6 @@ class _ContinuousVoiceAppState extends State<ContinuousVoiceApp> {
 
   @override
   void dispose() {
-    _recorderStatus?.cancel();
     _audioStream?.cancel();
     channel?.sink.close();
 
@@ -64,33 +60,18 @@ class _ContinuousVoiceAppState extends State<ContinuousVoiceApp> {
       if (transcript is String) updateText(transcript);
     });
 
-    _audioStream = _recorder.audioStream.listen((data) {
-      socket.sink.add(data);
-    });
-
-    _recorderStatus = _recorder.status.listen((status) {
-      if (mounted) {
-        setState(() {});
-      }
-    });
-
-    await Future.wait([
-      _recorder.initialize(),
-    ]);
+    _audioStream = microphoneStream().listen(socket.sink.add);
   }
 
   void _startRecord() async {
     resetText();
     await _initStream();
-
-    await _recorder.start();
-
     setState(() {});
   }
 
   void _stopRecord() async {
-    await _recorder.stop();
-
+    await _audioStream?.cancel();
+    await channel?.sink.close();
     setState(() {});
   }
 
