@@ -30,7 +30,7 @@ class TitleSheetState extends State<TitleSheet> {
             maxLength: 30,
             inputFormatters: [
               FilteringTextInputFormatter.allow(
-                RegExp(r'[\p{L}\p{N} ]', unicode: true),
+                RegExp(r'[\p{L}\p{M}\p{N} ]', unicode: true),
               ),
             ],
             textCapitalization: TextCapitalization.sentences,

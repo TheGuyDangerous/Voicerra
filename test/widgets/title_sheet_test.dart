@@ -36,6 +36,16 @@ void main() {
     expect(results, ['Physics1 lecture']);
   });
 
+  testWidgets('keeps the vowel signs of Hindi', (tester) async {
+    await openSheet(tester);
+
+    await tester.enterText(find.byType(TextField), 'हिंदी नोट');
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+
+    expect(results, ['हिंदी नोट']);
+  });
+
   testWidgets('can be cancelled, dragged down or tapped away', (tester) async {
     await openSheet(tester);
     await tester.tap(find.text('Cancel'));
