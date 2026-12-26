@@ -5,8 +5,8 @@ homepage: https://github.com/CasperPas/flutter-sound-stream
 publish_to: 'none'
 
 environment:
-  sdk: ^3.9.0
-  flutter: ">=3.44.0"
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
 
 dependencies:
   flutter:

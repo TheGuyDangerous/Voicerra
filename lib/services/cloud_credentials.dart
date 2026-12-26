@@ -134,8 +134,8 @@ class SecureSecretStore implements SecretStore {
 
 class CloudCredentialsRepository {
   const CloudCredentialsRepository({
-    SecretStore store = const SecureSecretStore(),
-  }) : _store = store;
+    this._store = const SecureSecretStore(),
+  });
 
   static const String storageKey = 'google_cloud_service_account_json';
 
