@@ -65,7 +65,7 @@ jobs:
           retention-days: 14
 
   build-android:
-    name: Android debug build
+    name: Android build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -85,14 +85,14 @@ jobs:
       - name: Get dependencies
         run: flutter pub get --enforce-lockfile
 
-      - name: Build debug APK
-        run: flutter build apk --debug
+      - name: Build release APKs
+        run: flutter build apk --release --split-per-abi
 
-      - name: Upload debug APK
+      - name: Upload APKs
         uses: actions/upload-artifact@v7
         with:
-          name: voicerra-debug-apk
-          path: build/app/outputs/flutter-apk/app-debug.apk
+          name: voicerra-apks
+          path: build/app/outputs/flutter-apk/app-*-release.apk
           if-no-files-found: error
           retention-days: 7
 
