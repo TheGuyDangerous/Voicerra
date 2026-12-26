@@ -1,31 +1,41 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:googleapis_auth/auth_io.dart';
 import 'package:http/http.dart' as http;
 import 'package:voicerra/models/cloud_key.dart';
+import 'package:voicerra/utils/wav.dart';
 
 class SpeechApiService {
   static const String _url =
       'https://speech.googleapis.com/v1/speech:recognize';
   static const String _scope = 'https://www.googleapis.com/auth/cloud-platform';
 
-  const SpeechApiService();
+  final http.Client? client;
 
-  Future<String> transcribe(CloudKey key, List<int> audio) async {
-    final client = await clientViaServiceAccount(
-      ServiceAccountCredentials.fromJson(key.json),
-      [_scope],
-    );
+  const SpeechApiService({this.client});
+
+  Stream<String> transcribe(CloudKey key, File recording) async* {
+    final client = this.client ?? await _connect(key);
     try {
-      final response = await client.post(
-        Uri.parse(_url),
-        headers: {'Content-Type': 'application/json'},
-        body: requestBody(audio),
-      );
-      return readTranscript(response);
+      await for (final part in splitWav(recording)) {
+        final response = await client.post(
+          Uri.parse(_url),
+          headers: {'Content-Type': 'application/json'},
+          body: requestBody(part),
+        );
+        yield readTranscript(response);
+      }
     } finally {
       client.close();
     }
+  }
+
+  Future<http.Client> _connect(CloudKey key) {
+    return clientViaServiceAccount(
+      ServiceAccountCredentials.fromJson(key.json),
+      [_scope],
+    );
   }
 
   static String requestBody(List<int> audio) {

@@ -18,6 +18,15 @@ Future<void> pumpScreen(
   await tester.pump();
 }
 
+Future<void> pumpFiles(WidgetTester tester) async {
+  for (int turn = 0; turn < 40; turn++) {
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 2)),
+    );
+    await tester.pump();
+  }
+}
+
 List<MethodCall> mockChannel(
   String name, [
   Object? Function(MethodCall call)? answer,

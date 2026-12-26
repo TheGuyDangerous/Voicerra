@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/widgets/common/listening_wave.dart';
@@ -10,7 +12,7 @@ class TranscribeActions extends StatelessWidget {
   final bool isTranscribing;
   final VoidCallback onKeyChanged;
   final VoidCallback onPickFile;
-  final ValueChanged<List<int>> onRecordingPicked;
+  final ValueChanged<File> onRecordingPicked;
 
   const TranscribeActions({
     super.key,
@@ -23,7 +25,7 @@ class TranscribeActions extends StatelessWidget {
 
   Future<void> _pickRecording(BuildContext context) async {
     final recording = await showRecordingPicker(context);
-    if (recording != null) onRecordingPicked(await recording.readAsBytes());
+    if (recording != null) onRecordingPicked(recording);
   }
 
   @override

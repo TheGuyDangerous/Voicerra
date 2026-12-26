@@ -29,7 +29,7 @@ An all-in-one Open-Source Notes App that deals with your problems, so you don't 
  - A Fully feature-rich Audio recorder.
  - store audio in highest quality in wav format.
  - An Offline transcriber.
- - An Online transcriber for longer durations.
+ - An Online transcriber for longer durations. WAV files are sent to Google in parts of up to 55 seconds.
  - Option to transcribe files by importing them.
  - A full fledged Translator app in itself.
  - Made for students with low multitasking skills who want to make notes quickly while focusing on the teaching itself.
@@ -94,7 +94,6 @@ The app icons for Android and iOS are generated from `assets/images/icon.png` wi
 - Device permission :
                       1. Microphone🎙
                       2. Bluetooth
-                      3. Read/Write Storage
 
 ## Update
 

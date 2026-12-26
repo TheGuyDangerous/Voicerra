@@ -35,7 +35,7 @@ void main() {
   testWidgets('cancelling the file picker changes nothing', (tester) async {
     await const CloudKeyService().save(cloudKeyJson());
     int picks = 0;
-    Future<List<int>?> cancel() async {
+    Future<File?> cancel() async {
       picks++;
       return null;
     }
