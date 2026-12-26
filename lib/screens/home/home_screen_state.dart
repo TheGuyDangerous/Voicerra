@@ -2,13 +2,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:speech_to_text/speech_recognition_result.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 import 'package:voicerra/screens/home/home_screen.dart';
+import 'package:voicerra/utils/messages.dart';
 import 'package:voicerra/utils/permissions.dart';
 import 'package:voicerra/widgets/common/sliding_panel.dart';
 import 'package:voicerra/widgets/common/transcript_header.dart';
 import 'package:voicerra/widgets/common/transcript_text.dart';
-import 'package:voicerra/widgets/home/accuracy_glass.dart';
-import 'package:voicerra/widgets/home/home_header.dart';
-import 'package:voicerra/widgets/home/shortcut_list.dart';
+import 'package:voicerra/widgets/home/home_body.dart';
 
 class HomeScreenState extends State<HomeScreen> {
   final SpeechToText _speech = SpeechToText();
@@ -44,7 +43,7 @@ class HomeScreenState extends State<HomeScreen> {
       onStatus: (status) {
         if (status == SpeechToText.doneStatus) _showListening(false);
       },
-      onError: (_) => _showListening(false),
+      onError: (_) => _showFailure(),
     );
     if (!mounted) return;
     if (!isAvailable) return showPermissionMessage(context, speechDenied);
@@ -62,6 +61,12 @@ class HomeScreenState extends State<HomeScreen> {
     if (mounted) setState(() => _isListening = isListening);
   }
 
+  void _showFailure() {
+    _showListening(false);
+    if (!mounted) return;
+    showMessage(context, 'Voicerra stopped listening. Please try again.');
+  }
+
   void _showResult(SpeechRecognitionResult result) {
     if (!mounted) return;
     setState(() {
@@ -75,18 +80,10 @@ class HomeScreenState extends State<HomeScreen> {
     return Scaffold(
       resizeToAvoidBottomInset: false,
       body: SlidingPanel(
-        body: Column(
-          children: [
-            HomeHeader(isListening: _isListening, onTap: _toggleListening),
-            const ShortcutList(),
-            const SizedBox(height: 40),
-            Flexible(
-              child: AccuracyGlass(
-                isListening: _isListening,
-                confidence: _confidence,
-              ),
-            ),
-          ],
+        body: HomeBody(
+          isListening: _isListening,
+          confidence: _confidence,
+          onMicTap: _toggleListening,
         ),
         children: [
           TranscriptHeader(text: _text),
