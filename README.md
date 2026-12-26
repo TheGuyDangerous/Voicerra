@@ -29,7 +29,7 @@ An all-in-one Open-Source Notes App that deals with your problems, so you don't 
  - A Fully feature-rich Audio recorder.
  - store audio in highest quality in wav format.
  - An Offline transcriber.
- - An Online transcriber for longer durations.
+ - An Online transcriber for longer durations. WAV files are sent to Google in parts of up to 55 seconds.
  - Option to transcribe files by importing them.
  - A full fledged Translator app in itself.
  - Made for students with low multitasking skills who want to make notes quickly while focusing on the teaching itself.
@@ -68,6 +68,14 @@ flutter pub get
 flutter run
 ```
 
+Voicerra needs Flutter 3.50 or newer. Nonstop mode uses [Deepgram](https://deepgram.com); pass your own key to turn it on:
+
+```
+flutter run --dart-define=DEEPGRAM_API_KEY=your-key
+```
+
+The app icons for Android and iOS are generated from `assets/images/icon.png` with `python3 tool/generate_icons.py`.
+
 
 ---
 
@@ -86,7 +94,6 @@ flutter run
 - Device permission :
                       1. Microphone🎙
                       2. Bluetooth
-                      3. Read/Write Storage
 
 ## Update
 

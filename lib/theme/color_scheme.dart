@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 const lightColorScheme = ColorScheme(
   brightness: Brightness.light,
-  primary: Color(0xFFffffff),
+  primary: Color(0xff006a53),
   onPrimary: Color(0xFFFFFFFF),
   primaryContainer: Color(0xFF97F0FF),
   onPrimaryContainer: Color(0xFF001F24),

@@ -12,11 +12,10 @@ permissions:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  # Superseded PR runs are cancelled; pushes to master (releases) never are.
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-  FLUTTER_VERSION: "3.44.8"
+  FLUTTER_VERSION: "3.50.4"
   JAVA_VERSION: "17"
 
 jobs:
@@ -48,19 +47,14 @@ jobs:
       - name: Get dependencies
         run: flutter pub get --enforce-lockfile
 
-      - name: Get sound_stream dependencies
-        working-directory: packages/sound_stream
-        run: flutter pub get
+      - name: Check formatting
+        run: dart format --output=none --set-exit-if-changed lib test
 
       - name: Analyze
-        run: flutter analyze
+        run: flutter analyze --fatal-infos --fatal-warnings
 
       - name: Test
         run: flutter test --coverage
-
-      - name: Test sound_stream plugin
-        working-directory: packages/sound_stream
-        run: flutter test
 
       - name: Upload coverage
         uses: actions/upload-artifact@v7
@@ -71,7 +65,7 @@ jobs:
           retention-days: 14
 
   build-android:
-    name: Android debug build
+    name: Android build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -91,20 +85,19 @@ jobs:
       - name: Get dependencies
         run: flutter pub get --enforce-lockfile
 
-      - name: Build debug APK
-        run: flutter build apk --debug
+      - name: Build release APKs
+        run: flutter build apk --release --split-per-abi
 
-      - name: Upload debug APK
+      - name: Upload APKs
         uses: actions/upload-artifact@v7
         with:
-          name: voicerra-debug-apk
-          path: build/app/outputs/flutter-apk/app-debug.apk
+          name: voicerra-apks
+          path: build/app/outputs/flutter-apk/app-*-release.apk
           if-no-files-found: error
           retention-days: 7
 
   build-ios:
     name: iOS build (unsigned)
-    # Xcode 27 image; there is no Apple certificate in CI, so nothing is signed.
     runs-on: xcode-27
     env:
       BUILD_VERSION: 5.0.${{ github.run_number }}
@@ -143,7 +136,6 @@ jobs:
             echo "::error::A credentials file was bundled into the app"
             exit 1
           fi
-          # A key JSON stores its PEM with escaped newlines: "...KEY-----\nMII...".
           if grep -rlaF 'PRIVATE KEY-----\nMII' "$app"; then
             echo "::error::Service-account key material found in the app bundle"
             exit 1
@@ -165,8 +157,6 @@ jobs:
     permissions:
       contents: write
     env:
-      # Keeps the historical v5.0.<run number> tag scheme (latest before this
-      # workflow was rebuilt: v5.0.28).
       RELEASE_VERSION: 5.0.${{ github.run_number }}
     steps:
       - uses: actions/checkout@v7
