@@ -15,36 +15,38 @@ class NoteForm extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    return ListView(
+    return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-      children: [
-        TextFormField(
-          controller: title,
-          textInputAction: TextInputAction.next,
-          style: theme.textTheme.titleLarge?.copyWith(
-            color: mutedText,
-            fontWeight: FontWeight.bold,
+      child: Column(
+        children: [
+          TextFormField(
+            controller: title,
+            textInputAction: TextInputAction.next,
+            style: theme.textTheme.titleLarge?.copyWith(
+              color: mutedText,
+              fontWeight: FontWeight.bold,
+            ),
+            decoration: const InputDecoration(
+              border: InputBorder.none,
+              hintText: 'Title',
+            ),
+            validator: (text) => _checkFilled(text, 'title'),
           ),
-          decoration: const InputDecoration(
-            border: InputBorder.none,
-            hintText: 'Title',
+          const SizedBox(height: 8),
+          TextFormField(
+            controller: description,
+            minLines: 10,
+            maxLines: null,
+            style: theme.textTheme.titleLarge,
+            decoration: const InputDecoration(
+              border: InputBorder.none,
+              hintText: 'Type your dukh dard...',
+            ),
+            validator: (text) => _checkFilled(text, 'description'),
           ),
-          validator: (text) => _checkFilled(text, 'title'),
-        ),
-        const SizedBox(height: 8),
-        TextFormField(
-          controller: description,
-          minLines: 10,
-          maxLines: null,
-          style: theme.textTheme.titleLarge,
-          decoration: const InputDecoration(
-            border: InputBorder.none,
-            hintText: 'Type your dukh dard...',
-          ),
-          validator: (text) => _checkFilled(text, 'description'),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
