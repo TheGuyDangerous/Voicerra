@@ -33,23 +33,25 @@ class TranscribeActions extends StatelessWidget {
         child: SizedBox.square(dimension: 90, child: ListeningWave()),
       );
     }
-    return ListView(
+    return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 24),
-      children: [
-        if (!hasKey) KeyNotice(onKeyChanged: onKeyChanged),
-        if (hasKey) ...[
-          AudioSourceCard(
-            icon: Iconsax.folder_copy,
-            title: 'Pick an audio file',
-            onTap: onPickFile,
-          ),
-          AudioSourceCard(
-            icon: Iconsax.microphone_copy,
-            title: 'Pick a recording',
-            onTap: () => _pickRecording(context),
-          ),
+      child: Column(
+        children: [
+          if (!hasKey) KeyNotice(onKeyChanged: onKeyChanged),
+          if (hasKey) ...[
+            AudioSourceCard(
+              icon: Iconsax.folder_copy,
+              title: 'Pick an audio file',
+              onTap: onPickFile,
+            ),
+            AudioSourceCard(
+              icon: Iconsax.microphone_copy,
+              title: 'Pick a recording',
+              onTap: () => _pickRecording(context),
+            ),
+          ],
         ],
-      ],
+      ),
     );
   }
 }

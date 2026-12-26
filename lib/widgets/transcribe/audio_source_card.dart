@@ -21,16 +21,25 @@ class AudioSourceCard extends StatelessWidget {
       color: cardTint,
       elevation: 0,
       clipBehavior: Clip.antiAlias,
-      child: ListTile(
-        contentPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
-        leading: Icon(icon, size: 30, color: theme.colorScheme.onSurface),
-        title: Text(
-          title,
-          style: theme.textTheme.titleMedium?.copyWith(
-            fontWeight: FontWeight.bold,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+          child: Row(
+            spacing: 16,
+            children: [
+              Icon(icon, size: 30, color: theme.colorScheme.onSurface),
+              Expanded(
+                child: Text(
+                  title,
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
-        onTap: onTap,
       ),
     );
   }

@@ -18,6 +18,7 @@ class PanelSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final bottomInset = MediaQuery.paddingOf(context).bottom;
 
     return Material(
       color: theme.colorScheme.onSecondary,
@@ -25,7 +26,7 @@ class PanelSheet extends StatelessWidget {
       borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
       child: ListView(
         controller: scrollController,
-        padding: const EdgeInsets.only(bottom: 24),
+        padding: EdgeInsets.only(bottom: 24 + bottomInset),
         children: [
           PanelHandle(isOpen: isOpen, onTap: onToggle),
           ...children,

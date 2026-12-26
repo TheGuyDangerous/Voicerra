@@ -28,4 +28,14 @@ void main() {
     expect(tester.getSize(find.byType(Scaffold)).height, 667);
     expect(find.byTooltip('Record').hitTestable(), findsOneWidget);
   });
+
+  testWidgets('the record button can be reached in landscape', (tester) async {
+    const spaceAboveTheTabs = Size(667, 285);
+    await pumpScreen(tester, const RecorderScreen(), size: spaceAboveTheTabs);
+    expect(tester.takeException(), isNull);
+
+    await tester.ensureVisible(find.byTooltip('Record'));
+    await tester.pump();
+    expect(find.byTooltip('Record').hitTestable(), findsOneWidget);
+  });
 }

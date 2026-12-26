@@ -38,7 +38,15 @@ class SlidingPanelState extends State<SlidingPanel> {
         FractionallySizedBox(
           alignment: Alignment.topCenter,
           heightFactor: 1 - _closedSize,
-          child: SafeArea(bottom: false, child: widget.body),
+          child: SafeArea(
+            bottom: false,
+            child: CustomScrollView(
+              primary: false,
+              slivers: [
+                SliverFillRemaining(hasScrollBody: false, child: widget.body),
+              ],
+            ),
+          ),
         ),
         PanelBackdrop(isVisible: _isOpen, onTap: _toggle),
         NotificationListener<DraggableScrollableNotification>(
