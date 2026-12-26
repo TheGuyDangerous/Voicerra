@@ -12,6 +12,7 @@ class ShortcutList extends StatelessWidget {
   Widget build(BuildContext context) {
     return const SingleChildScrollView(
       scrollDirection: Axis.horizontal,
+      clipBehavior: Clip.none,
       padding: EdgeInsets.symmetric(horizontal: 15),
       child: Row(
         spacing: 15,

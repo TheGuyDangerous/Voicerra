@@ -1,14 +1,11 @@
 name: Greetings
 
 on:
-  pull_request_target:
-    types: [opened]
   issues:
     types: [opened]
 
 permissions:
   issues: write
-  pull-requests: write
 
 jobs:
   greeting:
@@ -18,4 +15,3 @@ jobs:
         with:
           repo_token: ${{ secrets.GITHUB_TOKEN }}
           issue_message: "Thanks for creating this issue ! It will be reviewed shortly"
-          pr_message: "Congratulations 🎊 !! Star the repo while you wait for your changes to be reviewed :)"

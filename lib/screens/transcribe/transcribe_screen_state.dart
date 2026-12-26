@@ -60,6 +60,7 @@ class TranscribeScreenState extends State<TranscribeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       body: SlidingPanel(
         body: Column(
           children: [
