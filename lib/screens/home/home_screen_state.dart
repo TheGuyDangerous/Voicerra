@@ -39,12 +39,17 @@ class HomeScreenState extends State<HomeScreen> {
   Future<void> _toggleListening() async {
     if (_isListening) return _stopListening();
     if (!await askForMicrophone(context) || !mounted) return;
-    final isAvailable = await _speech.initialize(
-      onStatus: (status) {
-        if (status == SpeechToText.doneStatus) _showListening(false);
-      },
-      onError: (_) => _showFailure(),
-    );
+    final bool isAvailable;
+    try {
+      isAvailable = await _speech.initialize(
+        onStatus: (status) {
+          if (status == SpeechToText.doneStatus) _showListening(false);
+        },
+        onError: (_) => _showFailure(speechStopped),
+      );
+    } catch (_) {
+      return _showFailure(speechMissing);
+    }
     if (!mounted) return;
     if (!isAvailable) return showPermissionMessage(context, speechDenied);
     _showListening(true);
@@ -61,10 +66,9 @@ class HomeScreenState extends State<HomeScreen> {
     if (mounted) setState(() => _isListening = isListening);
   }
 
-  void _showFailure() {
+  void _showFailure(String message) {
     _showListening(false);
-    if (!mounted) return;
-    showMessage(context, 'Voicerra stopped listening. Please try again.');
+    if (mounted) showMessage(context, message);
   }
 
   void _showResult(SpeechRecognitionResult result) {
