@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
 import 'package:voicerra/models/speech_reply.dart';
 import 'package:voicerra/services/speech/speech_session.dart';
 
@@ -8,8 +7,8 @@ class SpeechSessions {
   static const Duration longestSilence = Duration(minutes: 1);
   static const Duration _idleTime = Duration(minutes: 1);
 
-  final VoidCallback onStuck;
-  final VoidCallback onIdle;
+  final void Function() onStuck;
+  final void Function() onIdle;
   final Map<int, SpeechSession> _open = {};
   final Set<int> _finishing = {};
   Completer<void>? _done;

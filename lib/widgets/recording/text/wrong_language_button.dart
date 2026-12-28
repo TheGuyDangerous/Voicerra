@@ -11,6 +11,7 @@ class WrongLanguageButton extends StatelessWidget {
       alignment: AlignmentDirectional.centerStart,
       child: TextButton(
         onPressed: onTap,
+        style: TextButton.styleFrom(padding: EdgeInsets.zero),
         child: const Text('Wrong language ? Write it again'),
       ),
     );

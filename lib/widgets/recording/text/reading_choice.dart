@@ -3,7 +3,6 @@ import 'package:voicerra/models/recording_step.dart';
 import 'package:voicerra/models/saved_text.dart';
 import 'package:voicerra/screens/recorder/recording_controller.dart';
 import 'package:voicerra/screens/translation/choose_translation.dart';
-import 'package:voicerra/utils/format.dart';
 import 'package:voicerra/utils/recording_text_label.dart';
 import 'package:voicerra/widgets/common/by_look.dart';
 import 'package:voicerra/widgets/recording/recording_actions.dart';
@@ -30,7 +29,6 @@ class ReadingChoice extends StatelessWidget {
     final translation = controller.translation;
     final language = translation?.language;
     final isShown = translation?.isShown ?? false;
-    final when = formatSpokenAt(recording.recordedAt, DateTime.now());
     final onChange = canTranslate(translation)
         ? actions.onReadingLanguage
         : null;
@@ -52,7 +50,6 @@ class ReadingChoice extends StatelessWidget {
                 text: text,
                 reading: isShown ? language : null,
                 onReadingLanguage: onChange,
-                note: '$when, ${formatLength(recording.length)}',
               ),
               if (language != null)
                 TextSwitch(text: text, translation: translation!),

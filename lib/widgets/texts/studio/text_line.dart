@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/models/speech_piece.dart';
 import 'package:voicerra/utils/format.dart';
+import 'package:voicerra/utils/text_direction.dart';
 
 class TextLine extends StatelessWidget {
   final SpeechPiece piece;
@@ -28,6 +29,7 @@ class TextLine extends StatelessWidget {
           Expanded(
             child: Text(
               piece.text,
+              textDirection: directionOf(piece.text),
               style: theme.textTheme.bodyLarge?.copyWith(
                 fontSize: 18,
                 height: 1.45,
