@@ -58,4 +58,15 @@ void main() {
 
     expect(await library.translations.read(1, 'hi'), isEmpty);
   });
+
+  test('a deleted text comes back with its translations', () async {
+    final text = await saveText(library, ['One.']);
+    await translate(0, 'One.', 'एक।');
+    final rows = await library.translations.rowsOf(1);
+    await library.delete(text);
+    await library.save(text, piecesOf(['One.']));
+    await library.translations.putBack(rows);
+
+    expect(await library.translations.read(1, 'hi'), {0: 'एक।'});
+  });
 }

@@ -31,6 +31,19 @@ ON p.text = t.text AND p.number = t.number AND p.words = t.original
     };
   }
 
+  Future<List<Map<String, Object?>>> rowsOf(int text) async {
+    final db = await _texts.connection;
+    return db.query('translations', where: 'text = ?', whereArgs: [text]);
+  }
+
+  Future<void> putBack(List<Map<String, Object?>> rows) async {
+    final batch = (await _texts.connection).batch();
+    for (final row in rows) {
+      batch.insert('translations', row);
+    }
+    await batch.commit(noResult: true);
+  }
+
   Future<void> save(
     int text,
     String language,

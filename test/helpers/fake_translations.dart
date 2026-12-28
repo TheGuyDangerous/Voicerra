@@ -22,6 +22,12 @@ class FakeTranslations extends Translations {
   };
 
   @override
+  Future<List<Map<String, Object?>>> rowsOf(int text) async => [];
+
+  @override
+  Future<void> putBack(List<Map<String, Object?>> rows) async {}
+
+  @override
   Future<void> save(
     int text,
     String language,
