@@ -21,10 +21,7 @@ class HomeScreenState extends State<HomeScreen> {
     library: _controller.library,
     openSound: widget.openSound,
   );
-  late final HomeVisibility _visibility = HomeVisibility(
-    _controller,
-    onLeft: _say,
-  );
+  late final HomeVisibility _visibility = HomeVisibility(_controller, _say);
   final FollowingScroll _scroll = FollowingScroll();
 
   @override
@@ -46,7 +43,7 @@ class HomeScreenState extends State<HomeScreen> {
   @override
   void dispose() {
     _controller.removeListener(_followText);
-    _controller.stop();
+    Future.microtask(_controller.stop);
     _visibility.dispose();
     _files.dispose();
     _scroll.dispose();

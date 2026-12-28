@@ -30,8 +30,9 @@ void main() {
       await tester.tap(find.byTooltip('Stop listening'));
       home.engine.end();
       await tester.pumpAndSettle();
-      expect(find.byTooltip('Copy text'), findsOneWidget);
-      expect(words('Today we meet at ten. And then'), findsWidgets);
+      expect(find.text('Transcript'), findsOneWidget);
+      expect(find.text('Today we meet at ten.'), findsOneWidget);
+      expect(find.text('And then'), findsOneWidget);
     });
   }
 

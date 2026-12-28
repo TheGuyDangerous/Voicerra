@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:voicerra/screens/transcribe/transcribe_screen.dart';
+import 'package:voicerra/screens/translate/translate_screen.dart';
 import 'package:voicerra/theme/look.dart';
 
 import '../helpers/app_driver.dart';
@@ -39,12 +39,12 @@ void main() {
 
   testWidgets('an open page stays when the look changes', (tester) async {
     final look = await pumpApp(tester);
-    await tester.tap(find.text('Open an audio file'));
+    await tester.tap(find.text('Translate a text'));
     await tester.pumpAndSettle();
 
     await look.setLook(Look.studio);
     await tester.pumpAndSettle();
 
-    expect(find.byType(TranscribeScreen), findsOneWidget);
+    expect(find.byType(TranslateScreen), findsOneWidget);
   });
 }

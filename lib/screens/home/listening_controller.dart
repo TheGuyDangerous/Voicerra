@@ -62,11 +62,10 @@ class ListeningController with ChangeNotifier {
   Future<void> stop() async {
     final talk = _talk;
     if (!isOn || talk == null) return;
-    final session = talk.session;
-    _show(session == null ? ListeningStep.off : ListeningStep.finishing);
+    _show(talk.session == null ? ListeningStep.off : ListeningStep.finishing);
     talk.writer.save().ignore();
     await microphone.stop();
-    session?.finish();
+    talk.session?.finish();
   }
 
   Future<void> restart() async {

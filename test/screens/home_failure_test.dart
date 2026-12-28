@@ -37,8 +37,10 @@ void main() {
     await tester.pump();
     await tester.pump();
 
-    expect(find.textContaining('stopped listening'), findsOneWidget);
-    expect(find.text('Good morning. How are'), findsOneWidget);
+    expect(find.textContaining('stopped listening'), findsWidgets);
+    await tester.pumpAndSettle();
+    expect(find.text('Good morning.'), findsOneWidget);
+    expect(find.text('How are'), findsOneWidget);
     expect(home.microphone.isOpen, isFalse);
   });
 

@@ -10,7 +10,7 @@ class HomeVisibility {
   late final AppLifecycleListener _lifecycle;
   bool _wasListening = false;
 
-  HomeVisibility(this.controller, {required this.onLeft}) {
+  HomeVisibility(this.controller, this.onLeft) {
     _lifecycle = AppLifecycleListener(onHide: _stop, onShow: _explain);
   }
 
