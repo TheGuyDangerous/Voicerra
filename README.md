@@ -1,82 +1,57 @@
-![VOICERRA BG](https://user-images.githubusercontent.com/78858516/200359107-34edd439-895b-48db-a1fe-4ac618bc7647.png)
+![Voicerra in its two looks, Calm and Studio](docs/pictures/voicerra.png)
 
 # Voicerra
-An all-in-one Open-Source Notes App that deals with your problems, so you don't have to!
 
-[![made-with-flutter](https://img.shields.io/badge/Made%20with-Flutter-1f425f.svg)](https://flutter.dev/) ![Release](https://img.shields.io/github/v/release/TheGuyDangerous/Voicerra) ![Downloads](https://img.shields.io/github/downloads/TheGuyDangerous/Voicerra/total)
-[![Build](https://github.com/TheGuyDangerous/Voicerra/actions/workflows/flutter-ci.yml/badge.svg)](https://github.com/TheGuyDangerous/Voicerra/actions/workflows/flutter-ci.yml)
+Voicerra writes down what you say, reads texts aloud and keeps your notes. Speech and voices work on the phone, without internet and without an account.
 
-### Don't forget to :star: the repo
+![Release](https://img.shields.io/github/v/release/TheGuyDangerous/Voicerra) ![Downloads](https://img.shields.io/github/downloads/TheGuyDangerous/Voicerra/total) [![Build](https://github.com/TheGuyDangerous/Voicerra/actions/workflows/flutter-ci.yml/badge.svg)](https://github.com/TheGuyDangerous/Voicerra/actions/workflows/flutter-ci.yml) [![GitHub stars](https://img.shields.io/github/stars/TheGuyDangerous/Voicerra.svg?style=social&label=Star)](https://github.com/TheGuyDangerous/Voicerra)
 
-[![GitHub stars](https://img.shields.io/github/stars/TheGuyDangerous/Voicerra.svg?style=social&label=Star)](https://github.com//TheGuyDangerous/Voicerra) ![GitHub forks](https://img.shields.io/github/forks/TheGuyDangerous/Voicerra.svg?style=social&label=Forks) ![GitHub followers](https://img.shields.io/github/followers/TheGuyDangerous.svg?style=social&label=Follow)
+## Listen
 
+Tap and talk. It writes 28 languages, finds the language by itself and listens until you stop it. It also writes the text of an audio file.
 
+![Home, listening and a transcript](docs/pictures/listen.png)
 
-## Download
+## Voice and notes
 
-[<img src="https://img.shields.io/badge/GitHub-181717?logo=github&logoColor=white"
-     alt="Download from GitHub"
-     height="60">](https://github.com/TheGuyDangerous/Voicerra/releases)
-     
-[<img src="https://img.shields.io/badge/Google%20Drive-4285F4?style=for-the-badge&logo=googledrive&logoColor=white"
-     alt="Download from Google Drive"
-     height="40">](https://drive.google.com/drive/folders/1MdVPcMMjAOEnjj0p5Q-xle--GgGQMcTE?usp=share_link)
-     
- ---
- ## Features
- 
- - A Fully functional stand-alone notes app.
- - A Fully feature-rich Audio recorder.
- - store audio in highest quality in wav format.
- - Turns speech into text on the phone. It listens until you stop it and needs no internet and no key.
- - Writes the text of your recordings and of WAV files too.
- - A full fledged Translator app in itself.
- - Made for students with low multitasking skills who want to make notes quickly while focusing on the teaching itself.
- - Made of foreign students to better translate in different countries.
- - Made for deaf students who are weak at ASL (sign language).
- - Can help in General meeting and group discussions.
- - Ability to directly save the transcriptions within the app in the notes section.
- - Two looks, Calm and Studio, in six colours, dark or light.
- - Impeller engine support for better performance.
- - No Ads
+- **Voice** reads any text in 31 languages and saves it as an audio file. You can also make a voice of your own, by reading a short text aloud.
+- **Notes** can be typed or spoken. They save by themselves, and you can search and star them.
+- **Recorder** records in high quality.
+- **Translate** turns a typed text into English. This is the one part that still needs internet.
 
+![Voice, notes and one note](docs/pictures/voice-and-notes.png)
 
-and much more...
-Check it yourself :)
+## Two looks, six colours
 
-## Screenshots
+Calm puts one sentence at the top of each page. Studio puts everything on cards. Both come in six colours, dark or light. On iOS 26 and later the buttons, the bar and the sheets are made of Liquid Glass.
 
+![The colours](docs/pictures/colours.png)
 
+![Settings and the choice of looks](docs/pictures/settings.png)
 
-<img src="https://user-images.githubusercontent.com/78858516/200367367-c1ead8a4-32ab-496c-af26-b937217f9492.png?raw=true" width="32%"> <img src="https://user-images.githubusercontent.com/78858516/200367631-5c48aa06-9bdf-4e05-9c11-605ace81cd31.png?raw=true" width="32%"> <img src="https://user-images.githubusercontent.com/78858516/200367735-e78d432b-ed69-4c1d-9950-c0d60b6e60d5.png?raw=true" width="32%"> <img src="https://user-images.githubusercontent.com/78858516/200367927-2d3c8191-37b2-4e1a-8031-c0293e051d54.png?raw=true" width="32%"> <img src="https://user-images.githubusercontent.com/78858516/200367941-d42b42ae-0b28-4f75-92c4-3fb2ee1a2fc0.png?raw=true" width="32%"> <img src="https://user-images.githubusercontent.com/78858516/200367973-8d6b50a6-6280-4029-a27f-62646c454c01.png?raw=true" width="32%"><img src="https://user-images.githubusercontent.com/78858516/200368015-4bfcd032-fca3-412d-9be4-acf51af87b37.png?raw=true" width="32%"> <img src="https://user-images.githubusercontent.com/78858516/200368042-6848f7de-c330-42b0-b09d-f069f6f126c7.png?raw=true" width="32%"> <img src="https://user-images.githubusercontent.com/78858516/200368072-b1952edb-1ecb-40d3-b97f-c96ee1f79b3e.png?raw=true" width="32%"> 
+## Install
 
+**Android:** take the APK from the [releases](https://github.com/TheGuyDangerous/Voicerra/releases) and open it on the phone. The pictures show the newest code. It comes with the next release.
 
-## Building from Source
+**iPhone:** there is no version in the App Store. Build it from the source, see below.
 
-1. If you don't have Flutter SDK installed, please visit official [Flutter](https://flutter.dev/) site.
-2. Fetch latest source code from master branch.
+You need
+- Android 7 or later, or iOS 15 or later
+- About 1 GB of free storage for the speech model. It runs best with more than 6 GB of memory.
+- Internet once, to download a model
 
-```
-git clone https://github.com/TheGuyDangerous/Voicerra.git
-```
+## Models
 
-3. Run the app with Android Studio or VS Code. Or the command line:
+Voicerra asks before it downloads a model. After that the model works on the phone.
 
-```
-flutter pub get
-flutter run
-```
-
-Voicerra needs Flutter 3.50 or newer.
-
-### Speech model
+### Speech to text
 
 The app downloads its speech model (about 650 MB) once, when you first need it. After that speech becomes text on the phone and no audio leaves it.
 
 - [Nemotron 3.5 ASR Streaming](https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b) by NVIDIA, OpenMDW-1.1. It writes 28 languages, such as English, Hindi, Chinese, Vietnamese and Spanish.
 - [Silero VAD](https://github.com/snakers4/silero-vad), MIT, finds the pauses.
 
-### Voice models
+### Text to voice
 
 The Voice tab reads a text aloud. It asks for a model when you need it, and then works on the phone.
 
@@ -85,40 +60,27 @@ The Voice tab reads a text aloud. It asks for a model when you need it, and then
 - [Pocket TTS Hindi](https://huggingface.co/saryps-labs/pocket-tts-hindi) by Saryps Labs (229 MB), CC BY 4.0. It reads Hindi in your own voice, on Android only for now.
 
 You make your own voice by reading a shown text aloud in the app. The app checks that you said it, and it never takes a file. Every made file carries a tag that a machine made the voice.
+
+### Engine
+
 - [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx), Apache-2.0, runs both with ONNX Runtime, MIT.
 
-To try the engine on a Mac without a phone, see `tool/speech_check.dart`.
+## Build it yourself
 
-The app icons for Android and iOS are generated from `assets/images/icon.png` with `python3 tool/generate_icons.py`.
+You need [Flutter](https://flutter.dev/) 3.50 or newer.
 
+```
+git clone https://github.com/TheGuyDangerous/Voicerra.git
+cd Voicerra
+flutter pub get
+flutter run
+```
 
----
+`tool/speech_check.dart` tries the speech engine on a Mac without a phone. `python3 tool/generate_icons.py` makes the app icons from `assets/images/icon.png`.
 
-### Domains Used
+## Help
 
-1. Flutter
-2. NLP(Natural Language Processing)
-3. Neutral Network
-4. Passing Tree
----
-
-
-# Requirements
-- Android 7 (sdk 24) and above, or iOS 15 and above
-- About 1 GB of free storage for the speech model. It runs best with more than 6 GB of memory.
-- Connectivity : Internet for the first download of the speech model and for the translator
-- Device permission :
-                      1. Microphone🎙
-                      2. Bluetooth
-
-Logic
----
-
-![Image](assets/images/readme2.png)
-
----
-### Refer this
-[BEHIND THE SCENES][link]
+Something does not work? Look at the [common issues](https://github.com/TheGuyDangerous/Voicerra/wiki/Common-Issues) or open a [new issue](https://github.com/TheGuyDangerous/Voicerra/issues). To help with the code, read the [contributing guidelines](CONTRIBUTING.md) first.
 
 ## License
 
@@ -147,20 +109,4 @@ how to obtain the original software, should clearly STATE ALL CHANGES made and s
 Use of this software under any "non-free" license is NOT permitted.
 ```
 
-See the [GNU General Public License](https://github.com/TheGuyDangerous/Voicerra/blob/main/LICENSE) for more details.
-
-## Contribute
-
-Contributions are welcome. Please read our [contributing guidelines](https://github.com/TheGuyDangerous/Voicerra/blob/main/CONTRIBUTING.md) before contributing.
-
-## Facing any Issue?
-
-Have a look at some [common Issues](https://github.com/TheGuyDangerous/Voicerra/wiki/Common-Issues) that you might face. If your problem is not there, feel free to open an Issue :)
-
-## What's New
-
-To read full changelog visit the [project page](https://github.com/TheGuyDangerous/projects/1)
-
-[link]: https://www.canva.com/design/DAFL7VmlLGM/Qyu6yU-HWp938SKF7U_48Q/view?utm_content=DAFL7VmlLGM&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton
-
-
+See the [GNU General Public License](https://github.com/TheGuyDangerous/Voicerra/blob/master/LICENSE) for more details.
