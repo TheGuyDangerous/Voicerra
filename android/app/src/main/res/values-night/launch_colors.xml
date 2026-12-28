@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="launch_surface">#191C1D</color>
+    <color name="launch_mark">#E1E3E3</color>
+    <bool name="launch_is_light">false</bool>
+</resources>

@@ -6,6 +6,7 @@ class LineCard extends StatelessWidget {
   final String title;
   final String subtitle;
   final Widget? trailing;
+  final int subtitleLines;
   final Color? color;
   final VoidCallback? onTap;
 
@@ -15,6 +16,7 @@ class LineCard extends StatelessWidget {
     required this.title,
     required this.subtitle,
     this.trailing,
+    this.subtitleLines = 2,
     this.color,
     this.onTap,
   });
@@ -44,7 +46,7 @@ class LineCard extends StatelessWidget {
                 ),
                 Text(
                   subtitle,
-                  maxLines: 2,
+                  maxLines: subtitleLines,
                   overflow: TextOverflow.ellipsis,
                   style: theme.textTheme.titleSmall,
                 ),

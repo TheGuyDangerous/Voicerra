@@ -25,6 +25,7 @@ dependencies:
   just_audio: ^0.10.6
   llamadart: 0.38.0
   llamadart_llama_cpp_flutter: 0.38.0
+  local_auth: ^3.0.4
   material_color_utilities: ^0.13.0
   material_ui: ^1.14.0
   package_info_plus: ^10.2.2

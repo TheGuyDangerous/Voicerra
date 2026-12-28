@@ -1,15 +1,17 @@
 package com.voicerra.voicerra
 
+import android.app.Activity
 import android.app.job.JobScheduler
 import android.content.Context
 import android.os.Build
 import android.os.Process
+import android.view.WindowManager
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 object DeviceChannel {
-    fun register(engine: FlutterEngine, context: Context) {
-        val app = context.applicationContext
+    fun register(engine: FlutterEngine, activity: Activity) {
+        val app = activity.applicationContext
         MethodChannel(engine.dartExecutor.binaryMessenger, "com.voicerra/device")
             .setMethodCallHandler { call, result ->
                 when (call.method) {
@@ -25,10 +27,24 @@ object DeviceChannel {
                     }
                     "isRecordingServiceOn" -> result.success(RecordingService.isOn)
                     "canTranslate" -> result.success(canTranslate())
+                    "hidePreview" -> {
+                        hidePreview(activity, call.arguments == true)
+                        result.success(null)
+                    }
                     "encodeM4a" -> AudioExport.encode(call, result)
                     else -> result.notImplemented()
                 }
             }
+    }
+
+    private fun hidePreview(activity: Activity, isHidden: Boolean) {
+        val secure = WindowManager.LayoutParams.FLAG_SECURE
+        when {
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU ->
+                activity.setRecentsScreenshotEnabled(!isHidden)
+            isHidden -> activity.window.addFlags(secure)
+            else -> activity.window.clearFlags(secure)
+        }
     }
 
     private fun canTranslate(): Boolean =

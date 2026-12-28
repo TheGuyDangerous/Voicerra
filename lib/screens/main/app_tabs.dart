@@ -22,7 +22,12 @@ const List<AppTab> appTabs = [
     glassIcon: Iconsax.record_circle_copy,
     page: RecorderScreen(),
   ),
-  AppTab(label: 'Notes', icon: Iconsax.note_copy, page: NotesScreen()),
+  AppTab(
+    label: 'Notes',
+    icon: Iconsax.note_copy,
+    page: NotesScreen(),
+    isLockable: true,
+  ),
   AppTab(
     label: 'Settings',
     icon: Iconsax.setting_2_copy,
