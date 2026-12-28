@@ -1,0 +1,41 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:record/record.dart';
+import 'package:voicerra/services/speech/speech_audio.dart';
+
+class Microphone {
+  static const RecordConfig _config = RecordConfig(
+    encoder: AudioEncoder.pcm16bits,
+    sampleRate: speechRate,
+    numChannels: 1,
+    audioInterruption: AudioInterruptionMode.pauseResume,
+  );
+
+  AudioRecorder? _recorder;
+
+  Future<void> start({
+    required ValueChanged<Uint8List> onAudio,
+    required ValueChanged<bool> onPaused,
+    required VoidCallback onEnded,
+  }) async {
+    await stop();
+    final recorder = AudioRecorder();
+    _recorder = recorder;
+    recorder.onStateChanged().listen((state) {
+      if (_recorder != recorder || state == RecordState.stop) return;
+      onPaused(state == RecordState.pause);
+    }, onError: (_) {});
+    recorder.onStopped().listen((stop) {
+      if (_recorder == recorder) onEnded();
+    });
+    final audio = await recorder.startStream(_config);
+    audio.listen(onAudio, onError: (_) => onEnded());
+  }
+
+  Future<void> stop() async {
+    final recorder = _recorder;
+    _recorder = null;
+    await recorder?.dispose();
+  }
+}

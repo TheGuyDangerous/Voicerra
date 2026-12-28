@@ -15,9 +15,20 @@ class WavHeader {
     required this.audioLength,
   });
 
+  bool get isPcm => _kind == 1;
+  bool get isFloat => _kind == 3;
+  int get channels => _short(2);
+  int get sampleRate =>
+      ByteData.sublistView(format).getUint32(4, Endian.little);
+  int get bitsPerSample => _short(14);
   int get byteRate => ByteData.sublistView(format).getUint32(8, Endian.little);
-  int get frameSize =>
-      ByteData.sublistView(format).getUint16(12, Endian.little);
+  int get frameSize => _short(12);
+
+  int get _kind =>
+      _short(0) == 0xFFFE && format.length >= 26 ? _short(24) : _short(0);
+
+  int _short(int at) =>
+      ByteData.sublistView(format).getUint16(at, Endian.little);
 
   static Future<WavHeader> read(RandomAccessFile file) async {
     final fileLength = await file.length();
