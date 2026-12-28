@@ -23,6 +23,7 @@ class VoiceScreenState extends State<VoiceScreen> {
   @override
   void initState() {
     super.initState();
+    if (widget.source != null) _controller.text.take(widget.source!);
     _controller.load();
   }
 

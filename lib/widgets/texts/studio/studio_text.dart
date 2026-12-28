@@ -5,6 +5,7 @@ import 'package:voicerra/screens/texts/file_transcriber.dart';
 import 'package:voicerra/screens/translation/text_translation.dart';
 import 'package:voicerra/utils/format.dart';
 import 'package:voicerra/widgets/common/page_frame.dart';
+import 'package:voicerra/widgets/common/read_to_me_row.dart';
 import 'package:voicerra/widgets/texts/job_progress.dart';
 import 'package:voicerra/widgets/texts/studio/spoken_card.dart';
 import 'package:voicerra/widgets/texts/studio/text_card.dart';
@@ -47,6 +48,9 @@ class StudioText extends StatelessWidget {
   Widget build(BuildContext context) {
     final job = this.job;
     final translation = this.translation;
+    final isBusy =
+        (job?.isRunning ?? false) || (translation?.needsWork ?? false);
+    final canRead = pieces.isNotEmpty && !isBusy;
 
     return PageFrame(
       title: title,
@@ -71,6 +75,7 @@ class StudioText extends StatelessWidget {
             pieces: pieces.skip(start).take(_piecesPerCard).toList(),
             onCopy: start == 0 ? actions.onCopy : null,
           ),
+        if (canRead) ReadToMeRow(onTap: actions.onRead),
         TextDesk(actions: actions, canDelete: !(job?.isRunning ?? false)),
       ],
     );

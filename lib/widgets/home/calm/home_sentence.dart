@@ -41,6 +41,12 @@ class HomeSentence extends StatelessWidget {
           subtitle: 'Its text is written on this phone',
           onTap: actions.onOpenFile,
         ),
+        CalmRow(
+          icon: Iconsax.sound_copy,
+          title: 'Read a text aloud',
+          subtitle: 'Write or paste it, and hear it',
+          onTap: actions.onReadAloud,
+        ),
       ],
     );
   }

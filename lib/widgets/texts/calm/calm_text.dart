@@ -5,6 +5,7 @@ import 'package:voicerra/screens/texts/file_transcriber.dart';
 import 'package:voicerra/screens/translation/text_translation.dart';
 import 'package:voicerra/utils/format.dart';
 import 'package:voicerra/widgets/common/page_frame.dart';
+import 'package:voicerra/widgets/common/read_to_me_row.dart';
 import 'package:voicerra/widgets/texts/calm/text_dock.dart';
 import 'package:voicerra/widgets/texts/calm/text_languages.dart';
 import 'package:voicerra/widgets/texts/calm/timed_text.dart';
@@ -37,6 +38,9 @@ class CalmText extends StatelessWidget {
     final theme = Theme.of(context);
     final job = this.job;
     final translation = this.translation;
+    final isBusy =
+        (job?.isRunning ?? false) || (translation?.needsWork ?? false);
+    final canRead = pieces.isNotEmpty && !isBusy;
     final when = formatSpokenAt(text.createdTime, DateTime.now());
 
     return PageFrame(
@@ -54,6 +58,7 @@ class CalmText extends StatelessWidget {
             translation: translation,
             onChange: actions.onReadingLanguage,
           ),
+        if (canRead) ReadToMeRow(onTap: actions.onRead),
         const SizedBox(height: 16),
         if (job != null) JobProgress(job: job),
         if (translation != null && translation.needsWork)

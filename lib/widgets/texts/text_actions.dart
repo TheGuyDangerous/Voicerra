@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 class TextActions {
+  final VoidCallback onRead;
   final VoidCallback onCopy;
   final VoidCallback onShare;
   final VoidCallback onSaveAsNote;
@@ -9,6 +10,7 @@ class TextActions {
   final VoidCallback onTranslate;
 
   const TextActions({
+    required this.onRead,
     required this.onCopy,
     required this.onShare,
     required this.onSaveAsNote,

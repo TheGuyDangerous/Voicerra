@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/models/note.dart';
 import 'package:voicerra/models/note_source.dart';
 import 'package:voicerra/screens/recorder/recording_controller.dart';
+import 'package:voicerra/screens/voice/voice_pages.dart';
 import 'package:voicerra/services/notes_library.dart';
 import 'package:voicerra/utils/messages.dart';
 import 'package:voicerra/utils/plain_text.dart';
@@ -31,6 +32,15 @@ Future<void> shareRecording(
           ),
     onError: 'The recording could not be shared.',
   );
+}
+
+Future<void> readRecording(
+  BuildContext context,
+  RecordingController controller,
+) async {
+  controller.player.pause().ignore();
+  final words = plainText(controller.pieces);
+  await openVoice(context, controller.recording.title, words);
 }
 
 Future<void> saveRecordingAsNote(
