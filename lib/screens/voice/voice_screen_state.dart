@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/models/made_audio.dart';
-import 'package:voicerra/screens/voice/make_audio.dart';
+import 'package:voicerra/screens/voice/live_visibility.dart';
+import 'package:voicerra/screens/voice/read_aloud.dart';
 import 'package:voicerra/screens/voice/swap_voice.dart';
 import 'package:voicerra/screens/voice/voice_controller.dart';
 import 'package:voicerra/screens/voice/voice_pages.dart';
@@ -8,7 +9,6 @@ import 'package:voicerra/screens/voice/voice_screen.dart';
 import 'package:voicerra/screens/voice/voice_sheets.dart';
 import 'package:voicerra/services/speech/phone_speech.dart';
 import 'package:voicerra/services/voice/phone_voice.dart';
-import 'package:voicerra/utils/messages.dart';
 import 'package:voicerra/widgets/voice/voice_actions.dart';
 import 'package:voicerra/widgets/voice/voice_sheet.dart';
 import 'package:voicerra/widgets/voice/voice_view.dart';
@@ -18,31 +18,30 @@ class VoiceScreenState extends State<VoiceScreen> {
     engine: widget.engine ?? phoneVoice,
     speech: widget.speech ?? phoneSpeech,
   );
+  late final LiveVisibility _visibility = LiveVisibility(_controller.live);
 
   @override
   void initState() {
     super.initState();
+    if (widget.source != null) _controller.text.take(widget.source!);
     _controller.load();
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _visibility.update(context);
+  }
+
+  @override
   void dispose() {
+    _visibility.dispose();
     _controller.dispose();
     super.dispose();
   }
 
-  Future<void> _make() async {
-    final audio = await makeAudio(
-      context,
-      controller: _controller,
-      downloads: widget.downloads,
-    );
-    await _controller.loadMade();
-    if (audio == null || !mounted) return;
-    final isOnTop = ModalRoute.of(context)?.isCurrent ?? true;
-    if (isOnTop) return _open(audio, startsPlaying: true);
-    showMessage(context, 'Your audio is ready.');
-  }
+  Future<void> _make() =>
+      readAloud(context, controller: _controller, downloads: widget.downloads);
 
   Future<void> _chooseVoice() => showVoiceSheet(
     context,
@@ -73,8 +72,8 @@ class VoiceScreenState extends State<VoiceScreen> {
     if (audio != null) await _open(audio);
   }
 
-  Future<void> _open(MadeAudio audio, {bool startsPlaying = false}) async {
-    await openAudio(context, audio, startsPlaying: startsPlaying);
+  Future<void> _open(MadeAudio audio) async {
+    await openAudio(context, audio);
     await _controller.loadMade();
   }
 
@@ -85,6 +84,7 @@ class VoiceScreenState extends State<VoiceScreen> {
       actions: VoiceActions(
         onMake: _make,
         onStop: _controller.stop,
+        onPause: () => pauseReading(context, _controller.live),
         onVoice: _chooseVoice,
         onLanguage: () => chooseTextLanguage(context, _controller.text),
         onPaste: _controller.text.paste,

@@ -1,7 +1,9 @@
 import 'package:flutter/foundation.dart';
 import 'package:voicerra/models/made_audio.dart';
+import 'package:voicerra/models/voice_kind.dart';
 import 'package:voicerra/models/voice_order.dart';
 import 'package:voicerra/models/voice_work.dart';
+import 'package:voicerra/screens/voice/live_reading.dart';
 import 'package:voicerra/screens/voice/recording_writer.dart';
 import 'package:voicerra/screens/voice/voice_text.dart';
 import 'package:voicerra/services/speech/speech_engine.dart';
@@ -15,6 +17,7 @@ class VoiceController with ChangeNotifier {
   final VoiceChoice choice = VoiceChoice();
   final AudioMaker maker;
   final RecordingWriter writer;
+  final LiveReading live = LiveReading();
   List<MadeAudio> made = [];
   bool _isDisposed = false;
 
@@ -26,7 +29,7 @@ class VoiceController with ChangeNotifier {
     }
   }
 
-  List<ChangeNotifier> get _parts => [text, choice, maker, writer];
+  List<ChangeNotifier> get _parts => [text, choice, maker, writer, live];
 
   VoiceOrder get order => VoiceOrder(
     title: text.title,
@@ -39,7 +42,13 @@ class VoiceController with ChangeNotifier {
     final written = writer.progress;
     if (written != null) return VoiceWork('Writing the words', written);
     final made = maker.progress;
-    return made == null ? null : VoiceWork('Making the audio', made);
+    if (made == null && !live.isOn) return null;
+    return VoiceWork(
+      made == null ? 'Reading it to you' : 'Making the audio',
+      made ?? 1,
+      isReading: live.isOn,
+      isPaused: live.isPaused,
+    );
   }
 
   Future<void> load() async {
@@ -52,8 +61,19 @@ class VoiceController with ChangeNotifier {
     if (!_isDisposed) notifyListeners();
   }
 
+  Future<MadeAudio?> make(VoiceKind kind) async {
+    live.begin();
+    MadeAudio? audio;
+    try {
+      return audio = await maker.make(order, kind, onPart: live.add);
+    } finally {
+      if (audio == null) live.stop();
+    }
+  }
+
   void stop() {
     maker.stop();
+    live.stop();
     if (writer.progress != null) writer.stop();
   }
 

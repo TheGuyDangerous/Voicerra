@@ -15,11 +15,21 @@ class VoiceDock extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final work = this.work;
+    if (work != null && work.isReading) {
+      return SoundLine(
+        icon: work.isPaused ? Icons.play_arrow_rounded : Icons.pause_rounded,
+        tooltip: work.isPaused ? 'Play' : 'Pause',
+        label: work.text,
+        levels: _quiet,
+        progress: work.progress,
+        onTap: actions.onPause,
+      );
+    }
 
     return SoundLine(
       icon: work == null ? Iconsax.volume_high_copy : Icons.stop_rounded,
       tooltip: work == null ? 'Read it aloud' : 'Stop',
-      label: work == null ? 'Tap to hear it' : '${work.label}, ${work.percent}',
+      label: work == null ? 'Tap to hear it' : work.text,
       levels: _quiet,
       progress: work?.progress ?? 0,
       onTap: work == null ? actions.onMake : actions.onStop,

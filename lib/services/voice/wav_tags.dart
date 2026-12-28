@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:voicerra/models/audio_tag.dart';
@@ -20,4 +21,12 @@ Uint8List wavTags(List<AudioTag> tags) {
     ..add(WavHeader.sizeField(info.length))
     ..add(info.takeBytes());
   return chunk.takeBytes();
+}
+
+Future<void> writeWavTags(RandomAccessFile file, List<AudioTag> tags) async {
+  await file.setPosition(await file.length());
+  await file.writeFrom(wavTags(tags));
+  final length = await file.length();
+  await file.setPosition(4);
+  await file.writeFrom(WavHeader.sizeField(length - 8));
 }

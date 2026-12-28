@@ -6,6 +6,7 @@ class RecordingActions {
   final VoidCallback onReadingLanguage;
   final VoidCallback onTranslate;
   final VoidCallback onShare;
+  final VoidCallback onRead;
   final VoidCallback onCopy;
   final VoidCallback onSaveAsNote;
   final VoidCallback onRename;
@@ -18,6 +19,7 @@ class RecordingActions {
     required this.onReadingLanguage,
     required this.onTranslate,
     required this.onShare,
+    required this.onRead,
     required this.onCopy,
     required this.onSaveAsNote,
     required this.onRename,

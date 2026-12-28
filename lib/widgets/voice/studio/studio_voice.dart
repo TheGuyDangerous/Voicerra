@@ -41,7 +41,7 @@ class StudioVoice extends StatelessWidget {
             label: const Text('Make the audio'),
           )
         else
-          WorkCard(work: work, onStop: actions.onStop),
+          WorkCard(work: work, actions: actions),
         VoiceWays(actions: actions),
         MadeShelf(made: controller.made, actions: actions),
       ],

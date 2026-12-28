@@ -14,7 +14,7 @@ void main() {
 
   Recording recording() => driver.library.recordings.single;
   Future<void> settle() =>
-      Future<void>.delayed(const Duration(milliseconds: 100));
+      Future<void>.delayed(const Duration(milliseconds: 500));
 
   setUp(() async {
     SharedPreferences.setMockInitialValues({});

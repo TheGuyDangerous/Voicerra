@@ -30,7 +30,7 @@ Future<MadeAudio?> makeAudio(
   if (!context.mounted) return null;
   await attempt(
     context,
-    () async => audio = await controller.maker.make(order, kind),
+    () async => audio = await controller.make(kind),
     onError: 'The audio could not be made. Please try again.',
   );
   return audio;

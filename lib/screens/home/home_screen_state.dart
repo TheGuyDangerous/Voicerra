@@ -6,6 +6,7 @@ import 'package:voicerra/screens/home/home_visibility.dart';
 import 'package:voicerra/screens/home/listening_controller.dart';
 import 'package:voicerra/screens/texts/file_controller.dart';
 import 'package:voicerra/screens/texts/text_screen.dart';
+import 'package:voicerra/services/speech/recover_speech.dart';
 import 'package:voicerra/services/speech/speech_settings.dart';
 import 'package:voicerra/utils/app_hidden.dart';
 import 'package:voicerra/utils/messages.dart';
@@ -30,7 +31,7 @@ class HomeScreenState extends State<HomeScreen> {
     _controller.onFailed = _say;
     _controller.onFinished = _showFinished;
     _controller.addListener(_followText);
-    _controller.library.load().ignore();
+    recoverSpeech(_controller.engine, _controller.library).ignore();
     SpeechSettings.instance.load();
     widget.live.load().ignore();
   }

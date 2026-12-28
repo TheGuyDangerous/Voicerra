@@ -5,6 +5,7 @@ import 'package:voicerra/screens/texts/file_transcriber.dart';
 import 'package:voicerra/screens/translation/text_translation.dart';
 import 'package:voicerra/utils/format.dart';
 import 'package:voicerra/widgets/common/page_frame.dart';
+import 'package:voicerra/widgets/common/read_to_me_row.dart';
 import 'package:voicerra/widgets/texts/job_progress.dart';
 import 'package:voicerra/widgets/texts/studio/spoken_card.dart';
 import 'package:voicerra/widgets/texts/studio/text_card.dart';
@@ -16,7 +17,7 @@ import 'package:voicerra/widgets/texts/translation_progress.dart';
 class StudioText extends StatelessWidget {
   static const int _piecesPerCard = 20;
 
-  final String title;
+  final String name;
   final Widget button;
   final SavedText text;
   final List<SpeechPiece> pieces;
@@ -26,7 +27,7 @@ class StudioText extends StatelessWidget {
 
   const StudioText({
     super.key,
-    required this.title,
+    required this.name,
     required this.button,
     required this.text,
     required this.pieces,
@@ -47,11 +48,16 @@ class StudioText extends StatelessWidget {
   Widget build(BuildContext context) {
     final job = this.job;
     final translation = this.translation;
+    final isBusy =
+        (job?.isRunning ?? false) || (translation?.needsWork ?? false);
+    final canRead = pieces.isNotEmpty && !isBusy;
 
     return PageFrame(
-      title: title,
+      title: 'Transcript',
       button: button,
       children: [
+        if (name.isNotEmpty)
+          Text(name, style: Theme.of(context).textTheme.headlineMedium),
         SpokenCard(
           text: text,
           reading: _isShown ? translation?.language : null,
@@ -71,6 +77,7 @@ class StudioText extends StatelessWidget {
             pieces: pieces.skip(start).take(_piecesPerCard).toList(),
             onCopy: start == 0 ? actions.onCopy : null,
           ),
+        if (canRead) ReadToMeRow(onTap: actions.onRead),
         TextDesk(actions: actions, canDelete: !(job?.isRunning ?? false)),
       ],
     );

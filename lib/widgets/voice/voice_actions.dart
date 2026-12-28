@@ -4,6 +4,7 @@ import 'package:voicerra/models/made_audio.dart';
 class VoiceActions {
   final VoidCallback onMake;
   final VoidCallback onStop;
+  final VoidCallback onPause;
   final VoidCallback onVoice;
   final VoidCallback onLanguage;
   final VoidCallback onPaste;
@@ -16,6 +17,7 @@ class VoiceActions {
   const VoiceActions({
     required this.onMake,
     required this.onStop,
+    required this.onPause,
     required this.onVoice,
     required this.onLanguage,
     required this.onPaste,

@@ -25,19 +25,22 @@ class EntryRow extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
+            SizedBox(
+              width: double.infinity,
+              child: Wrap(
+                spacing: 16,
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  Text(
                     title,
-                    maxLines: 1,
+                    maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: theme.textTheme.titleMedium,
                   ),
-                ),
-                const SizedBox(width: 16),
-                Text(detail, style: theme.textTheme.bodySmall),
-              ],
+                  Text(detail, style: theme.textTheme.bodySmall),
+                ],
+              ),
             ),
             const SizedBox(height: 2),
             Text(

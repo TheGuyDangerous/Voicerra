@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/screens/notes/note_controller.dart';
 import 'package:voicerra/utils/note_detail.dart';
 import 'package:voicerra/widgets/common/page_frame.dart';
+import 'package:voicerra/widgets/common/read_to_me_row.dart';
 import 'package:voicerra/widgets/home/calm/listening_dock.dart';
 import 'package:voicerra/widgets/notes/calm/note_dock.dart';
 import 'package:voicerra/widgets/notes/keyboard_space.dart';
@@ -60,6 +61,7 @@ class CalmNote extends StatelessWidget {
           isLocked: isListening,
           isFocused: isNew,
         ),
+        if (!isListening) ReadToMeRow(onTap: actions.onRead),
         const KeyboardSpace(),
       ],
     );

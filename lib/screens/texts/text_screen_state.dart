@@ -7,6 +7,7 @@ import 'package:voicerra/screens/texts/save_as_note.dart';
 import 'package:voicerra/screens/texts/text_screen.dart';
 import 'package:voicerra/screens/translation/choose_translation.dart';
 import 'package:voicerra/screens/translation/text_translation.dart';
+import 'package:voicerra/screens/voice/voice_pages.dart';
 import 'package:voicerra/utils/clipboard.dart';
 import 'package:voicerra/utils/messages.dart';
 import 'package:voicerra/utils/plain_text.dart';
@@ -67,6 +68,7 @@ class TextScreenState extends State<TextScreen> {
   Widget build(BuildContext context) {
     final translation = _translation;
     final actions = TextActions(
+      onRead: () => _use((words) => openVoice(context, _text.heading, words)),
       onCopy: () => _use(copyToClipboard),
       onShare: () =>
           _use((words) => shareText(context, words, title: _text.heading)),
