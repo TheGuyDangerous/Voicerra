@@ -5,6 +5,7 @@ import 'package:voicerra/models/recording_step.dart';
 import 'package:voicerra/models/saved_text.dart';
 import 'package:voicerra/models/speech_piece.dart';
 import 'package:voicerra/screens/recorder/recording_screen.dart';
+import 'package:voicerra/services/models/model_turn.dart';
 import 'package:voicerra/services/notes_library.dart';
 import 'package:voicerra/theme/look.dart';
 
@@ -42,6 +43,7 @@ class RecordingPage {
     bool hasText = true,
     Size size = const Size(393, 852),
   }) async {
+    ModelTurn.instance = ModelTurn();
     RecordingsDriver.record(recorder.folder, 'Whales');
     if (hasText) {
       recordings.savedTexts.put(const SavedText(id: 7), pieces);
@@ -59,6 +61,7 @@ class RecordingPage {
       texts: recordings.texts,
       downloads: fakeModels(isReady: true),
       notes: notes,
+      live: recordings.live,
     );
     tester
         .state<NavigatorState>(find.byType(Navigator))

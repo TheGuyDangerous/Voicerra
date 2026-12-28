@@ -6,7 +6,8 @@ class HomeActions {
   final VoidCallback onListen;
   final VoidCallback onLanguage;
   final VoidCallback onOpenFile;
-  final VoidCallback onTranslate;
+  final VoidCallback? onReadingLanguage;
+  final VoidCallback onReadAloud;
   final VoidCallback onAllTexts;
   final ValueChanged<SavedText> onText;
   final ValueChanged<FileTranscriber> onJob;
@@ -15,7 +16,8 @@ class HomeActions {
     required this.onListen,
     required this.onLanguage,
     required this.onOpenFile,
-    required this.onTranslate,
+    required this.onReadingLanguage,
+    required this.onReadAloud,
     required this.onAllTexts,
     required this.onText,
     required this.onJob,

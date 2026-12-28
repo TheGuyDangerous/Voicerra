@@ -2,30 +2,30 @@ import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/models/saved_text.dart';
 import 'package:voicerra/screens/texts/file_transcriber.dart';
 import 'package:voicerra/screens/texts/text_screen_state.dart';
-import 'package:voicerra/services/texts/text_library.dart';
+import 'package:voicerra/screens/translation/live_translation.dart';
 
 Future<void> openText(
   BuildContext context,
-  SavedText text, {
-  required TextLibrary library,
+  SavedText text,
+  LiveTranslation live, {
   FileTranscriber? job,
 }) {
   return Navigator.of(context).push(
     MaterialPageRoute<void>(
-      builder: (_) => TextScreen(text: text, library: library, job: job),
+      builder: (_) => TextScreen(text: text, live: live, job: job),
     ),
   );
 }
 
 class TextScreen extends StatefulWidget {
   final SavedText text;
-  final TextLibrary library;
+  final LiveTranslation live;
   final FileTranscriber? job;
 
   const TextScreen({
     super.key,
     required this.text,
-    required this.library,
+    required this.live,
     this.job,
   });
 

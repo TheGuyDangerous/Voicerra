@@ -18,10 +18,8 @@ class SpeechSessions {
 
   SpeechSessions({required this.onStuck, required this.onIdle});
 
-  bool get isEmpty => _open.isEmpty;
-
-  Future<void> get done =>
-      isEmpty ? Future.value() : (_done ??= Completer()).future;
+  Future<void>? get over =>
+      _open.isEmpty ? null : (_done ??= Completer()).future;
 
   void add(SpeechSession session) {
     stopWaiting();

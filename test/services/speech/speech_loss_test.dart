@@ -17,7 +17,7 @@ void breakAtTheEnd((SendPort, String, String?) setup) {
 
 void main() {
   test('a broken engine ends the talk and can be used again', () async {
-    final engine = SpeechEngine(folder: () async => '', work: breakAtTheEnd);
+    final engine = SpeechEngine(folder: () async => '', run: breakAtTheEnd);
 
     for (int talk = 0; talk < 2; talk++) {
       final session = engine.listen();

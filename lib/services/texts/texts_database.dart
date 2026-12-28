@@ -2,49 +2,31 @@ import 'package:path/path.dart' as p;
 import 'package:sqflite/sqflite.dart';
 import 'package:voicerra/models/saved_text.dart';
 import 'package:voicerra/models/speech_piece.dart';
+import 'package:voicerra/services/texts/texts_tables.dart';
 
 class TextsDatabase {
-  late final Future<Database> _database = _open();
+  late final Future<Database> connection = _open();
 
   Future<Database> _open() async {
     return openDatabase(
       p.join(await getDatabasesPath(), 'texts.db'),
-      version: 1,
-      onCreate: _createTables,
+      version: 2,
+      onCreate: (db, _) async {
+        await createTexts(db);
+        await createTranslations(db);
+      },
+      onUpgrade: (db, _, _) => createTranslations(db),
     );
   }
 
-  Future<void> _createTables(Database db, int version) async {
-    await db.execute('''
-CREATE TABLE texts (
-  id INTEGER PRIMARY KEY,
-  title TEXT NOT NULL,
-  opening TEXT NOT NULL,
-  language TEXT NOT NULL,
-  length INTEGER NOT NULL
-)
-''');
-    await db.execute('''
-CREATE TABLE pieces (
-  text INTEGER NOT NULL,
-  number INTEGER NOT NULL,
-  words TEXT NOT NULL,
-  started INTEGER NOT NULL,
-  ended INTEGER NOT NULL,
-  language TEXT NOT NULL,
-  PRIMARY KEY (text, number)
-)
-''');
-  }
-
   Future<List<SavedText>> readTexts() async {
-    final db = await _database;
+    final db = await connection;
     final rows = await db.query('texts', orderBy: 'id DESC');
     return rows.map(SavedText.fromRow).toList();
   }
 
   Future<List<SpeechPiece>> readPieces(int id) async {
-    final db = await _database;
+    final db = await connection;
     final rows = await db.query(
       'pieces',
       where: 'text = ?',
@@ -55,7 +37,7 @@ CREATE TABLE pieces (
   }
 
   Future<void> save(SavedText text, List<SpeechPiece> pieces, int from) async {
-    final batch = (await _database).batch();
+    final batch = (await connection).batch();
     batch.insert(
       'texts',
       text.toRow(),
@@ -77,9 +59,10 @@ CREATE TABLE pieces (
   }
 
   Future<void> delete(int id) async {
-    final batch = (await _database).batch();
+    final batch = (await connection).batch();
     batch.delete('texts', where: 'id = ?', whereArgs: [id]);
     batch.delete('pieces', where: 'text = ?', whereArgs: [id]);
+    batch.delete('translations', where: 'text = ?', whereArgs: [id]);
     await batch.commit(noResult: true);
   }
 }

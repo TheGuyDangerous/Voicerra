@@ -5,7 +5,7 @@ import 'package:voicerra/screens/recorder/recording_texts.dart';
 import 'package:voicerra/utils/format.dart';
 import 'package:voicerra/utils/recording_text_label.dart';
 import 'package:voicerra/widgets/common/calm/entry_row.dart';
-import 'package:voicerra/widgets/texts/progress_line.dart';
+import 'package:voicerra/widgets/common/progress_line.dart';
 
 class RecordingRow extends StatelessWidget {
   final Recording recording;

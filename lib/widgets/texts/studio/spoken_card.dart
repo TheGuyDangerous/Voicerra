@@ -1,49 +1,43 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:voicerra/models/saved_text.dart';
 import 'package:voicerra/models/spoken_language.dart';
-import 'package:voicerra/utils/format.dart';
-import 'package:voicerra/widgets/common/studio/label_line.dart';
-import 'package:voicerra/widgets/common/studio/studio_card.dart';
-import 'package:voicerra/widgets/languages/language_disc.dart';
+import 'package:voicerra/models/spoken_languages.dart';
+import 'package:voicerra/utils/spoken_name.dart';
+import 'package:voicerra/widgets/languages/language_half.dart';
+import 'package:voicerra/widgets/languages/language_pair.dart';
+import 'package:voicerra/widgets/languages/reading_language.dart';
 
 class SpokenCard extends StatelessWidget {
-  final String name;
-  final SpokenLanguage language;
-  final DateTime time;
-  final String detail;
+  final SavedText text;
+  final SpokenLanguage? reading;
+  final VoidCallback? onReadingLanguage;
+  final String? note;
 
   const SpokenCard({
     super.key,
-    required this.name,
-    required this.language,
-    required this.time,
-    required this.detail,
+    required this.text,
+    required this.reading,
+    required this.onReadingLanguage,
+    this.note,
   });
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
-    return StudioCard(
-      child: Row(
-        spacing: 12,
-        children: [
-          LanguageDisc(language: language),
-          Expanded(
-            child: LabelLine(label: 'Spoken', name: name),
-          ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            spacing: 2,
-            children: [
-              Text(
-                formatSpokenAt(time, DateTime.now()),
-                style: theme.textTheme.titleSmall,
-              ),
-              Text(detail, style: theme.textTheme.titleSmall),
-            ],
-          ),
-        ],
+    return LanguagePair(
+      note: note,
+      spoken: LanguageHalf(
+        label: 'Spoken',
+        name: text.language.isEmpty ? 'Not found' : spokenName(text),
+        language: languageOf(text.language),
       ),
+      reading: onReadingLanguage == null
+          ? null
+          : LanguageHalf(
+              label: 'You read',
+              language: reading ?? asSpoken,
+              isBright: reading != null,
+              onTap: onReadingLanguage,
+            ),
     );
   }
 }

@@ -15,8 +15,7 @@ import 'package:voicerra/widgets/models/model_sheet.dart';
 import 'package:voicerra/widgets/texts/audio_file_sheet.dart';
 
 class HomeScreenState extends State<HomeScreen> {
-  late final ListeningController _controller =
-      widget.controller ?? ListeningController.instance;
+  late final ListeningController _controller = widget.listening;
   late final FileController _files = FileController(
     engine: _controller.engine,
     library: _controller.library,
@@ -33,6 +32,7 @@ class HomeScreenState extends State<HomeScreen> {
     _controller.addListener(_followText);
     _controller.library.load().ignore();
     SpeechSettings.instance.load();
+    widget.live.load().ignore();
   }
 
   @override
@@ -61,10 +61,9 @@ class HomeScreenState extends State<HomeScreen> {
 
   void _showFinished(SavedText text) {
     _scroll.showStart();
-    if (!mounted || !_controller.isInView.value) return;
-    if (isAppHidden) return;
+    if (!mounted || !_controller.isInView.value || isAppHidden) return;
     if (text.opening.isEmpty) return _say('No words were heard.');
-    openText(context, text, library: _controller.library);
+    openText(context, text, widget.live);
   }
 
   Future<void> _toggleListening() async {
@@ -83,8 +82,7 @@ class HomeScreenState extends State<HomeScreen> {
     if (!await askForSpeechModel(context, widget.downloads)) return;
     if (!mounted || _files.isBusy) return;
     final job = _files.start(file);
-    final text = job.writer.text;
-    await openText(context, text, library: _controller.library, job: job);
+    await openText(context, job.writer.text, widget.live, job: job);
   }
 
   @override
@@ -92,6 +90,7 @@ class HomeScreenState extends State<HomeScreen> {
     return HomeView(
       controller: _controller,
       files: _files,
+      translation: widget.live,
       scroll: _scroll,
       onListen: _toggleListening,
       onOpenFile: _openFile,
