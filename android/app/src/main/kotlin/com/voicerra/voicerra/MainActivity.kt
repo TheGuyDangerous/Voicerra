@@ -10,6 +10,8 @@ class MainActivity : FlutterActivity() {
         deleteSharedPreferences("FlutterSecureStorage")
     }
 
+    override fun popSystemNavigator(): Boolean = RecordingService.isOn && moveTaskToBack(true)
+
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
         RecordingService.stop(this)
         super.cleanUpFlutterEngine(flutterEngine)
