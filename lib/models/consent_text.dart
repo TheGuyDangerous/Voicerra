@@ -5,7 +5,7 @@ enum ConsentText {
     'English',
     'en-US',
     'This is my own voice, and I allow Voicerra to read texts with it. '
-        'The sample stays on this phone until I delete it.',
+        'The sample stays on this device until I delete it.',
     [
       'The morning train was late, so we drank tea.',
       'The blue boat came home before the rain.',

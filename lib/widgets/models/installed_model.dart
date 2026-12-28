@@ -11,7 +11,7 @@ class InstalledModel extends StatelessWidget {
     return ButtonBox(
       child: OutlinedButton(
         onPressed: onDelete,
-        child: const Text('Delete from this phone'),
+        child: const Text('Delete from this device'),
       ),
     );
   }

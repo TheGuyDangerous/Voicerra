@@ -18,7 +18,7 @@ class RecorderScreenState extends State<RecorderScreen> {
   late final RecorderController _recorder = RecorderController(
     drafts: RecordingDrafts(_texts.library),
     onEndedBySystem: () =>
-        _recover('The phone ended the recording. It is saved.'),
+        _recover('The device ended the recording. It is saved.'),
   );
   late final AppLifecycleListener _lifecycle;
 

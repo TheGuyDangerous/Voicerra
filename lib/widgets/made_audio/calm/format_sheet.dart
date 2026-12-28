@@ -55,7 +55,7 @@ class _FormatSheetState extends State<FormatSheet> {
           child: FilledButton.icon(
             onPressed: _save,
             icon: const Icon(Iconsax.document_download_copy, size: 22),
-            label: const Text('Save to this phone'),
+            label: const Text('Save to this device'),
           ),
         ),
       ],

@@ -48,7 +48,7 @@ class ExportCard extends StatelessWidget {
             child: FilledButton.icon(
               onPressed: onSave,
               icon: const Icon(Iconsax.document_download_copy, size: 22),
-              label: const Text('Save to this phone'),
+              label: const Text('Save to this device'),
             ),
           ),
           Text(

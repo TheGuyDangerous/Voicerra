@@ -22,8 +22,8 @@ class ModelStage extends StatelessWidget {
     final count = controller.readyModels.length;
     if (count == 0) return 'Load a model once, then no internet is needed.';
     final size = formatFileSize(controller.readyBytes);
-    if (count == 1) return '1 model takes $size of this phone.';
-    return '$count models take $size of this phone.';
+    if (count == 1) return '1 model takes $size of this device.';
+    return '$count models take $size of this device.';
   }
 
   @override

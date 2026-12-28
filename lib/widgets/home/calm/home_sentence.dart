@@ -26,7 +26,7 @@ class HomeSentence extends StatelessWidget {
         CalmRow(
           icon: Iconsax.document_upload_copy,
           title: 'Open an audio file',
-          subtitle: 'Its text is written on this phone',
+          subtitle: 'Its text is written on this device',
           onTap: actions.onOpenFile,
         ),
         CalmRow(

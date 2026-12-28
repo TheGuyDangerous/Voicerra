@@ -48,7 +48,7 @@ class StudioOwnVoice extends StatelessWidget {
           title: 'Only you can say yes',
           subtitle:
               'Reading it aloud is your consent. '
-              'The sample never leaves this phone.',
+              'The sample never leaves this device.',
         ),
       ],
     );

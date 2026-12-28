@@ -14,7 +14,7 @@ const PhoneModel englishVoiceModel = PhoneModel(
   use: 'Your voice in English',
   about: 'Pocket TTS, similar to your voice',
   purpose:
-      'To read English in your own voice, this phone needs one more model. '
+      'To read English in your own voice, this device needs one more model. '
       'After that it works without internet.',
   files: [
     ModelFile(

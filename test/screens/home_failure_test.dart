@@ -51,11 +51,11 @@ void main() {
 
     home.microphone.onStep(ListeningStep.paused);
     await tester.pump();
-    expect(find.text('Paused by the phone'), findsOneWidget);
+    expect(find.text('Paused by the device'), findsOneWidget);
 
     home.microphone.onStep(ListeningStep.listening);
     await tester.pump();
-    expect(find.text('Paused by the phone'), findsNothing);
+    expect(find.text('Paused by the device'), findsNothing);
     expect(home.microphone.isOpen, isTrue);
   });
 }

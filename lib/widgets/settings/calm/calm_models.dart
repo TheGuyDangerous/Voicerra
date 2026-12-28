@@ -29,7 +29,7 @@ class CalmModels extends StatelessWidget {
       children: [
         SectionTitle(
           text: 'Models',
-          detail: bytes == 0 ? null : '${formatFileSize(bytes)} on this phone',
+          detail: bytes == 0 ? null : '${formatFileSize(bytes)} on this device',
         ),
         for (final model in controller.models)
           ChosenRow(
@@ -39,7 +39,7 @@ class CalmModels extends StatelessWidget {
               title: model.use,
               subtitle: controller.isReady(model)
                   ? model.about
-                  : 'Not on this phone, ${controller.sizeOf(model)}',
+                  : 'Not on this device, ${controller.sizeOf(model)}',
               trailing: ModelState(controller: controller, model: model),
               onTap: () => onModel(model),
             ),
