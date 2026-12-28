@@ -61,7 +61,7 @@ class TranslateScreenState extends State<TranslateScreen> {
                   const Divider(height: 32),
                   SelectableText(
                     _translated,
-                    style: theme.textTheme.displayLarge,
+                    style: theme.textTheme.titleLarge,
                   ),
                 ],
               ),

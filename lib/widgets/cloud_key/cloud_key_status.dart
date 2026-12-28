@@ -19,7 +19,7 @@ class CloudKeyStatus extends StatelessWidget {
 
     if (cloudKey == null) {
       return Card(
-        color: theme.colorScheme.onSecondary,
+        color: theme.colorScheme.surfaceContainerHigh,
         child: const ListTile(
           leading: Icon(Icons.cloud_off),
           title: Text('No key configured'),
@@ -28,7 +28,7 @@ class CloudKeyStatus extends StatelessWidget {
       );
     }
     return Card(
-      color: theme.colorScheme.onSecondary,
+      color: theme.colorScheme.surfaceContainerHigh,
       child: ListTile(
         leading: const Icon(Icons.cloud_done),
         title: const Text('Key configured'),

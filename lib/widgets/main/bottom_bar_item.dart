@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:voicerra/theme/look.dart';
+import 'package:voicerra/theme/look_scope.dart';
 
 class BottomBarItem extends StatelessWidget {
   final String label;
@@ -17,6 +19,10 @@ class BottomBarItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final isCalm = LookScope.of(context).look == Look.calm;
+    final selectedColor = isCalm
+        ? theme.colorScheme.primary
+        : theme.colorScheme.onSurface;
 
     return Semantics(
       label: label,
@@ -30,10 +36,8 @@ class BottomBarItem extends StatelessWidget {
           padding: EdgeInsets.only(top: isSelected ? 3 : 0),
           child: Icon(
             icon,
-            size: 35,
-            color: isSelected
-                ? theme.colorScheme.onErrorContainer
-                : theme.colorScheme.inversePrimary,
+            size: 33,
+            color: isSelected ? selectedColor : theme.colorScheme.outline,
           ),
         ),
       ),

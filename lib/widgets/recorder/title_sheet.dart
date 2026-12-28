@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:voicerra/widgets/common/show_app_sheet.dart';
 import 'package:voicerra/widgets/recorder/title_sheet_state.dart';
 
 Future<String?> showTitleSheet(
@@ -6,14 +7,9 @@ Future<String?> showTitleSheet(
   required String heading,
   required String label,
 }) {
-  final theme = Theme.of(context);
-
-  return showModalBottomSheet<String>(
-    context: context,
-    isScrollControlled: true,
-    showDragHandle: true,
-    backgroundColor: theme.colorScheme.onSecondary,
-    builder: (_) => TitleSheet(heading: heading, label: label),
+  return showAppSheet<String>(
+    context,
+    TitleSheet(heading: heading, label: label),
   );
 }
 

@@ -23,7 +23,7 @@ void main() {
   testWidgets('shows the version and offers to add a key', (tester) async {
     await pumpScreen(tester, const SettingsScreen());
 
-    expect(find.text('5.0.0'), findsOneWidget);
+    expect(find.text('Version 5.0.0'), findsOneWidget);
     expect(find.text('Add a Google Cloud key to turn it on'), findsOneWidget);
   });
 

@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/screens/cloud_key/cloud_key_screen.dart';
-import 'package:voicerra/theme/app_colors.dart';
 
 class KeyNotice extends StatelessWidget {
   final VoidCallback onKeyChanged;
@@ -18,8 +17,10 @@ class KeyNotice extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Card(
-      color: cardTint,
+      color: theme.colorScheme.surfaceContainerHigh,
       elevation: 0,
+      margin: EdgeInsets.zero,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       child: Padding(
         padding: const EdgeInsets.all(20),
         child: Column(

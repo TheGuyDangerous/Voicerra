@@ -2,7 +2,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/screens/home/home_screen.dart';
-import 'package:voicerra/widgets/common/listening_wave.dart';
 
 import '../helpers/app_driver.dart';
 import '../helpers/fake_speech.dart';
@@ -16,7 +15,7 @@ void main() {
     await startListening(tester);
 
     expect(find.textContaining('Voicerra cannot hear you'), findsOneWidget);
-    expect(find.byType(ListeningWave), findsNothing);
+    expect(find.byTooltip('Stop listening'), findsNothing);
     expect(calls, isEmpty);
   });
 
@@ -29,7 +28,7 @@ void main() {
 
     expect(find.textContaining('Voicerra cannot listen'), findsOneWidget);
     expect(find.widgetWithText(SnackBarAction, 'Settings'), findsOneWidget);
-    expect(find.byType(ListeningWave), findsNothing);
+    expect(find.byTooltip('Stop listening'), findsNothing);
   });
 
   testWidgets('says that the device has no speech recognition', (tester) async {
@@ -43,6 +42,6 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
 
     expect(find.textContaining('no speech recognition'), findsOneWidget);
-    expect(find.byType(ListeningWave), findsNothing);
+    expect(find.byTooltip('Stop listening'), findsNothing);
   });
 }

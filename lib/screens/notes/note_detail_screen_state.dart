@@ -24,12 +24,8 @@ class NoteDetailScreenState extends State<NoteDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
     return Scaffold(
-      backgroundColor: theme.colorScheme.shadow,
       appBar: AppBar(
-        backgroundColor: theme.colorScheme.shadow,
         actionsPadding: const EdgeInsets.only(right: 15),
         actions: [
           IconButton(

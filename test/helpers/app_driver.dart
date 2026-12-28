@@ -1,19 +1,33 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:voicerra/theme/app_theme.dart';
-import 'package:voicerra/theme/color_scheme.dart';
+import 'package:voicerra/theme/color_theme.dart';
+import 'package:voicerra/theme/look.dart';
+import 'package:voicerra/theme/look_controller.dart';
+import 'package:voicerra/theme/look_scope.dart';
 
 Future<void> pumpScreen(
   WidgetTester tester,
   Widget screen, {
   Size size = const Size(393, 852),
+  Look look = Look.calm,
 }) async {
+  SharedPreferences.setMockInitialValues({});
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
+  final controller = LookController();
+  await controller.setLook(look);
   await tester.pumpWidget(
-    MaterialApp(theme: appTheme(darkColorScheme), home: screen),
+    LookScope(
+      controller: controller,
+      child: MaterialApp(
+        theme: appTheme(look, ColorTheme.green, Brightness.dark),
+        home: screen,
+      ),
+    ),
   );
   await tester.pump();
 }
@@ -21,7 +35,7 @@ Future<void> pumpScreen(
 Future<void> pumpFiles(WidgetTester tester) async {
   for (int turn = 0; turn < 40; turn++) {
     await tester.runAsync(
-      () => Future<void>.delayed(const Duration(milliseconds: 2)),
+      () => Future<void>.delayed(const Duration(milliseconds: 10)),
     );
     await tester.pump();
   }

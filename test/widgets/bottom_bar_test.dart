@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:voicerra/screens/main/app_tabs.dart';
 import 'package:voicerra/widgets/main/bottom_bar.dart';
 
 import '../helpers/app_driver.dart';
@@ -13,6 +14,7 @@ void main() {
       tester,
       Scaffold(
         bottomNavigationBar: BottomBar(
+          tabs: appTabs,
           selectedIndex: 0,
           onSelected: selected.add,
         ),

@@ -12,7 +12,7 @@ class BarIndicator extends StatelessWidget {
       height: 3,
       margin: const EdgeInsets.symmetric(vertical: 14),
       decoration: BoxDecoration(
-        color: theme.colorScheme.inversePrimary,
+        color: theme.colorScheme.outline,
         borderRadius: BorderRadius.circular(10),
       ),
     );

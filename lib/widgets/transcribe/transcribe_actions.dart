@@ -2,8 +2,9 @@ import 'dart:io';
 
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:voicerra/theme/look_scope.dart';
+import 'package:voicerra/widgets/common/item_row.dart';
 import 'package:voicerra/widgets/common/listening_wave.dart';
-import 'package:voicerra/widgets/transcribe/audio_source_card.dart';
 import 'package:voicerra/widgets/transcribe/key_notice.dart';
 import 'package:voicerra/widgets/transcribe/recording_picker.dart';
 
@@ -35,25 +36,23 @@ class TranscribeActions extends StatelessWidget {
         child: SizedBox.square(dimension: 90, child: ListeningWave()),
       );
     }
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 24),
-      child: Column(
-        children: [
-          if (!hasKey) KeyNotice(onKeyChanged: onKeyChanged),
-          if (hasKey) ...[
-            AudioSourceCard(
-              icon: Iconsax.folder_copy,
-              title: 'Pick an audio file',
-              onTap: onPickFile,
-            ),
-            AudioSourceCard(
-              icon: Iconsax.microphone_copy,
-              title: 'Pick a recording',
-              onTap: () => _pickRecording(context),
-            ),
-          ],
-        ],
-      ),
+    if (!hasKey) return KeyNotice(onKeyChanged: onKeyChanged);
+    return Column(
+      spacing: LookScope.of(context).look.gap,
+      children: [
+        ItemRow(
+          icon: Iconsax.folder_copy,
+          title: 'Pick an audio file',
+          subtitle: 'From this phone',
+          onTap: onPickFile,
+        ),
+        ItemRow(
+          icon: Iconsax.microphone_copy,
+          title: 'Pick a recording',
+          subtitle: 'From the Recorder',
+          onTap: () => _pickRecording(context),
+        ),
+      ],
     );
   }
 }

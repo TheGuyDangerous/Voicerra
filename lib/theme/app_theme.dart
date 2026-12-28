@@ -1,32 +1,40 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/theme/app_colors.dart';
-import 'package:voicerra/theme/app_text_theme.dart';
+import 'package:voicerra/theme/button_themes.dart';
+import 'package:voicerra/theme/calm_text_theme.dart';
+import 'package:voicerra/theme/color_theme.dart';
+import 'package:voicerra/theme/look.dart';
+import 'package:voicerra/theme/studio_text_theme.dart';
 
-ThemeData appTheme(ColorScheme colors) {
+ThemeData appTheme(Look look, ColorTheme colorTheme, Brightness brightness) {
+  final colors = appColors(look, colorTheme, brightness);
+  final text = look == Look.calm
+      ? calmTextTheme(colors)
+      : studioTextTheme(colors);
+
   return ThemeData(
     colorScheme: colors,
     fontFamily: 'Raleway',
-    textTheme: appTextTheme(colors),
+    textTheme: text,
     scaffoldBackgroundColor: colors.surface,
-    progressIndicatorTheme: ProgressIndicatorThemeData(color: colors.tertiary),
     listTileTheme: const ListTileThemeData(dense: true),
+    dividerTheme: DividerThemeData(
+      color: colors.outlineVariant,
+      space: 1,
+      thickness: 1,
+    ),
     popupMenuTheme: PopupMenuThemeData(
-      color: colors.onSecondary,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+      color: colors.surfaceContainerHighest,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
     ),
-    filledButtonTheme: FilledButtonThemeData(
-      style: FilledButton.styleFrom(
-        backgroundColor: brandGreen,
-        foregroundColor: brandMint,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+    bottomSheetTheme: BottomSheetThemeData(
+      backgroundColor: colors.surfaceContainer,
+      modalBarrierColor: Colors.black.withValues(alpha: 0.62),
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
     ),
-    outlinedButtonTheme: OutlinedButtonThemeData(
-      style: OutlinedButton.styleFrom(
-        foregroundColor: colors.onSurface,
-        side: BorderSide(color: colors.inversePrimary),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-      ),
-    ),
+    filledButtonTheme: filledButtons(colors, text),
+    outlinedButtonTheme: outlinedButtons(colors, text),
   );
 }
