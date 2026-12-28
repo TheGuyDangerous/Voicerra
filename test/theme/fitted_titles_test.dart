@@ -27,4 +27,11 @@ void main() {
     expect(shown(fitted.headlineMedium, 1.3), closeTo(26 * 1.15, 0.01));
     expect(fitted.bodyMedium, theme.bodyMedium);
   });
+
+  test('titles grow a little on a tablet', () {
+    const size = Size(1210, 834);
+    final fitted = fittedTitles(theme, size, TextScaler.noScaling);
+    expect(shown(fitted.displayMedium, 1), closeTo(67.2, 0.01));
+    expect(fitted.bodyMedium, theme.bodyMedium);
+  });
 }

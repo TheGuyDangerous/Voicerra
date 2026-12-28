@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:voicerra/utils/window_layout.dart';
 import 'package:voicerra/widgets/common/calm/row_chevron.dart';
 
 class CalmRow extends StatelessWidget {
@@ -20,10 +21,12 @@ class CalmRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final isPhone = WindowLayout.of(context) == WindowLayout.phone;
 
     return InkWell(
       onTap: onTap,
-      child: Padding(
+      child: Container(
+        constraints: BoxConstraints(minHeight: isPhone ? 0 : 48),
         padding: const EdgeInsets.symmetric(vertical: 11),
         child: Row(
           children: [

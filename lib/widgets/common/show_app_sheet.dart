@@ -10,6 +10,7 @@ Future<T?> showAppSheet<T>(BuildContext context, Widget sheet) {
     useRootNavigator: true,
     isScrollControlled: true,
     useSafeArea: true,
+    constraints: const BoxConstraints(maxWidth: 560),
     elevation: isGlass ? 0 : null,
     backgroundColor: isGlass ? Colors.transparent : null,
     builder: (_) => isGlass ? GlassSheet(child: sheet) : sheet,

@@ -17,16 +17,16 @@ class WordActions extends StatelessWidget {
         Divider(height: 1, indent: edge, endIndent: edge),
         Padding(
           padding: EdgeInsets.symmetric(horizontal: edge, vertical: 10),
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            child: ConstrainedBox(
-              constraints: BoxConstraints(
-                minWidth: MediaQuery.sizeOf(context).width - 2 * edge,
-              ),
-              child: Row(
-                spacing: 16,
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: actions,
+          child: LayoutBuilder(
+            builder: (context, space) => FittedBox(
+              fit: BoxFit.scaleDown,
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minWidth: space.maxWidth),
+                child: Row(
+                  spacing: 16,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: actions,
+                ),
               ),
             ),
           ),
