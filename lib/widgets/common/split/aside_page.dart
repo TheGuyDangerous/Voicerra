@@ -17,7 +17,8 @@ class AsidePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isWide = WindowLayout.of(context) == WindowLayout.wide;
-    final edge = LookScope.of(context).look.pageEdge;
+    final look = LookScope.of(context).look;
+    final edge = look.pageEdge;
 
     return Row(
       children: [
@@ -38,7 +39,12 @@ class AsidePage extends StatelessWidget {
                 child:
                     hint ??
                     SingleChildScrollView(
-                      padding: EdgeInsets.fromLTRB(edge, 28, edge, 24),
+                      padding: EdgeInsets.fromLTRB(
+                        edge,
+                        look.pageTop,
+                        edge,
+                        24,
+                      ),
                       child: aside,
                     ),
               ),

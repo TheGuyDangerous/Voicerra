@@ -38,6 +38,7 @@ class LastDone extends StatelessWidget {
           text: 'Last done',
           detail: hasMore ? 'See all' : null,
           onDetail: hasMore ? actions.onAllTexts : null,
+          isBesidePage: layout == WindowLayout.wide,
         ),
         if (job != null) JobRow(job: job, onTap: () => actions.onJob(job)),
         for (final text in texts.take(hasPair ? 1 : shown))

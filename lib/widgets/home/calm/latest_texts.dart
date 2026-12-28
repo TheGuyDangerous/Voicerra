@@ -33,6 +33,7 @@ class LatestTexts extends StatelessWidget {
           text: 'Latest',
           detail: hasMore ? 'See all' : null,
           onDetail: hasMore ? actions.onAllTexts : null,
+          isBesidePage: WindowLayout.of(context) == WindowLayout.wide,
         ),
         if (job != null) JobRow(job: job, onTap: () => actions.onJob(job)),
         for (final text in texts.take(shown))

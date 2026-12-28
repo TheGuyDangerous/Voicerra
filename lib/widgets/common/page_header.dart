@@ -15,7 +15,8 @@ class PageHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final isCalm = LookScope.of(context).look == Look.calm;
+    final look = LookScope.of(context).look;
+    final top = look.pageTop;
     final route = ModalRoute.of(context);
     final isBesideList =
         route is EntryRoute &&
@@ -26,9 +27,9 @@ class PageHeader extends StatelessWidget {
     final double arrowSpace = canGoBack && !isGlass ? 16 : 0;
 
     return Padding(
-      padding: isCalm
-          ? EdgeInsets.fromLTRB(28 - arrowSpace, 20, 28, 24)
-          : EdgeInsets.fromLTRB(33 - arrowSpace, 25, 25, 25),
+      padding: look == Look.calm
+          ? EdgeInsets.fromLTRB(28 - arrowSpace, top, 28, 24)
+          : EdgeInsets.fromLTRB(33 - arrowSpace, top, 25, 25),
       child: Row(
         children: [
           if (canGoBack) const BackArrow(),

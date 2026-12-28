@@ -25,6 +25,7 @@ class MadeShelf extends StatelessWidget {
           text: 'Made audio',
           detail: hasMore ? 'See all' : null,
           onDetail: hasMore ? actions.onAllMade : null,
+          isBesidePage: WindowLayout.of(context) == WindowLayout.wide,
         ),
         for (final audio in made.take(count))
           MadeRow(audio: audio, onTap: () => actions.onOpen(audio)),
