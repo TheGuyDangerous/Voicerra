@@ -36,7 +36,8 @@ class ChoiceSwitch extends StatelessWidget {
                 child: InkWell(
                   borderRadius: BorderRadius.circular(12),
                   onTap: () => onSelected(choice),
-                  child: Padding(
+                  child: Container(
+                    alignment: Alignment.center,
                     padding: const EdgeInsets.symmetric(horizontal: 6),
                     child: FittedBox(
                       fit: BoxFit.scaleDown,

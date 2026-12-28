@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/theme/color_theme.dart';
 import 'package:voicerra/theme/look.dart';
 import 'package:voicerra/widgets/look/look_sheet.dart';
@@ -22,7 +23,12 @@ void main() {
     expect(find.byType(StudioSettings), findsOneWidget);
     expect(find.byType(LookSheet), findsOneWidget);
 
-    await tester.tap(find.text('Light'));
+    final button = find.ancestor(
+      of: find.text('Light'),
+      matching: find.byType(InkWell),
+    );
+    expect(tester.getSize(button.first).height, 40);
+    await tester.tap(button.first);
     await tester.tap(find.text('Ocean'));
     await tester.pumpAndSettle();
     expect(look.look, Look.studio);
