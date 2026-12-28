@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/models/spoken_language.dart';
-import 'package:voicerra/models/spoken_languages.dart';
 import 'package:voicerra/widgets/common/app_sheet.dart';
 import 'package:voicerra/widgets/common/by_look.dart';
 import 'package:voicerra/widgets/common/search_field.dart';
@@ -15,14 +14,13 @@ class LanguageSheetState extends State<LanguageSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final languages = [
-      anyLanguage,
-      ...spokenLanguages,
-    ].where((language) => language.matches(_search)).toList();
+    final languages = widget.languages
+        .where((language) => language.matches(_search))
+        .toList();
 
     return AppSheet(
-      title: 'You speak',
-      subtitle: 'It finds the language by itself, or you choose one.',
+      title: widget.title,
+      subtitle: widget.subtitle,
       children: [
         SearchField(
           hint: 'Search a language',

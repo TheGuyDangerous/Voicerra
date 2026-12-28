@@ -5,14 +5,14 @@ class HalfCard extends StatelessWidget {
   final Widget leading;
   final String title;
   final String subtitle;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
 
   const HalfCard({
     super.key,
     required this.leading,
     required this.title,
     required this.subtitle,
-    required this.onTap,
+    this.onTap,
   });
 
   @override

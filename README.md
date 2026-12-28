@@ -75,6 +75,16 @@ The app downloads its speech model (about 650 MB) once, when you first need it. 
 
 - [Nemotron 3.5 ASR Streaming](https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b) by NVIDIA, OpenMDW-1.1. It writes 28 languages, such as English, Hindi, Chinese, Vietnamese and Spanish.
 - [Silero VAD](https://github.com/snakers4/silero-vad), MIT, finds the pauses.
+
+### Voice models
+
+The Voice tab reads a text aloud. It asks for a model when you need it, and then works on the phone.
+
+- [Supertonic 3](https://huggingface.co/Supertone/supertonic-3) by Supertone (139 MB), OpenRAIL-M with rules for its use. 10 voices and 31 languages, Hindi and English too. No Chinese yet.
+- [Pocket TTS](https://huggingface.co/kyutai/pocket-tts) by Kyutai (189 MB), CC BY 4.0. It reads English in your own voice.
+- [Pocket TTS Hindi](https://huggingface.co/saryps-labs/pocket-tts-hindi) by Saryps Labs (229 MB), CC BY 4.0. It reads Hindi in your own voice, on Android only for now.
+
+You make your own voice by reading a shown text aloud in the app. The app checks that you said it, and it never takes a file. Every made file carries a tag that a machine made the voice.
 - [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx), Apache-2.0, runs both with ONNX Runtime, MIT.
 
 To try the engine on a Mac without a phone, see `tool/speech_check.dart`.

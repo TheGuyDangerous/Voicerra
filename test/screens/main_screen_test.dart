@@ -16,13 +16,14 @@ void main() {
     await pumpApp(tester);
 
     expect(find.text('Write it down'), findsOneWidget);
+    await openTab(tester, 'Voice');
+    expect(find.text('Read it as'), findsOneWidget);
     await openTab(tester, 'Recorder');
     expect(find.text('High Quality'), findsOneWidget);
     await openTab(tester, 'Notes');
     expect(find.text('empty!'), findsOneWidget);
     await openTab(tester, 'Settings');
     expect(find.text('Dark, Green'), findsOneWidget);
-    expect(find.bySemanticsLabel('Voice'), findsNothing);
   });
 
   testWidgets('a page keeps the bar and the back button closes it', (

@@ -4,7 +4,7 @@ import 'package:voicerra/widgets/common/calm/pick_row.dart';
 
 class LanguageList extends StatelessWidget {
   final List<SpokenLanguage> languages;
-  final SpokenLanguage selected;
+  final SpokenLanguage? selected;
   final ValueChanged<SpokenLanguage> onSelected;
 
   const LanguageList({

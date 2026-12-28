@@ -1,0 +1,38 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:voicerra/models/made_audio.dart';
+import 'package:voicerra/models/voice.dart';
+import 'package:voicerra/screens/voice/audio_screen.dart';
+import 'package:voicerra/screens/voice/own_voice_screen.dart';
+import 'package:voicerra/services/models/model_downloads.dart';
+import 'package:voicerra/services/speech/speech_engine.dart';
+import 'package:voicerra/services/voice/voice_choice.dart';
+import 'package:voicerra/utils/messages.dart';
+
+Future<void> openAudio(
+  BuildContext context,
+  MadeAudio audio, {
+  bool startsPlaying = false,
+}) {
+  return Navigator.of(context).push(
+    MaterialPageRoute<void>(
+      builder: (_) => AudioScreen(audio: audio, startsPlaying: startsPlaying),
+    ),
+  );
+}
+
+Future<void> makeOwnVoice(
+  BuildContext context, {
+  required VoiceChoice choice,
+  SpeechEngine? speech,
+  ModelDownloads? downloads,
+}) async {
+  final voice = await Navigator.of(context).push(
+    MaterialPageRoute<Voice>(
+      builder: (_) => OwnVoiceScreen(engine: speech, downloads: downloads),
+    ),
+  );
+  if (voice == null || !context.mounted) return;
+  await choice.load();
+  await choice.choose(voice);
+  if (context.mounted) showMessage(context, '${voice.name} is ready to read.');
+}

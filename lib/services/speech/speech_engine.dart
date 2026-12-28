@@ -1,18 +1,22 @@
 import 'dart:async';
-import 'dart:isolate';
 
 import 'package:voicerra/models/speech_command.dart';
 import 'package:voicerra/models/speech_reply.dart';
+import 'package:voicerra/services/models/large_model.dart';
+import 'package:voicerra/services/models/model_turn.dart';
+import 'package:voicerra/services/models/model_worker.dart';
 import 'package:voicerra/services/speech/speech_session.dart';
 import 'package:voicerra/services/speech/speech_worker.dart';
 
-class SpeechEngine {
+class SpeechEngine implements LargeModel {
   static const Duration _idleTime = Duration(minutes: 1);
 
   final Future<String> Function() folder;
   final String? library;
   final Map<int, SpeechSession> _sessions = {};
-  Future<SendPort>? _worker;
+  Future<ModelWorker>? _worker;
+  Future<void> _closing = Future.value();
+  Completer<void>? _done;
   Timer? _idle;
   int _lastId = 0;
 
@@ -24,11 +28,17 @@ class SpeechEngine {
   SpeechSession transcribe(String path, {String language = ''}) =>
       _start(SpeechAction.readFile, language, path);
 
-  Future<void> close() async {
+  @override
+  Future<void> leave() async {
+    if (_sessions.isNotEmpty) await (_done ??= Completer()).future;
+    await close();
+  }
+
+  Future<void> close() {
     _idle?.cancel();
     final worker = _worker;
     _worker = null;
-    (await worker)?.send(const SpeechCommand(SpeechAction.close));
+    return worker == null ? _closing : _closing = _close(worker);
   }
 
   SpeechSession _start(
@@ -59,22 +69,20 @@ class SpeechEngine {
     }
   }
 
-  Future<SendPort> _open() async {
-    final setup = Completer<SendPort>();
-    final replies = ReceivePort();
-    replies.listen((message) {
-      if (message is SendPort) setup.complete(message);
-      if (message is SpeechReply) _take(message);
-      if (message != null) return;
-      replies.close();
-      if (!setup.isCompleted) setup.completeError('The engine did not start');
-    });
-    await Isolate.spawn(SpeechWorker.start, (
-      replies.sendPort,
-      await folder(),
-      library,
-    ), onExit: replies.sendPort);
-    return setup.future;
+  Future<ModelWorker> _open() async {
+    await ModelTurn.instance.take(this);
+    final path = await folder();
+    return ModelWorker.start(
+      SpeechWorker.start,
+      (replies) => (replies, path, library),
+      onReply: (reply) => _take(reply as SpeechReply),
+    );
+  }
+
+  Future<void> _close(Future<ModelWorker> opened) async {
+    final worker = await opened;
+    worker.send(const SpeechCommand(SpeechAction.close));
+    await worker.closed;
   }
 
   void _take(SpeechReply reply) {
@@ -82,6 +90,9 @@ class SpeechEngine {
     if (reply.update != null) return;
     _sessions.remove(reply.session);
     _idle?.cancel();
-    if (_sessions.isEmpty) _idle = Timer(_idleTime, close);
+    if (_sessions.isNotEmpty) return;
+    _done?.complete();
+    _done = null;
+    _idle = Timer(_idleTime, close);
   }
 }

@@ -7,6 +7,7 @@ import 'package:voicerra/screens/home/listening_controller.dart';
 import 'package:voicerra/screens/texts/file_controller.dart';
 import 'package:voicerra/screens/texts/text_screen.dart';
 import 'package:voicerra/services/speech/speech_settings.dart';
+import 'package:voicerra/utils/app_hidden.dart';
 import 'package:voicerra/utils/messages.dart';
 import 'package:voicerra/utils/permissions.dart';
 import 'package:voicerra/widgets/home/home_view.dart';
@@ -60,7 +61,7 @@ class HomeScreenState extends State<HomeScreen> {
 
   void _showFinished(SavedText text) {
     if (!mounted || !_controller.isInView.value) return;
-    if (_visibility.isAppHidden) return;
+    if (isAppHidden) return;
     if (text.opening.isEmpty) return _say('No words were heard.');
     openText(context, text, library: _controller.library);
   }
@@ -68,9 +69,8 @@ class HomeScreenState extends State<HomeScreen> {
   Future<void> _toggleListening() async {
     if (_controller.isOn) return _controller.stop();
     if (!await askForSpeechModel(context, widget.downloads)) return;
-    if (!mounted || _visibility.isAppHidden) return;
-    if (!await askForMicrophone(context)) return;
-    if (!mounted || _visibility.isAppHidden) return;
+    if (!mounted || isAppHidden) return;
+    if (!await askForMicrophone(context) || !mounted || isAppHidden) return;
     _scroll.follow(fromAnywhere: true);
     await _controller.start();
   }

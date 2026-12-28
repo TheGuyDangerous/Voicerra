@@ -14,12 +14,6 @@ class HomeVisibility {
     _lifecycle = AppLifecycleListener(onHide: _stop, onShow: _explain);
   }
 
-  bool get isAppHidden {
-    final state = WidgetsBinding.instance.lifecycleState;
-    return state == AppLifecycleState.hidden ||
-        state == AppLifecycleState.paused;
-  }
-
   void update(BuildContext context) {
     final isOnTop = ModalRoute.isCurrentOf(context) ?? true;
     final isInView = isOnTop && Visibility.of(context);

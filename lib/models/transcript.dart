@@ -9,6 +9,8 @@ class Transcript {
 
   bool get isEmpty => pieces.isEmpty && running.isEmpty;
 
+  String get words => allPieces.map((piece) => piece.text).join(' ');
+
   String get language {
     if (_runningLanguage.isNotEmpty) return _runningLanguage;
     final known = pieces.where((piece) => piece.language.isNotEmpty);

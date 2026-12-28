@@ -13,6 +13,7 @@ object DeviceChannel {
                 when (call.method) {
                     "freeBytes" -> result.success(app.filesDir.usableSpace)
                     "hasTransferJobs" -> result.success(hasTransferJobs(app))
+                    "encodeM4a" -> AudioExport.encode(call, result)
                     else -> result.notImplemented()
                 }
             }
