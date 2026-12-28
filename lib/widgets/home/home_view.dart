@@ -1,62 +1,85 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/screens/home/listening_controller.dart';
+import 'package:voicerra/screens/texts/all_texts_screen.dart';
+import 'package:voicerra/screens/texts/file_controller.dart';
+import 'package:voicerra/screens/texts/text_screen.dart';
+import 'package:voicerra/screens/translate/translate_screen.dart';
 import 'package:voicerra/services/speech/speech_settings.dart';
 import 'package:voicerra/widgets/common/by_look.dart';
 import 'package:voicerra/widgets/home/calm/calm_home.dart';
+import 'package:voicerra/widgets/home/home_actions.dart';
 import 'package:voicerra/widgets/home/studio/studio_home.dart';
 import 'package:voicerra/widgets/languages/language_sheet.dart';
 
 class HomeView extends StatelessWidget {
   final ListeningController controller;
+  final FileController files;
   final ScrollController scroll;
   final VoidCallback onListen;
-  final VoidCallback onClear;
   final VoidCallback onOpenFile;
-  final VoidCallback onTranslate;
 
   const HomeView({
     super.key,
     required this.controller,
+    required this.files,
     required this.scroll,
     required this.onListen,
-    required this.onClear,
     required this.onOpenFile,
-    required this.onTranslate,
   });
 
   Future<void> _chooseLanguage(BuildContext context) async {
     final isChanged = await chooseSpokenLanguage(context);
-    if (!isChanged || !controller.isOn) return;
-    controller.stop().ignore();
-    await controller.start();
+    if (isChanged && controller.isOn) await controller.restart();
+  }
+
+  void _open(BuildContext context, Widget page) {
+    Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
   }
 
   @override
   Widget build(BuildContext context) {
-    return ListenableBuilder(
-      listenable: Listenable.merge([controller, SpeechSettings.instance]),
-      builder: (context, _) => ByLook(
-        calm: CalmHome(
-          controller: controller,
-          scroll: scroll,
-          language: SpeechSettings.instance.value,
-          onLanguage: () => _chooseLanguage(context),
-          onListen: onListen,
-          onClear: onClear,
-          onOpenFile: onOpenFile,
-          onTranslate: onTranslate,
-        ),
-        studio: StudioHome(
-          controller: controller,
-          scroll: scroll,
-          language: SpeechSettings.instance.value,
-          onLanguage: () => _chooseLanguage(context),
-          onListen: onListen,
-          onClear: onClear,
-          onOpenFile: onOpenFile,
-          onTranslate: onTranslate,
-        ),
+    final library = controller.library;
+    final settings = SpeechSettings.instance;
+    final actions = HomeActions(
+      onListen: onListen,
+      onOpenFile: onOpenFile,
+      onLanguage: () => _chooseLanguage(context),
+      onTranslate: () => _open(context, const TranslateScreen()),
+      onText: (text) => openText(context, text, library: library),
+      onJob: (job) =>
+          openText(context, job.writer.text, library: library, job: job),
+      onAllTexts: () => _open(
+        context,
+        AllTextsScreen(library: library, onOpenFile: onOpenFile),
       ),
+    );
+
+    return ListenableBuilder(
+      listenable: Listenable.merge([controller, settings, library, files]),
+      builder: (context, _) {
+        final job = files.isBusy ? files.job : null;
+        final texts = library.texts
+            .where((text) => text.id != job?.writer.id)
+            .toList();
+        return ByLook(
+          calm: CalmHome(
+            controller: controller,
+            language: settings.value,
+            texts: texts,
+            job: job,
+            scroll: scroll,
+            actions: actions,
+          ),
+          studio: StudioHome(
+            controller: controller,
+            language: settings.value,
+            texts: texts,
+            job: job,
+            scroll: scroll,
+            actions: actions,
+          ),
+        );
+      },
     );
   }
 }

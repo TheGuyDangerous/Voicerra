@@ -1,55 +1,69 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:voicerra/models/saved_text.dart';
 import 'package:voicerra/screens/home/following_scroll.dart';
 import 'package:voicerra/screens/home/home_screen.dart';
+import 'package:voicerra/screens/home/home_visibility.dart';
 import 'package:voicerra/screens/home/listening_controller.dart';
-import 'package:voicerra/screens/transcribe/transcribe_screen.dart';
-import 'package:voicerra/screens/translate/translate_screen.dart';
-import 'package:voicerra/services/speech/microphone.dart';
-import 'package:voicerra/services/speech/phone_speech.dart';
+import 'package:voicerra/screens/texts/file_controller.dart';
+import 'package:voicerra/screens/texts/text_screen.dart';
 import 'package:voicerra/services/speech/speech_settings.dart';
 import 'package:voicerra/utils/app_hidden.dart';
 import 'package:voicerra/utils/messages.dart';
 import 'package:voicerra/utils/permissions.dart';
 import 'package:voicerra/widgets/home/home_view.dart';
 import 'package:voicerra/widgets/models/model_sheet.dart';
+import 'package:voicerra/widgets/texts/audio_file_sheet.dart';
 
 class HomeScreenState extends State<HomeScreen> {
-  late final ListeningController _controller = ListeningController(
-    engine: widget.engine ?? phoneSpeech,
-    microphone: widget.microphone ?? Microphone(),
-    onFailed: () {
-      if (mounted) showMessage(context, speechStopped);
-    },
+  late final ListeningController _controller =
+      widget.controller ?? ListeningController.instance;
+  late final FileController _files = FileController(
+    engine: _controller.engine,
+    library: _controller.library,
+    openSound: widget.openSound,
   );
+  late final HomeVisibility _visibility = HomeVisibility(_controller, _say);
   final FollowingScroll _scroll = FollowingScroll();
-  late final AppLifecycleListener _lifecycle;
 
   @override
   void initState() {
     super.initState();
-    _controller.load();
+    _controller.onFailed = _say;
+    _controller.onFinished = _showFinished;
     _controller.addListener(_followText);
+    _controller.library.load().ignore();
     SpeechSettings.instance.load();
-    _lifecycle = AppLifecycleListener(onHide: _controller.stop);
   }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final isOnTop = ModalRoute.isCurrentOf(context) ?? true;
-    if (!isOnTop || !Visibility.of(context)) _controller.stop();
+    _visibility.update(context);
   }
 
   @override
   void dispose() {
-    _lifecycle.dispose();
-    _controller.dispose();
+    _controller.removeListener(_followText);
+    Future.microtask(_controller.stop);
+    _visibility.dispose();
+    _files.dispose();
     _scroll.dispose();
     super.dispose();
   }
 
+  void _say(String message) {
+    if (mounted) showMessage(context, message);
+  }
+
   void _followText() {
     if (_controller.isOn) _scroll.follow();
+  }
+
+  void _showFinished(SavedText text) {
+    if (!mounted || !_controller.isInView.value) return;
+    if (isAppHidden) return;
+    if (text.opening.isEmpty) return _say('No words were heard.');
+    openText(context, text, library: _controller.library);
   }
 
   Future<void> _toggleListening() async {
@@ -61,33 +75,25 @@ class HomeScreenState extends State<HomeScreen> {
     await _controller.start();
   }
 
-  void _clear() {
-    final cleared = _controller.transcript.finished;
-    _controller.show([]);
-    showMessage(
-      context,
-      'The text is cleared.',
-      action: SnackBarAction(
-        label: 'Undo',
-        onPressed: () =>
-            _controller.show([...cleared, ..._controller.transcript.finished]),
-      ),
-    );
-  }
-
-  void _open(Widget page) {
-    Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
+  Future<void> _openFile() async {
+    if (_files.isBusy) return _say('One file is still being written.');
+    final file = await chooseAudioFile(context, widget.pickAudio);
+    if (file == null || !mounted) return;
+    if (!await askForSpeechModel(context, widget.downloads)) return;
+    if (!mounted || _files.isBusy) return;
+    final job = _files.start(file);
+    final text = job.writer.text;
+    await openText(context, text, library: _controller.library, job: job);
   }
 
   @override
   Widget build(BuildContext context) {
     return HomeView(
       controller: _controller,
+      files: _files,
       scroll: _scroll,
       onListen: _toggleListening,
-      onClear: _clear,
-      onOpenFile: () => _open(const TranscribeScreen()),
-      onTranslate: () => _open(const TranslateScreen()),
+      onOpenFile: _openFile,
     );
   }
 }

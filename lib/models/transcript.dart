@@ -1,54 +1,42 @@
-import 'package:characters/characters.dart';
+import 'package:voicerra/models/speech_piece.dart';
 import 'package:voicerra/models/speech_update.dart';
 
 class Transcript {
-  static const int _paragraphLength = 400;
-  static const int _lastLength = 32;
-
-  final List<String> _paragraphs = [];
+  final List<SpeechPiece> pieces = [];
+  Duration length = Duration.zero;
   String running = '';
+  String _runningLanguage = '';
 
-  List<String> get paragraphs => [
-    ..._paragraphs,
-    if (running.isNotEmpty) running,
-  ];
+  bool get isEmpty => pieces.isEmpty && running.isEmpty;
 
-  List<String> get finished => List.of(_paragraphs);
+  String get words => allPieces.map((piece) => piece.text).join(' ');
 
-  String get text => paragraphs.join('\n\n');
-  bool get isEmpty => paragraphs.isEmpty;
-
-  String get lastWords {
-    if (isEmpty) return '';
-    final characters = paragraphs.last.characters;
-    return '${characters.takeLast(_lastLength)}'.trim();
+  String get language {
+    if (_runningLanguage.isNotEmpty) return _runningLanguage;
+    final known = pieces.where((piece) => piece.language.isNotEmpty);
+    return known.isEmpty ? '' : known.last.language;
   }
 
-  void add(SpeechUpdate update) {
-    for (final piece in update.pieces) {
-      _addText(piece.text);
-    }
+  List<SpeechPiece> get allPieces => [
+    ...pieces,
+    if (running.isNotEmpty)
+      SpeechPiece(
+        text: running,
+        start: pieces.isEmpty ? Duration.zero : pieces.last.end,
+        end: length,
+        language: _runningLanguage,
+      ),
+  ];
+
+  void add(SpeechUpdate update, {Duration offset = Duration.zero}) {
+    pieces.addAll(update.pieces.map((piece) => piece.moved(offset)));
+    length = update.position + offset;
     running = update.text;
+    _runningLanguage = update.language;
   }
 
   void keepRunning() {
-    if (running.isEmpty) return;
-    _addText(running);
+    pieces.addAll(allPieces.skip(pieces.length).toList());
     running = '';
-  }
-
-  void restore(List<String> paragraphs) => _paragraphs.insertAll(0, paragraphs);
-
-  void clear() {
-    _paragraphs.clear();
-    running = '';
-  }
-
-  void _addText(String text) {
-    if (_paragraphs.isEmpty || _paragraphs.last.length > _paragraphLength) {
-      _paragraphs.add(text);
-    } else {
-      _paragraphs.last = '${_paragraphs.last} $text';
-    }
   }
 }

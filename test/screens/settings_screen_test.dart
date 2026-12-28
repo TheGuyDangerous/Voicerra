@@ -35,7 +35,7 @@ void main() {
     await pumpScreen(tester, const SettingsScreen());
     await pumpFiles(tester);
 
-    await tester.tap(find.text('Any language'));
+    await tester.tap(find.text('28 languages'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'hin');
     await tester.pump();

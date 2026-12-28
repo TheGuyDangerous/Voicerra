@@ -5,7 +5,7 @@ import 'package:voicerra/screens/voice/voice_controller.dart';
 import 'package:voicerra/services/models/model_downloads.dart';
 import 'package:voicerra/utils/messages.dart';
 import 'package:voicerra/widgets/models/model_sheet.dart';
-import 'package:voicerra/widgets/transcribe/recording_picker.dart';
+import 'package:voicerra/widgets/voice/recording_picker.dart';
 
 Future<bool> takeRecording(
   BuildContext context, {
@@ -20,7 +20,7 @@ Future<bool> takeRecording(
   await writer.start(recording);
   if (!context.mounted || writer.isStopped) return false;
   if (writer.words.isEmpty) {
-    showMessage(context, writer.text);
+    showMessage(context, writer.message);
     return false;
   }
   final title = p.basenameWithoutExtension(recording.path);

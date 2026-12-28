@@ -24,10 +24,10 @@ class ListeningDock extends StatelessWidget {
     return ValueListenableBuilder(
       valueListenable: meter,
       builder: (context, levels, _) => SoundLine(
-        icon: isOn ? Iconsax.pause_copy : Iconsax.microphone_copy,
+        icon: isOn ? Icons.stop_rounded : Iconsax.microphone_copy,
         tooltip: isOn ? 'Stop' : 'Listen',
         label: step == ListeningStep.listening
-            ? formatTime(meter.time)
+            ? formatTime(controller.time)
             : step.label,
         levels: levels,
         progress: isOn ? 1 : 0,

@@ -28,7 +28,7 @@ class DeskCard extends StatelessWidget {
           const SizedBox(height: 12),
           Text(
             title,
-            maxLines: 2,
+            maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: theme.textTheme.titleMedium,
           ),

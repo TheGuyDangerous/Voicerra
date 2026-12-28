@@ -8,28 +8,23 @@ import 'package:voicerra/services/speech/speech_engine.dart';
 import 'package:voicerra/services/speech/speech_session.dart';
 import 'package:voicerra/services/speech/speech_settings.dart';
 import 'package:voicerra/utils/screen_awake.dart';
-import 'package:voicerra/utils/speech_error.dart';
 
-class FileTranscriber with ChangeNotifier {
+class RecordingWriter with ChangeNotifier {
   final SpeechEngine engine;
-  final Transcript _transcript = Transcript();
+  Transcript _transcript = Transcript();
   SpeechSession? _session;
-  String _message = 'Pick a WAV file and read its words here.';
+  String _message = '';
   double? progress;
   bool isStopped = false;
 
-  FileTranscriber(this.engine);
+  RecordingWriter(this.engine);
 
-  String get words => _transcript.text;
-  String get text => paragraphs.join('\n\n');
-  List<String> get paragraphs => [
-    ..._transcript.paragraphs,
-    if (_message.isNotEmpty) _message,
-  ];
+  String get message => _message;
+  String get words => _transcript.words;
 
   Future<void> start(File recording) async {
     if (progress != null) return;
-    _transcript.clear();
+    _transcript = Transcript();
     isStopped = false;
     _message = '';
     _showProgress(0);
@@ -40,9 +35,9 @@ class FileTranscriber with ChangeNotifier {
       await for (final update in session.updates) {
         _add(update, session.total);
       }
-      if (paragraphs.isEmpty) _message = 'No speech was found in that file.';
-    } catch (error) {
-      _message = speechError(error);
+      if (_transcript.isEmpty) _message = 'No speech was found in that file.';
+    } catch (_) {
+      _message = 'Transcription failed. Please try again.';
     }
     if (_session != session) return;
     _session = null;

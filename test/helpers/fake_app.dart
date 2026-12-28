@@ -28,7 +28,9 @@ Future<LookController> pumpApp(
     return switch (call.method) {
       'getDatabasesPath' => '/databases',
       'openDatabase' => 1,
-      'query' => readNotes?.call() ?? <String, Object?>{},
+      'query' when '${call.arguments}'.contains('notes') =>
+        readNotes?.call() ?? <String, Object?>{},
+      'query' => <String, Object?>{},
       _ => null,
     };
   });

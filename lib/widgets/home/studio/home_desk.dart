@@ -4,26 +4,19 @@ import 'package:voicerra/models/spoken_language.dart';
 import 'package:voicerra/widgets/common/studio/half_card.dart';
 import 'package:voicerra/widgets/common/studio/icon_disc.dart';
 import 'package:voicerra/widgets/common/studio/twin_row.dart';
+import 'package:voicerra/widgets/home/home_actions.dart';
 import 'package:voicerra/widgets/home/studio/language_card.dart';
 
 class HomeDesk extends StatelessWidget {
   final SpokenLanguage language;
-  final VoidCallback onLanguage;
-  final VoidCallback onOpenFile;
-  final VoidCallback onTranslate;
+  final HomeActions actions;
 
-  const HomeDesk({
-    super.key,
-    required this.language,
-    required this.onLanguage,
-    required this.onOpenFile,
-    required this.onTranslate,
-  });
+  const HomeDesk({super.key, required this.language, required this.actions});
 
   @override
   Widget build(BuildContext context) {
     return TwinRow(
-      left: LanguageCard(language: language, onTap: onLanguage),
+      left: LanguageCard(language: language, onTap: actions.onLanguage),
       right: Column(
         spacing: 12,
         children: [
@@ -32,7 +25,7 @@ class HomeDesk extends StatelessWidget {
               leading: const IconDisc(icon: Iconsax.folder_open_copy),
               title: 'Open file',
               subtitle: 'Audio to text',
-              onTap: onOpenFile,
+              onTap: actions.onOpenFile,
             ),
           ),
           Expanded(
@@ -40,7 +33,7 @@ class HomeDesk extends StatelessWidget {
               leading: const IconDisc(icon: Iconsax.translate_copy),
               title: 'Translate',
               subtitle: 'Into English',
-              onTap: onTranslate,
+              onTap: actions.onTranslate,
             ),
           ),
         ],

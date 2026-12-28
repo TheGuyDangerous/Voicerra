@@ -8,6 +8,7 @@ environment:
   flutter: ">=3.50.0"
 
 dependencies:
+  audio_decoder: ^0.9.4
   audio_session: ^0.2.4
   background_downloader: ^9.8.1
   characters: ^1.4.1
@@ -42,6 +43,7 @@ dev_dependencies:
   flutter_lints: ^6.0.0
   flutter_test:
     sdk: flutter
+  sqflite_common_ffi: ^2.4.8
 
 flutter:
   uses-material-design: true

@@ -15,7 +15,10 @@ Future<void> main(List<String> arguments) async {
         : engine.transcribe(path).updates;
     await for (final update in updates) {
       for (final piece in update.pieces) {
-        stdout.writeln('$path\t${piece.start}\t${piece.end}\t${piece.text}');
+        stdout.writeln(
+          '$path\t${piece.start}\t${piece.end}\t'
+          '${piece.language}\t${piece.text}',
+        );
       }
     }
     stderr.writeln(

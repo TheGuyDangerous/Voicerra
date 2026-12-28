@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:voicerra/models/made_audio.dart';
 import 'package:voicerra/models/voice_order.dart';
 import 'package:voicerra/models/voice_work.dart';
-import 'package:voicerra/screens/transcribe/file_transcriber.dart';
+import 'package:voicerra/screens/voice/recording_writer.dart';
 import 'package:voicerra/screens/voice/voice_text.dart';
 import 'package:voicerra/services/speech/speech_engine.dart';
 import 'package:voicerra/services/voice/audio_maker.dart';
@@ -14,13 +14,13 @@ class VoiceController with ChangeNotifier {
   final VoiceText text = VoiceText();
   final VoiceChoice choice = VoiceChoice();
   final AudioMaker maker;
-  final FileTranscriber writer;
+  final RecordingWriter writer;
   List<MadeAudio> made = [];
   bool _isDisposed = false;
 
   VoiceController({required VoiceEngine engine, required SpeechEngine speech})
     : maker = AudioMaker(engine),
-      writer = FileTranscriber(speech) {
+      writer = RecordingWriter(speech) {
     for (final part in _parts) {
       part.addListener(notifyListeners);
     }

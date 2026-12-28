@@ -1,70 +1,64 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/models/listening_step.dart';
+import 'package:voicerra/models/saved_text.dart';
 import 'package:voicerra/models/spoken_language.dart';
 import 'package:voicerra/screens/home/listening_controller.dart';
+import 'package:voicerra/screens/texts/file_transcriber.dart';
 import 'package:voicerra/widgets/common/page_frame.dart';
-import 'package:voicerra/widgets/common/studio/line_card.dart';
+import 'package:voicerra/widgets/home/home_actions.dart';
 import 'package:voicerra/widgets/home/listen_button.dart';
+import 'package:voicerra/widgets/home/studio/heard_card.dart';
 import 'package:voicerra/widgets/home/studio/home_desk.dart';
+import 'package:voicerra/widgets/home/studio/last_done.dart';
 import 'package:voicerra/widgets/home/studio/listening_stage.dart';
 import 'package:voicerra/widgets/home/studio/live_text.dart';
 import 'package:voicerra/widgets/home/studio/ready_stage.dart';
-import 'package:voicerra/widgets/home/words_header.dart';
-import 'package:voicerra/widgets/languages/language_disc.dart';
 
 class StudioHome extends StatelessWidget {
   final ListeningController controller;
-  final ScrollController scroll;
   final SpokenLanguage language;
-  final VoidCallback onLanguage;
-  final VoidCallback onListen;
-  final VoidCallback onClear;
-  final VoidCallback onOpenFile;
-  final VoidCallback onTranslate;
+  final List<SavedText> texts;
+  final FileTranscriber? job;
+  final ScrollController scroll;
+  final HomeActions actions;
 
   const StudioHome({
     super.key,
     required this.controller,
-    required this.scroll,
     required this.language,
-    required this.onLanguage,
-    required this.onListen,
-    required this.onClear,
-    required this.onOpenFile,
-    required this.onTranslate,
+    required this.texts,
+    required this.job,
+    required this.scroll,
+    required this.actions,
   });
 
   @override
   Widget build(BuildContext context) {
-    final transcript = controller.transcript;
-    final isLive = controller.step != ListeningStep.off;
+    final transcript = controller.writer?.transcript;
+    final isLive = controller.step != ListeningStep.off && transcript != null;
 
     return PageFrame(
       title: 'Voicerra',
-      button: ListenButton(isListening: controller.isOn, onTap: onListen),
+      button: ListenButton(
+        isListening: controller.isOn,
+        onTap: actions.onListen,
+      ),
       scroll: scroll,
       children: [
         if (isLive) ...[
-          ListeningStage(controller: controller, onTap: onListen),
-          LineCard(
-            leading: LanguageDisc(language: language),
-            title: language.name,
-            subtitle: 'You speak',
-            onTap: onLanguage,
+          ListeningStage(controller: controller, onTap: actions.onListen),
+          HeardCard(
+            chosen: language,
+            transcript: transcript,
+            onTap: actions.onLanguage,
           ),
+          for (final piece in transcript.pieces) LiveText(settled: piece.text),
+          LiveText(fresh: transcript.running),
         ] else ...[
-          ReadyStage(language: language, onTap: onListen),
-          HomeDesk(
-            language: language,
-            onLanguage: onLanguage,
-            onOpenFile: onOpenFile,
-            onTranslate: onTranslate,
-          ),
+          ReadyStage(language: language, onTap: actions.onListen),
+          HomeDesk(language: language, actions: actions),
+          LastDone(texts: texts, job: job, actions: actions),
         ],
-        if (!isLive && !transcript.isEmpty)
-          WordsHeader(text: transcript.text, onClear: onClear),
-        for (final text in transcript.finished) LiveText(settled: text),
-        if (isLive) LiveText(fresh: transcript.running),
       ],
     );
   }

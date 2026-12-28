@@ -1,0 +1,59 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:voicerra/models/saved_text.dart';
+import 'package:voicerra/models/spoken_languages.dart';
+import 'package:voicerra/utils/format.dart';
+import 'package:voicerra/widgets/common/studio/studio_card.dart';
+
+class RecentCard extends StatelessWidget {
+  final SavedText text;
+  final VoidCallback onTap;
+
+  const RecentCard({super.key, required this.text, required this.onTap});
+
+  String get _label {
+    if (text.title.isNotEmpty) return text.title;
+    return text.language.isEmpty ? 'Speech' : languageOf(text.language).name;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final when = formatWhen(text.createdTime, DateTime.now());
+
+    return StudioCard(
+      onTap: onTap,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 6,
+        children: [
+          Row(
+            spacing: 12,
+            children: [
+              Expanded(
+                child: Text(
+                  _label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w600,
+                    color: theme.colorScheme.primary,
+                  ),
+                ),
+              ),
+              Text(
+                '$when  ·  ${formatTime(text.length)}',
+                style: theme.textTheme.titleSmall,
+              ),
+            ],
+          ),
+          Text(
+            text.opening,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: theme.textTheme.bodyLarge?.copyWith(height: 1.4),
+          ),
+        ],
+      ),
+    );
+  }
+}

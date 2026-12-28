@@ -11,11 +11,7 @@ class SpeechSettings extends ValueNotifier<SpokenLanguage> {
 
   Future<SpokenLanguage> load() async {
     final prefs = await SharedPreferences.getInstance();
-    final code = prefs.getString(_languageKey);
-    return value = spokenLanguages.firstWhere(
-      (language) => language.code == code,
-      orElse: () => anyLanguage,
-    );
+    return value = languageOf(prefs.getString(_languageKey) ?? '');
   }
 
   Future<void> choose(SpokenLanguage language) async {

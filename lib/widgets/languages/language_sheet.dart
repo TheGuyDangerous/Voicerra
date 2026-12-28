@@ -12,7 +12,7 @@ Future<bool> chooseSpokenLanguage(BuildContext context) async {
     LanguageSheet(
       title: 'You speak',
       subtitle: 'It finds the language by itself, or you choose one.',
-      languages: const [anyLanguage, ...spokenLanguages],
+      languages: [anyLanguage, ...spokenLanguages],
       selected: settings.value,
     ),
   );

@@ -17,22 +17,29 @@ class SectionTitle extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Padding(
-      padding: const EdgeInsets.only(top: 16, bottom: 4),
+      padding: onDetail == null
+          ? const EdgeInsets.only(top: 16, bottom: 4)
+          : const EdgeInsets.only(top: 4),
       child: Row(
         children: [
           Expanded(child: Text(text, style: theme.textTheme.headlineSmall)),
-          if (onDetail != null)
+          if (detail != null && onDetail == null)
+            Text(detail!, style: theme.textTheme.bodySmall),
+          if (detail != null && onDetail != null)
             TextButton(
               onPressed: onDetail,
+              style: TextButton.styleFrom(
+                padding: EdgeInsets.zero,
+                alignment: Alignment.centerRight,
+              ),
               child: Text(
                 detail!,
                 style: theme.textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.w600,
                   color: theme.colorScheme.primary,
                 ),
               ),
-            )
-          else if (detail != null)
-            Text(detail!, style: theme.textTheme.bodySmall),
+            ),
         ],
       ),
     );

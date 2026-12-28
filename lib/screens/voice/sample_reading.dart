@@ -58,7 +58,7 @@ class SampleReading {
 
   void _write(SpeechUpdate update) {
     _heard.add(update);
-    said = SaidWords.of(sentence, _heard.text);
+    said = SaidWords.of(sentence, _heard.words);
   }
 
   int get lettersRead {

@@ -56,6 +56,7 @@ class SpeechWorker {
     return _decoders[command.session] = SpeechDecoder(
       recognizer: LiveRecognizer(model, command.language),
       detector: VoiceDetector(_folder),
+      language: command.language,
     );
   }
 

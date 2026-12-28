@@ -27,17 +27,23 @@ class FakeEngine extends SpeechEngine {
   SpeechSession transcribe(String path, {String language = ''}) =>
       _open(SpeechAction.readFile);
 
-  void write(String text, {int second = 0}) {
+  void write(String text, {int second = 0, String language = ''}) {
     final update = SpeechUpdate(
       position: Duration(seconds: second),
       text: text,
+      language: language,
     );
     session.take(SpeechReply(1, update: update, total: total));
   }
 
-  void finishPiece(String text, {int second = 0}) {
+  void finishPiece(String text, {int second = 0, String language = ''}) {
     final end = Duration(seconds: second);
-    final piece = SpeechPiece(text: text, start: Duration.zero, end: end);
+    final piece = SpeechPiece(
+      text: text,
+      start: Duration.zero,
+      end: end,
+      language: language,
+    );
     final update = SpeechUpdate(position: end, pieces: [piece]);
     session.take(SpeechReply(1, update: update, total: total));
   }

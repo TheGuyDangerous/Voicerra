@@ -1,6 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:voicerra/screens/transcribe/transcribe_screen.dart';
 import 'package:voicerra/screens/translate/translate_screen.dart';
 
 import '../helpers/fake_app.dart';
@@ -31,16 +30,16 @@ void main() {
     tester,
   ) async {
     await pumpApp(tester);
-    await tester.tap(find.text('Open an audio file'));
+    await tester.tap(find.text('Translate a text'));
     await tester.pumpAndSettle();
     await openTab(tester, 'Notes');
     await openTab(tester, 'Home');
-    expect(find.byType(TranscribeScreen), findsOneWidget);
+    expect(find.byType(TranslateScreen), findsOneWidget);
 
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
 
-    expect(find.byType(TranscribeScreen), findsNothing);
+    expect(find.byType(TranslateScreen), findsNothing);
     expect(find.text('Write it down'), findsOneWidget);
   });
 

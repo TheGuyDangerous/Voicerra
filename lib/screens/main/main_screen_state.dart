@@ -1,11 +1,13 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:voicerra/screens/home/listening_controller.dart';
 import 'package:voicerra/screens/main/app_tabs.dart';
 import 'package:voicerra/screens/main/main_screen.dart';
 import 'package:voicerra/theme/look.dart';
 import 'package:voicerra/theme/look_scope.dart';
 import 'package:voicerra/widgets/common/studio/page_fade.dart';
 import 'package:voicerra/widgets/main/bottom_bar.dart';
+import 'package:voicerra/widgets/main/listening_strip.dart';
 import 'package:voicerra/widgets/main/tab_navigator.dart';
 
 class MainScreenState extends State<MainScreen> {
@@ -19,6 +21,11 @@ class MainScreenState extends State<MainScreen> {
       _navigators[index].currentState?.popUntil((route) => route.isFirst);
     }
     setState(() => _selectedIndex = index);
+  }
+
+  void _openHome() {
+    _navigators[0].currentState?.popUntil((route) => route.isFirst);
+    setState(() => _selectedIndex = 0);
   }
 
   @override
@@ -36,10 +43,19 @@ class MainScreenState extends State<MainScreen> {
       child: Scaffold(
         extendBody: isStudio,
         resizeToAvoidBottomInset: false,
-        bottomNavigationBar: BottomBar(
-          tabs: appTabs,
-          selectedIndex: _selectedIndex,
-          onSelected: _select,
+        bottomNavigationBar: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListeningStrip(
+              controller: ListeningController.instance,
+              onTap: _openHome,
+            ),
+            BottomBar(
+              tabs: appTabs,
+              selectedIndex: _selectedIndex,
+              onSelected: _select,
+            ),
+          ],
         ),
         body: Stack(
           children: [

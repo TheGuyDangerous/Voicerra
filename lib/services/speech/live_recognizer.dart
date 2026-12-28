@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:sherpa_onnx/sherpa_onnx.dart';
+import 'package:voicerra/services/speech/language_tags.dart';
 import 'package:voicerra/services/speech/speech_audio.dart';
 
 class LiveRecognizer {
@@ -25,7 +26,7 @@ class LiveRecognizer {
             decoder: '$folder/decoder.int8.onnx',
             joiner: '$folder/joiner.int8.onnx',
           ),
-          tokens: '$folder/tokens.txt',
+          tokens: readableTags('$folder/tokens.txt'),
           debug: false,
         ),
         rule3MinUtteranceLength: 60,
