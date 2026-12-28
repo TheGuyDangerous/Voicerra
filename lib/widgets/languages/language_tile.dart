@@ -26,23 +26,22 @@ class LanguageTile extends StatelessWidget {
       child: Row(
         children: [
           Expanded(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  language.name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.titleMedium?.copyWith(color: color),
-                ),
-                Text(
-                  language.ownName,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.titleSmall?.copyWith(color: color),
-                ),
-              ],
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    language.name,
+                    style: theme.textTheme.titleMedium?.copyWith(color: color),
+                  ),
+                  Text(
+                    language.ownName,
+                    style: theme.textTheme.titleSmall?.copyWith(color: color),
+                  ),
+                ],
+              ),
             ),
           ),
           if (isSelected) Icon(Iconsax.tick_circle, color: color),

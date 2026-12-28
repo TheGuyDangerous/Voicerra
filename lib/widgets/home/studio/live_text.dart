@@ -12,7 +12,7 @@ class LiveText extends StatelessWidget {
     final color = theme.colorScheme.primary;
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 4),
       child: SelectionArea(
         child: Text.rich(
           TextSpan(

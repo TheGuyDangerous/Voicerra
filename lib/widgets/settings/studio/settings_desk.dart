@@ -1,8 +1,8 @@
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/services/speech/speech_settings.dart';
+import 'package:voicerra/widgets/common/studio/half_card.dart';
 import 'package:voicerra/widgets/common/studio/icon_disc.dart';
-import 'package:voicerra/widgets/common/studio/line_card.dart';
 import 'package:voicerra/widgets/common/studio/twin_row.dart';
 import 'package:voicerra/widgets/languages/language_disc.dart';
 import 'package:voicerra/widgets/settings/studio/look_card.dart';
@@ -29,15 +29,15 @@ class SettingsDesk extends StatelessWidget {
         spacing: 12,
         children: [
           Expanded(
-            child: LineCard(
+            child: HalfCard(
               leading: LanguageDisc(language: language),
-              title: language.name,
-              subtitle: 'You speak',
+              title: 'You speak',
+              subtitle: language.name,
               onTap: onLanguage,
             ),
           ),
           Expanded(
-            child: LineCard(
+            child: HalfCard(
               leading: const IconDisc(icon: Iconsax.people_copy),
               title: 'People',
               subtitle: 'Who made it',

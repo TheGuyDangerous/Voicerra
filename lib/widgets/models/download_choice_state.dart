@@ -35,7 +35,7 @@ class DownloadChoiceState extends State<DownloadChoice> {
           subtitle: Text(
             freeBytes == null
                 ? 'It is loaded once.'
-                : '${formatFileSize(freeBytes)} are free on this phone.',
+                : '${formatFileSize(freeBytes)} free on this phone.',
             style: theme.textTheme.bodyMedium,
           ),
           value: _requiresWifi,

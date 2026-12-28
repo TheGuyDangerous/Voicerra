@@ -35,8 +35,13 @@ class AppSheet extends StatelessWidget {
           ),
           if (subtitle != null)
             Padding(
-              padding: edge,
-              child: Text(subtitle!, style: theme.textTheme.titleSmall),
+              padding: edge.copyWith(top: 4),
+              child: Text(
+                subtitle!,
+                style: theme.textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
             ),
           Flexible(
             child: ListView(
