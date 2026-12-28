@@ -60,6 +60,7 @@ class HomeScreenState extends State<HomeScreen> {
   }
 
   void _showFinished(SavedText text) {
+    _scroll.showStart();
     if (!mounted || !_controller.isInView.value) return;
     if (isAppHidden) return;
     if (text.opening.isEmpty) return _say('No words were heard.');

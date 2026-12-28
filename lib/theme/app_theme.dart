@@ -3,8 +3,10 @@ import 'package:voicerra/theme/app_colors.dart';
 import 'package:voicerra/theme/button_themes.dart';
 import 'package:voicerra/theme/calm_text_theme.dart';
 import 'package:voicerra/theme/color_theme.dart';
+import 'package:voicerra/theme/glass_page_transitions.dart';
 import 'package:voicerra/theme/look.dart';
 import 'package:voicerra/theme/studio_text_theme.dart';
+import 'package:voicerra/utils/liquid_glass.dart';
 
 ThemeData appTheme(Look look, ColorTheme colorTheme, Brightness brightness) {
   final colors = appColors(look, colorTheme, brightness);
@@ -15,6 +17,9 @@ ThemeData appTheme(Look look, ColorTheme colorTheme, Brightness brightness) {
   return ThemeData(
     colorScheme: colors,
     fontFamily: 'Raleway',
+    pageTransitionsTheme: LiquidGlass.isAvailable
+        ? const GlassPageTransitions()
+        : null,
     textTheme: text,
     scaffoldBackgroundColor: colors.surface,
     listTileTheme: const ListTileThemeData(dense: true),

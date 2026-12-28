@@ -5,6 +5,7 @@ import 'package:voicerra/screens/main/app_tabs.dart';
 import 'package:voicerra/screens/main/main_screen.dart';
 import 'package:voicerra/theme/look.dart';
 import 'package:voicerra/theme/look_scope.dart';
+import 'package:voicerra/utils/liquid_glass.dart';
 import 'package:voicerra/widgets/common/studio/page_fade.dart';
 import 'package:voicerra/widgets/main/bottom_bar.dart';
 import 'package:voicerra/widgets/main/listening_strip.dart';
@@ -32,6 +33,7 @@ class MainScreenState extends State<MainScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isStudio = LookScope.of(context).look == Look.studio;
+    final isUnderBar = isStudio || LiquidGlass.isAvailable;
     final overlayStyle = theme.brightness == Brightness.dark
         ? SystemUiOverlayStyle.light
         : SystemUiOverlayStyle.dark;
@@ -41,7 +43,7 @@ class MainScreenState extends State<MainScreen> {
         systemNavigationBarColor: theme.colorScheme.surface,
       ),
       child: Scaffold(
-        extendBody: isStudio,
+        extendBody: isUnderBar,
         resizeToAvoidBottomInset: false,
         bottomNavigationBar: Column(
           mainAxisSize: MainAxisSize.min,
@@ -70,7 +72,7 @@ class MainScreenState extends State<MainScreen> {
                   ),
               ],
             ),
-            if (isStudio)
+            if (isUnderBar)
               const Positioned(left: 0, right: 0, bottom: 0, child: PageFade()),
           ],
         ),

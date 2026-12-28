@@ -1,9 +1,16 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:voicerra/widgets/common/glass/glass_alert_action.dart';
+import 'package:voicerra/widgets/common/glass/show_glass_alert.dart';
 
 Future<bool> confirmDelete(BuildContext context) async {
-  final isConfirmed = await showDialog<bool>(
+  final isConfirmed = await showGlassAlert<bool>(
     context: context,
-    builder: (_) => const DeleteDialog(),
+    title: 'Are you sure bro ?',
+    actions: const [
+      GlassAlertAction(value: false, title: 'No', isCancel: true),
+      GlassAlertAction(value: true, title: 'Yes', isDestructive: true),
+    ],
+    fallback: (_) => const DeleteDialog(),
   );
   return isConfirmed ?? false;
 }

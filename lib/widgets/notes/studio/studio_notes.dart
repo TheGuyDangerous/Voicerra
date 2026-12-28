@@ -1,0 +1,49 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:voicerra/models/note.dart';
+import 'package:voicerra/widgets/common/page_frame.dart';
+import 'package:voicerra/widgets/common/search_field.dart';
+import 'package:voicerra/widgets/notes/nothing_found.dart';
+import 'package:voicerra/widgets/notes/studio/note_grid.dart';
+import 'package:voicerra/widgets/notes/studio/note_stage.dart';
+
+class StudioNotes extends StatelessWidget {
+  final Widget button;
+  final List<Note> notes;
+  final ValueChanged<String> onSearch;
+  final ValueChanged<Note> onOpen;
+
+  const StudioNotes({
+    super.key,
+    required this.button,
+    required this.notes,
+    required this.onSearch,
+    required this.onOpen,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final first = notes.firstOrNull;
+
+    return PageFrame(
+      title: 'Notes',
+      button: button,
+      children: [
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: 12,
+          children: [
+            if (first != null)
+              NoteStage(note: first, onTap: () => onOpen(first)),
+            SearchField(
+              key: const ValueKey('search'),
+              hint: 'Search notes',
+              onChanged: onSearch,
+            ),
+          ],
+        ),
+        if (first == null) const NothingFound(),
+        NoteGrid(notes: notes.skip(1).toList(), onOpen: onOpen),
+      ],
+    );
+  }
+}

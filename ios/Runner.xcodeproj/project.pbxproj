@@ -7,14 +7,27 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		008CB238A157C481A837A917 /* GlassButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 692C4B3CB14BA6AA06C292EC /* GlassButton.swift */; };
+		04E645862D9E5546EF1001BD /* GlassAlert.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C17BD1985934654C3129213 /* GlassAlert.swift */; };
 		1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */ = {isa = PBXBuildFile; fileRef = 1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */; };
+		17CBBD660B1CAC3A5D755C2B /* GlassPart.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BD2839E3ACF6F8332AFD263 /* GlassPart.swift */; };
 		3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */ = {isa = PBXBuildFile; fileRef = 3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */; };
+		5066010FE04BE35DC461E044 /* GlassTabs.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE7AFE21ED4E4D8B05500CAB /* GlassTabs.swift */; };
 		74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74858FAE1ED2DC5600515810 /* AppDelegate.swift */; };
-		A1F0C0DE2ED2DC5600515801 /* M4aEncoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1F0C0DE2ED2DC5600515802 /* M4aEncoder.swift */; };
 		78A318202AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage in Frameworks */ = {isa = PBXBuildFile; productRef = 78A3181F2AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage */; };
+		7F1684764FEBDCE6C5A9FBC4 /* GlassBackstop.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96A661172D708058B2DC6310 /* GlassBackstop.swift */; };
 		97C146FC1CF9000F007C117D /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FA1CF9000F007C117D /* Main.storyboard */; };
 		97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FD1CF9000F007C117D /* Assets.xcassets */; };
 		97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */; };
+		99A0160A9EC18BA5ABE76180 /* GlassFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 701341310C9BFA6EE3D26C74 /* GlassFactory.swift */; };
+		A1F0C0DE2ED2DC5600515801 /* M4aEncoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1F0C0DE2ED2DC5600515802 /* M4aEncoder.swift */; };
+		ADAAC6EE4D8EDA4DECBAA687 /* GlassSurface.swift in Sources */ = {isa = PBXBuildFile; fileRef = 713113AD86A5ABA85D2C77A9 /* GlassSurface.swift */; };
+		B130D311B03C7B04E7452838 /* GlassEdge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2059F8DD6D51D2B461549D52 /* GlassEdge.swift */; };
+		B89E96F9CD3799384B587E32 /* GlassIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FDC0C74DC7BA43948C1213E /* GlassIcon.swift */; };
+		C96B1FFC7A4A79C5C65C0C4D /* GlassParts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6796CFC37B6FE3ABAB9B1229 /* GlassParts.swift */; };
+		D180BABBFCBF457087C07AB5 /* GlassPlatformView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA02C784260337BECEEC9842 /* GlassPlatformView.swift */; };
+		DAC40C2119DF6A8AE69AC0D1 /* GlassFonts.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7BDFD243B6C5A6E73F5B662 /* GlassFonts.swift */; };
+		E1C6646A62D45253B4328E55 /* GlassSegments.swift in Sources */ = {isa = PBXBuildFile; fileRef = E04B34F9836DE861B17DFD62 /* GlassSegments.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -31,14 +44,22 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		0FDC0C74DC7BA43948C1213E /* GlassIcon.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GlassIcon.swift; sourceTree = "<group>"; };
 		1498D2321E8E86230040F4C2 /* GeneratedPluginRegistrant.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GeneratedPluginRegistrant.h; sourceTree = "<group>"; };
 		1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GeneratedPluginRegistrant.m; sourceTree = "<group>"; };
+		1BD2839E3ACF6F8332AFD263 /* GlassPart.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GlassPart.swift; sourceTree = "<group>"; };
+		2059F8DD6D51D2B461549D52 /* GlassEdge.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GlassEdge.swift; sourceTree = "<group>"; };
 		3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = AppFrameworkInfo.plist; path = Flutter/AppFrameworkInfo.plist; sourceTree = "<group>"; };
+		6796CFC37B6FE3ABAB9B1229 /* GlassParts.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GlassParts.swift; sourceTree = "<group>"; };
+		692C4B3CB14BA6AA06C292EC /* GlassButton.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GlassButton.swift; sourceTree = "<group>"; };
+		6C17BD1985934654C3129213 /* GlassAlert.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GlassAlert.swift; sourceTree = "<group>"; };
+		701341310C9BFA6EE3D26C74 /* GlassFactory.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GlassFactory.swift; sourceTree = "<group>"; };
+		713113AD86A5ABA85D2C77A9 /* GlassSurface.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GlassSurface.swift; sourceTree = "<group>"; };
 		74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Runner-Bridging-Header.h"; sourceTree = "<group>"; };
 		74858FAE1ED2DC5600515810 /* AppDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
-		A1F0C0DE2ED2DC5600515802 /* M4aEncoder.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = M4aEncoder.swift; sourceTree = "<group>"; };
 		78E0A7A72DC9AD7400C4905E /* FlutterGeneratedPluginSwiftPackage */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = FlutterGeneratedPluginSwiftPackage; path = Flutter/ephemeral/Packages/FlutterGeneratedPluginSwiftPackage; sourceTree = "<group>"; };
 		7AFA3C8E1D35360C0083082E /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Release.xcconfig; path = Flutter/Release.xcconfig; sourceTree = "<group>"; };
+		96A661172D708058B2DC6310 /* GlassBackstop.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GlassBackstop.swift; sourceTree = "<group>"; };
 		9740EEB21CF90195004384FC /* Debug.xcconfig */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xcconfig; name = Debug.xcconfig; path = Flutter/Debug.xcconfig; sourceTree = "<group>"; };
 		9740EEB31CF90195004384FC /* Generated.xcconfig */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xcconfig; name = Generated.xcconfig; path = Flutter/Generated.xcconfig; sourceTree = "<group>"; };
 		97C146EE1CF9000F007C117D /* Runner.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Runner.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -46,6 +67,11 @@
 		97C146FD1CF9000F007C117D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		97C147001CF9000F007C117D /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		97C147021CF9000F007C117D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A1F0C0DE2ED2DC5600515802 /* M4aEncoder.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = M4aEncoder.swift; sourceTree = "<group>"; };
+		B7BDFD243B6C5A6E73F5B662 /* GlassFonts.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GlassFonts.swift; sourceTree = "<group>"; };
+		BA02C784260337BECEEC9842 /* GlassPlatformView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GlassPlatformView.swift; sourceTree = "<group>"; };
+		CE7AFE21ED4E4D8B05500CAB /* GlassTabs.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GlassTabs.swift; sourceTree = "<group>"; };
+		E04B34F9836DE861B17DFD62 /* GlassSegments.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GlassSegments.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -101,8 +127,30 @@
 				74858FAE1ED2DC5600515810 /* AppDelegate.swift */,
 				A1F0C0DE2ED2DC5600515802 /* M4aEncoder.swift */,
 				74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */,
+				99418FF0130556442A7C849B /* Glass */,
 			);
 			path = Runner;
+			sourceTree = "<group>";
+		};
+		99418FF0130556442A7C849B /* Glass */ = {
+			isa = PBXGroup;
+			children = (
+				6C17BD1985934654C3129213 /* GlassAlert.swift */,
+				96A661172D708058B2DC6310 /* GlassBackstop.swift */,
+				692C4B3CB14BA6AA06C292EC /* GlassButton.swift */,
+				2059F8DD6D51D2B461549D52 /* GlassEdge.swift */,
+				701341310C9BFA6EE3D26C74 /* GlassFactory.swift */,
+				B7BDFD243B6C5A6E73F5B662 /* GlassFonts.swift */,
+				0FDC0C74DC7BA43948C1213E /* GlassIcon.swift */,
+				1BD2839E3ACF6F8332AFD263 /* GlassPart.swift */,
+				6796CFC37B6FE3ABAB9B1229 /* GlassParts.swift */,
+				BA02C784260337BECEEC9842 /* GlassPlatformView.swift */,
+				E04B34F9836DE861B17DFD62 /* GlassSegments.swift */,
+				713113AD86A5ABA85D2C77A9 /* GlassSurface.swift */,
+				CE7AFE21ED4E4D8B05500CAB /* GlassTabs.swift */,
+			);
+			name = Glass;
+			path = Glass;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -223,6 +271,19 @@
 				74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */,
 				A1F0C0DE2ED2DC5600515801 /* M4aEncoder.swift in Sources */,
 				1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */,
+				04E645862D9E5546EF1001BD /* GlassAlert.swift in Sources */,
+				7F1684764FEBDCE6C5A9FBC4 /* GlassBackstop.swift in Sources */,
+				008CB238A157C481A837A917 /* GlassButton.swift in Sources */,
+				B130D311B03C7B04E7452838 /* GlassEdge.swift in Sources */,
+				99A0160A9EC18BA5ABE76180 /* GlassFactory.swift in Sources */,
+				DAC40C2119DF6A8AE69AC0D1 /* GlassFonts.swift in Sources */,
+				B89E96F9CD3799384B587E32 /* GlassIcon.swift in Sources */,
+				17CBBD660B1CAC3A5D755C2B /* GlassPart.swift in Sources */,
+				C96B1FFC7A4A79C5C65C0C4D /* GlassParts.swift in Sources */,
+				D180BABBFCBF457087C07AB5 /* GlassPlatformView.swift in Sources */,
+				E1C6646A62D45253B4328E55 /* GlassSegments.swift in Sources */,
+				ADAAC6EE4D8EDA4DECBAA687 /* GlassSurface.swift in Sources */,
+				5066010FE04BE35DC461E044 /* GlassTabs.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

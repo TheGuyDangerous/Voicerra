@@ -21,7 +21,7 @@ void main() {
     await openTab(tester, 'Recorder');
     expect(find.text('High Quality'), findsOneWidget);
     await openTab(tester, 'Notes');
-    expect(find.text('empty!'), findsOneWidget);
+    expect(find.text('Say it instead'), findsOneWidget);
     await openTab(tester, 'Settings');
     expect(find.text('Dark, Green'), findsOneWidget);
   });

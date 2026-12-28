@@ -9,11 +9,17 @@ import 'package:voicerra/screens/settings/settings_screen.dart';
 import 'package:voicerra/screens/voice/voice_screen.dart';
 
 const List<AppTab> appTabs = [
-  AppTab(label: 'Home', icon: Icons.home_outlined, page: HomeScreen()),
+  AppTab(
+    label: 'Home',
+    icon: Icons.home_outlined,
+    glassIcon: Iconsax.home_2_copy,
+    page: HomeScreen(),
+  ),
   AppTab(label: 'Voice', icon: Iconsax.sound_copy, page: VoiceScreen()),
   AppTab(
     label: 'Recorder',
     icon: FluentIcons.record_12_regular,
+    glassIcon: Iconsax.record_circle_copy,
     page: RecorderScreen(),
   ),
   AppTab(label: 'Notes', icon: Iconsax.note_copy, page: NotesScreen()),

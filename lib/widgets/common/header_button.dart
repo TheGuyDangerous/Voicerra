@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/theme/look.dart';
 import 'package:voicerra/theme/look_scope.dart';
+import 'package:voicerra/widgets/common/glass/glass_icon_button.dart';
 
 class HeaderButton extends StatelessWidget {
   final IconData icon;
@@ -24,25 +25,32 @@ class HeaderButton extends StatelessWidget {
     final isCalm = LookScope.of(context).look == Look.calm;
     final isFilled = isActive || (isCalm && isMainAction);
 
-    return Tooltip(
-      message: tooltip,
-      child: Material(
-        color: isFilled ? colors.primary : colors.surfaceContainer,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-          side: isFilled
-              ? BorderSide.none
-              : BorderSide(color: colors.outlineVariant),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: SizedBox.square(
-            dimension: 62,
-            child: Icon(
-              icon,
-              size: icon == Icons.stop_rounded ? 44 : 34,
-              color: isFilled ? colors.onPrimary : colors.onSurface,
+    return GlassIconButton(
+      icon: icon,
+      label: tooltip,
+      isProminent: isFilled,
+      size: 52,
+      onPressed: onTap,
+      fallback: Tooltip(
+        message: tooltip,
+        child: Material(
+          color: isFilled ? colors.primary : colors.surfaceContainer,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+            side: isFilled
+                ? BorderSide.none
+                : BorderSide(color: colors.outlineVariant),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onTap,
+            child: SizedBox.square(
+              dimension: 62,
+              child: Icon(
+                icon,
+                size: icon == Icons.stop_rounded ? 44 : 34,
+                color: isFilled ? colors.onPrimary : colors.onSurface,
+              ),
             ),
           ),
         ),

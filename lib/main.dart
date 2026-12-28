@@ -7,11 +7,13 @@ import 'package:voicerra/services/models/model_downloads.dart';
 import 'package:voicerra/theme/app_theme.dart';
 import 'package:voicerra/theme/look_controller.dart';
 import 'package:voicerra/theme/look_scope.dart';
+import 'package:voicerra/utils/liquid_glass.dart';
 import 'package:voicerra/widgets/common/fitted_page.dart';
 import 'package:voicerra/widgets/common/keyboard_dismisser.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await LiquidGlass.load();
   ModelDownloads.instance.restore().ignore();
   LicenseRegistry.addLicense(appLicences);
   final look = LookController();
