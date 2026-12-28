@@ -3,6 +3,7 @@ import 'package:voicerra/models/phone_model.dart';
 import 'package:voicerra/screens/settings/settings_controller.dart';
 import 'package:voicerra/widgets/common/page_frame.dart';
 import 'package:voicerra/widgets/settings/brightness_button.dart';
+import 'package:voicerra/widgets/settings/notes_lock_row.dart';
 import 'package:voicerra/widgets/settings/studio/about_list.dart';
 import 'package:voicerra/widgets/settings/studio/model_stage.dart';
 import 'package:voicerra/widgets/settings/studio/settings_desk.dart';
@@ -37,6 +38,7 @@ class StudioSettings extends StatelessWidget {
           onLanguage: onLanguage,
           onContributors: onContributors,
         ),
+        const NotesLockRow(),
         AboutList(version: controller.version, onLicences: onLicences),
       ],
     );

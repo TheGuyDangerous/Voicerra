@@ -11,6 +11,7 @@ import 'package:voicerra/utils/messages.dart';
 import 'package:voicerra/utils/permissions.dart';
 import 'package:voicerra/utils/share_text.dart';
 import 'package:voicerra/widgets/models/model_sheet.dart';
+import 'package:voicerra/widgets/notes/lock/notes_gate.dart';
 import 'package:voicerra/widgets/notes/note_actions.dart';
 import 'package:voicerra/widgets/notes/note_view.dart';
 
@@ -80,17 +81,19 @@ class NoteScreenState extends State<NoteScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return NoteView(
-      controller: _controller,
-      scroll: _scroll,
-      isNew: widget.note == null && !widget.startsListening,
-      actions: NoteActions(
-        onListen: _toggleListening,
-        onCopy: () => copyToClipboard(_text),
-        onShare: () =>
-            shareText(context, _text, title: _controller.fields.title.text),
-        onStar: _controller.toggleImportant,
-        onDelete: _delete,
+    return NotesGate(
+      child: NoteView(
+        controller: _controller,
+        scroll: _scroll,
+        isNew: widget.note == null && !widget.startsListening,
+        actions: NoteActions(
+          onListen: _toggleListening,
+          onCopy: () => copyToClipboard(_text),
+          onShare: () =>
+              shareText(context, _text, title: _controller.fields.title.text),
+          onStar: _controller.toggleImportant,
+          onDelete: _delete,
+        ),
       ),
     );
   }

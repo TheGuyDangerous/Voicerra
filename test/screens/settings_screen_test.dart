@@ -25,7 +25,7 @@ void main() {
     await pumpScreen(
       tester,
       const SettingsScreen(),
-      size: const Size(393, 1100),
+      size: const Size(393, 1250),
     );
     await pumpFiles(tester);
 

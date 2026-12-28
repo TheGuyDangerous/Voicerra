@@ -4,6 +4,7 @@ import 'package:voicerra/screens/main/main_screen.dart';
 import 'package:voicerra/services/app_licences.dart';
 import 'package:voicerra/services/models/download_updates.dart';
 import 'package:voicerra/services/models/model_downloads.dart';
+import 'package:voicerra/services/notes_lock/notes_lock.dart';
 import 'package:voicerra/services/translation/translation_support.dart';
 import 'package:voicerra/theme/app_theme.dart';
 import 'package:voicerra/theme/look_controller.dart';
@@ -20,6 +21,7 @@ Future<void> main() async {
   LicenseRegistry.addLicense(appLicences);
   final look = LookController();
   await look.load();
+  await NotesLock.instance.load();
   runApp(MyApp(look: look));
 }
 
