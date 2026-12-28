@@ -27,8 +27,8 @@ class RecordingTexts with ChangeNotifier {
   bool isWriting(Recording recording) =>
       job != null && job!.writer.id == _now(recording).details.textId;
 
-  Future<void> write(Recording recording) async {
-    await _setStep(recording, RecordingStep.waiting, tries: 0);
+  Future<void> write(Recording recording, {String? language}) async {
+    await library.update(recording, (details) => details.waiting(language));
     await goOn();
   }
 
@@ -91,10 +91,6 @@ class RecordingTexts with ChangeNotifier {
   Recording _now(Recording recording) =>
       library.at(recording.file) ?? recording;
 
-  Future<void> _setStep(Recording recording, RecordingStep step, {int? tries}) {
-    return library.update(
-      recording,
-      (details) => details.copy(step: step, tries: tries),
-    );
-  }
+  Future<void> _setStep(Recording recording, RecordingStep step) =>
+      library.update(recording, (details) => details.copy(step: step));
 }

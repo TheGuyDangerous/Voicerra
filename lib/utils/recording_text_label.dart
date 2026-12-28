@@ -6,7 +6,12 @@ String recordingTextLabel(RecordingTexts texts, Recording recording) {
   if (texts.isWriting(recording)) {
     return 'Writing the text, ${texts.job!.percent}';
   }
-  return switch (texts.library.stepOf(recording)) {
+  final step = texts.library.stepOf(recording);
+  final hasText = texts.library.textOf(recording) != null;
+  if (hasText && step != RecordingStep.written) {
+    return 'Only a part of the text';
+  }
+  return switch (step) {
     RecordingStep.open => 'No text yet',
     RecordingStep.waiting => 'Its text comes next',
     RecordingStep.written => 'Text is ready',

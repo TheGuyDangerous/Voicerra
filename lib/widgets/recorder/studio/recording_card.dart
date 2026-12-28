@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/models/recording.dart';
+import 'package:voicerra/models/recording_step.dart';
 import 'package:voicerra/models/spoken_languages.dart';
 import 'package:voicerra/screens/recorder/recording_texts.dart';
 import 'package:voicerra/utils/format.dart';
@@ -24,7 +25,10 @@ class RecordingCard extends StatelessWidget {
     final length = formatTime(recording.length);
     final text = texts.library.textOf(recording);
     if (texts.isWriting(recording)) return recordingTextLabel(texts, recording);
-    if (text == null) return '$length, ${recordingTextLabel(texts, recording)}';
+    if (text == null ||
+        texts.library.stepOf(recording) != RecordingStep.written) {
+      return '$length, ${recordingTextLabel(texts, recording)}';
+    }
     if (text.language.isEmpty) return length;
     return '$length, ${languageOf(text.language).name}';
   }

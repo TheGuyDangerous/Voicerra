@@ -36,10 +36,7 @@ class CalmRecording extends StatelessWidget {
           child: const Icon(Iconsax.scissor_1_copy, size: 24),
         ),
       ),
-      sliver: RecordingText(
-        controller: controller,
-        onWriteText: actions.onWriteText,
-      ),
+      sliver: RecordingText(controller: controller, actions: actions),
       children: [
         RecordingLine(
           recording: recording,

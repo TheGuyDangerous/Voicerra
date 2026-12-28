@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:voicerra/models/spoken_languages.dart';
 import 'package:voicerra/screens/recorder/recorder_controller.dart';
-import 'package:voicerra/services/speech/speech_settings.dart';
 import 'package:voicerra/widgets/common/studio/stage_card.dart';
 import 'package:voicerra/widgets/languages/language_disc.dart';
 import 'package:voicerra/widgets/recorder/live_wave.dart';
@@ -34,11 +34,7 @@ class RecorderStage extends StatelessWidget {
                   ),
                 ),
               ),
-              ValueListenableBuilder(
-                valueListenable: SpeechSettings.instance,
-                builder: (context, language, _) =>
-                    LanguageDisc(language: language, isBright: true),
-              ),
+              LanguageDisc(language: anyLanguage, isBright: true),
             ],
           ),
           RecordingState(

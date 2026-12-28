@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:voicerra/models/recording_step.dart';
 import 'package:voicerra/screens/recorder/recording_controller.dart';
 import 'package:voicerra/utils/messages.dart';
 import 'package:voicerra/widgets/common/show_app_sheet.dart';
@@ -46,7 +47,15 @@ Future<void> deleteRecording(
   BuildContext context,
   RecordingController controller,
 ) async {
-  if (!await confirmDelete(context) || !context.mounted) return;
+  final hasText =
+      controller.pieces.isNotEmpty || controller.step == RecordingStep.waiting;
+  final isSure = hasText
+      ? await confirmDelete(
+          context,
+          question: 'Delete the recording and its text for good ?',
+        )
+      : await confirmDelete(context);
+  if (!isSure || !context.mounted) return;
   final isDeleted = await _succeeds(
     context,
     controller.delete,

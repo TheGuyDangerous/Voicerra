@@ -20,6 +20,7 @@ class FileTranscriber with ChangeNotifier {
   final TextWriter writer;
   final SoundFile sound;
   final bool keepsScreenOn;
+  final String? language;
   SpeechSession? _session;
   bool _isStopped = false;
   double? progress = 0;
@@ -31,6 +32,7 @@ class FileTranscriber with ChangeNotifier {
     required this.writer,
     required this.sound,
     this.keepsScreenOn = true,
+    this.language,
   });
 
   bool get isRunning => progress != null;
@@ -58,8 +60,8 @@ class FileTranscriber with ChangeNotifier {
   Future<void> _write(String path) async {
     step = 'Writing the text';
     _showProgress(0);
-    final language = await SpeechSettings.instance.load();
-    final session = engine.transcribe(path, language: language.code);
+    final code = language ?? (await SpeechSettings.instance.load()).code;
+    final session = engine.transcribe(path, language: code);
     _session = session;
     if (_isStopped) session.cancel();
     await for (final update in session.updates) {

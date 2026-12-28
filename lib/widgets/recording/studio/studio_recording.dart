@@ -22,10 +22,7 @@ class StudioRecording extends StatelessWidget {
     return PageFrame(
       title: controller.recording.title,
       button: ShareButton(onTap: actions.onShare),
-      sliver: RecordingText(
-        controller: controller,
-        onWriteText: actions.onWriteText,
-      ),
+      sliver: RecordingText(controller: controller, actions: actions),
       children: [
         RecordingStage(
           player: controller.player,

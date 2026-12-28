@@ -58,6 +58,7 @@ class RecordingController with ChangeNotifier {
     final job = this.job;
     if (job != null) {
       pieces = job.writer.transcript.allPieces;
+      text = job.writer.text;
     } else if (library.textOf(recording) != text) {
       _loadPieces().ignore();
     }

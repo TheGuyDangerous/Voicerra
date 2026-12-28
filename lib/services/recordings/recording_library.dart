@@ -44,7 +44,7 @@ class RecordingLibrary with ChangeNotifier {
   }
 
   SavedText? textOf(Recording recording) {
-    if (recording.details.step != RecordingStep.written) return null;
+    if (recording.details.step == RecordingStep.waiting) return null;
     for (final text in texts.texts) {
       if (text.id == recording.details.textId) return text;
     }

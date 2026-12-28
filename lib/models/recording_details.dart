@@ -7,6 +7,7 @@ class RecordingDetails {
   final int? textId;
   final RecordingStep step;
   final int tries;
+  final String language;
 
   const RecordingDetails({
     required this.name,
@@ -15,6 +16,7 @@ class RecordingDetails {
     this.textId,
     this.step = RecordingStep.open,
     this.tries = 0,
+    this.language = '',
   });
 
   factory RecordingDetails.fromRow(Map<String, Object?> row) {
@@ -29,6 +31,7 @@ class RecordingDetails {
       textId: row['text'] as int?,
       step: RecordingStep.values.byName(row['step'] as String),
       tries: row['tries'] as int,
+      language: row['language'] as String,
     );
   }
 
@@ -39,6 +42,7 @@ class RecordingDetails {
     int? textId,
     RecordingStep? step,
     int? tries,
+    String? language,
   }) {
     return RecordingDetails(
       name: name ?? this.name,
@@ -47,8 +51,12 @@ class RecordingDetails {
       textId: textId ?? this.textId,
       step: step ?? this.step,
       tries: tries ?? this.tries,
+      language: language ?? this.language,
     );
   }
+
+  RecordingDetails waiting(String? language) =>
+      copy(step: RecordingStep.waiting, tries: 0, language: language);
 
   Map<String, Object?> toRow() {
     return {
@@ -58,6 +66,7 @@ class RecordingDetails {
       'text': textId,
       'step': step.name,
       'tries': tries,
+      'language': language,
     };
   }
 }

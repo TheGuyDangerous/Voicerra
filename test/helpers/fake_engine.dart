@@ -24,8 +24,10 @@ class FakeEngine extends SpeechEngine {
   }
 
   @override
-  SpeechSession transcribe(String path, {String language = ''}) =>
-      _open(SpeechAction.readFile);
+  SpeechSession transcribe(String path, {String language = ''}) {
+    languages.add(language);
+    return _open(SpeechAction.readFile);
+  }
 
   void write(String text, {int second = 0, String language = ''}) {
     final update = SpeechUpdate(

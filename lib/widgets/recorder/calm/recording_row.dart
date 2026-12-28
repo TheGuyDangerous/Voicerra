@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/models/recording.dart';
+import 'package:voicerra/models/recording_step.dart';
 import 'package:voicerra/screens/recorder/recording_texts.dart';
 import 'package:voicerra/utils/format.dart';
 import 'package:voicerra/utils/recording_text_label.dart';
@@ -20,10 +21,12 @@ class RecordingRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final text = texts.library.textOf(recording);
+    final isWritten = texts.library.stepOf(recording) == RecordingStep.written;
     final row = EntryRow(
       title: recording.title,
-      text: text?.opening ?? recordingTextLabel(texts, recording),
+      text: isWritten
+          ? texts.library.textOf(recording)!.opening
+          : recordingTextLabel(texts, recording),
       detail: formatTime(recording.length),
       onTap: onTap,
     );
