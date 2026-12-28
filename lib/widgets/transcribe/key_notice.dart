@@ -19,6 +19,8 @@ class KeyNotice extends StatelessWidget {
     return Card(
       color: theme.colorScheme.surfaceContainerHigh,
       elevation: 0,
+      margin: EdgeInsets.zero,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       child: Padding(
         padding: const EdgeInsets.all(20),
         child: Column(

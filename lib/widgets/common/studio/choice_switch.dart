@@ -36,14 +36,18 @@ class ChoiceSwitch extends StatelessWidget {
                 child: InkWell(
                   borderRadius: BorderRadius.circular(12),
                   onTap: () => onSelected(choice),
-                  child: Center(
-                    child: Text(
-                      choice,
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        fontWeight: FontWeight.w600,
-                        color: choice == selected
-                            ? colors.onPrimaryContainer
-                            : colors.onSurface,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 6),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        choice,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          fontWeight: FontWeight.w600,
+                          color: choice == selected
+                              ? colors.onPrimaryContainer
+                              : colors.onSurface,
+                        ),
                       ),
                     ),
                   ),

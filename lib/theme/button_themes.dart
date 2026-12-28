@@ -11,7 +11,10 @@ FilledButtonThemeData filledButtons(ColorScheme colors, TextTheme text) {
       backgroundColor: colors.primary,
       foregroundColor: colors.onPrimary,
       minimumSize: _size,
-      textStyle: text.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+      textStyle: text.titleMedium?.copyWith(
+        fontFamily: 'Raleway',
+        fontWeight: FontWeight.w700,
+      ),
       shape: _shape,
     ),
   );
@@ -23,7 +26,7 @@ OutlinedButtonThemeData outlinedButtons(ColorScheme colors, TextTheme text) {
       foregroundColor: colors.onSurface,
       minimumSize: _size,
       side: BorderSide(color: colors.outlineVariant),
-      textStyle: text.titleMedium,
+      textStyle: text.titleMedium?.copyWith(fontFamily: 'Raleway'),
       shape: _shape,
     ),
   );

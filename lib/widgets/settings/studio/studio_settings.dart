@@ -35,7 +35,7 @@ class StudioSettings extends StatelessWidget {
         TwinRow(
           left: DeskCard(
             leading: const IconDisc(icon: Iconsax.people_copy),
-            title: 'Contributors',
+            title: 'People',
             subtitle: 'Who made it',
             onTap: onContributors,
           ),
