@@ -37,7 +37,7 @@ An all-in-one Open-Source Notes App that deals with your problems, so you don't 
  - Made for deaf students who are weak at ASL (sign language).
  - Can help in General meeting and group discussions.
  - Ability to directly save the transcriptions within the app in the notes section.
- - Material UI Theming.
+ - Two looks, Calm and Studio, in six colours, dark or light.
  - Impeller engine support for better performance.
  - No Ads
 
@@ -68,11 +68,7 @@ flutter pub get
 flutter run
 ```
 
-Voicerra needs Flutter 3.50 or newer. Nonstop mode uses [Deepgram](https://deepgram.com); pass your own key to turn it on:
-
-```
-flutter run --dart-define=DEEPGRAM_API_KEY=your-key
-```
+Voicerra needs Flutter 3.50 or newer.
 
 The app icons for Android and iOS are generated from `assets/images/icon.png` with `python3 tool/generate_icons.py`.
 
