@@ -1,5 +1,6 @@
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:voicerra/screens/recorder/recorder_controller.dart';
 import 'package:voicerra/screens/recorder/recording_finder.dart';
 import 'package:voicerra/screens/recorder/recording_texts.dart';
 import 'package:voicerra/utils/recording_days.dart';
@@ -12,23 +13,25 @@ import 'package:voicerra/widgets/recorder/record_button.dart';
 import 'package:voicerra/widgets/recorder/recorder_actions.dart';
 import 'package:voicerra/widgets/recorder/studio/new_recording_stage.dart';
 import 'package:voicerra/widgets/recorder/studio/recording_card.dart';
+import 'package:voicerra/widgets/recorder/studio/running_stage.dart';
 
 class StudioRecordings extends StatelessWidget {
   final RecordingFinder finder;
   final RecordingTexts texts;
   final RecorderActions actions;
-  final bool isRecording;
+  final RecorderController recorder;
 
   const StudioRecordings({
     super.key,
     required this.finder,
     required this.texts,
     required this.actions,
-    required this.isRecording,
+    required this.recorder,
   });
 
   @override
   Widget build(BuildContext context) {
+    final isRecording = !recorder.isIdle;
     final found = finder.recordings;
     final days = recordingDays(found, DateTime.now());
 
@@ -36,7 +39,10 @@ class StudioRecordings extends StatelessWidget {
       title: 'Recorder',
       button: RecordButton(onTap: actions.onRecord, isRecording: isRecording),
       children: [
-        NewRecordingStage(texts: texts, onTap: actions.onRecord),
+        if (isRecording)
+          RunningStage(recorder: recorder, onTap: actions.onRecord)
+        else
+          NewRecordingStage(texts: texts, onTap: actions.onRecord),
         if (finder.isEmpty)
           const EmptyCard(
             icon: Iconsax.microphone_2_copy,

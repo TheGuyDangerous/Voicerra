@@ -59,19 +59,25 @@ void main() {
     });
   }
 
-  testWidgets('the running recording is one tap away', (tester) async {
-    final tab = RecorderTab();
-    await tab.open(tester, size: sideways);
-    await tab.record(tester);
-    await tester.tap(find.text('Whales'));
-    await pumpFiles(tester);
-    expect(find.byType(RunningRecording), findsNothing);
+  for (final look in Look.values) {
+    testWidgets('${look.label} still shows the recording it runs', (
+      tester,
+    ) async {
+      final tab = RecorderTab();
+      await tab.open(tester, size: sideways, look: look);
+      await tab.record(tester);
+      await tester.tap(find.text('Whales'));
+      await pumpFiles(tester);
+      expect(find.byType(RunningRecording), findsNothing);
+      expect(find.text('Tap to record'), findsNothing);
+      expect(find.text('New recording'), findsNothing);
 
-    await tester.tap(find.byTooltip('Show the recording'));
-    await tester.pumpAndSettle();
-    expect(find.byType(RunningRecording), findsOneWidget);
-    expect(tab.recorder.calls.where((call) => call == 'start'), hasLength(1));
-  });
+      await tester.tap(find.textContaining(RegExp('^Recording')));
+      await tester.pumpAndSettle();
+      expect(find.byType(RunningRecording), findsOneWidget);
+      expect(tab.recorder.calls.where((call) => call == 'start'), [anything]);
+    });
+  }
 
   testWidgets('deleting the open recording closes it', (tester) async {
     final tab = RecorderTab();

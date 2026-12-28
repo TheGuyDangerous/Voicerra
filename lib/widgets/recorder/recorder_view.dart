@@ -41,13 +41,13 @@ class RecorderView extends StatelessWidget {
               finder: finder,
               texts: texts,
               actions: actions,
-              isRecording: isRecording,
+              recorder: recorder,
             ),
             studio: StudioRecordings(
               finder: finder,
               texts: texts,
               actions: actions,
-              isRecording: isRecording,
+              recorder: recorder,
             ),
           ),
           main: isRecording
