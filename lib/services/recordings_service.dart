@@ -7,6 +7,7 @@ import 'package:voicerra/utils/wav.dart';
 
 class RecordingsService {
   static const int sampleRate = 48000;
+  static const String draftName = 'draft.wav';
 
   const RecordingsService();
 
@@ -15,9 +16,13 @@ class RecordingsService {
     return Directory(p.join(support.path, 'audios')).create(recursive: true);
   }
 
-  Future<File> draft() async {
+  Future<File> draft() => _beside(draftName);
+
+  Future<File> trimmed() => _beside('trimmed.wav');
+
+  Future<File> _beside(String name) async {
     final support = await getApplicationSupportDirectory();
-    return File(p.join(support.path, 'draft.wav'));
+    return File(p.join(support.path, name));
   }
 
   Future<List<File>> list() async {
@@ -32,17 +37,14 @@ class RecordingsService {
     return (await draft()).rename(freePath(folder.path, title));
   }
 
-  Future<bool> recoverDraft() async {
+  Future<File?> recoverDraft() async {
     final file = await draft();
-    if (!file.existsSync()) return false;
+    if (!file.existsSync()) return null;
     final recordedAt = file.lastModifiedSync();
     final hasAudio = await repairWav(file, sampleRate);
-    if (hasAudio) {
-      await save(recordingTitle('', recordedAt));
-    } else {
-      await file.delete();
-    }
-    return hasAudio;
+    if (hasAudio) return save(recordingTitle('', recordedAt));
+    await file.delete();
+    return null;
   }
 
   Future<File> rename(File file, String title) {

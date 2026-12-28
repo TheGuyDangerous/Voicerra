@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:voicerra/models/voice.dart';
 import 'package:voicerra/models/voice_kind.dart';
-import 'package:voicerra/screens/recorder/player_controller.dart';
+import 'package:voicerra/screens/voice/player_controller.dart';
 import 'package:voicerra/services/voice/voice_engine.dart';
 import 'package:voicerra/services/voice/voice_hello.dart';
 

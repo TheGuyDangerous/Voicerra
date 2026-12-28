@@ -17,7 +17,7 @@ class MainScreenState extends State<MainScreen> {
   ];
   int _selectedIndex = 0;
 
-  void _select(int index) {
+  void select(int index) {
     if (index == _selectedIndex) {
       _navigators[index].currentState?.popUntil((route) => route.isFirst);
     }
@@ -55,7 +55,7 @@ class MainScreenState extends State<MainScreen> {
             BottomBar(
               tabs: appTabs,
               selectedIndex: _selectedIndex,
-              onSelected: _select,
+              onSelected: select,
             ),
           ],
         ),

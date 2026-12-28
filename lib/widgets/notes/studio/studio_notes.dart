@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/models/note.dart';
+import 'package:voicerra/widgets/common/nothing_found.dart';
 import 'package:voicerra/widgets/common/page_frame.dart';
 import 'package:voicerra/widgets/common/search_field.dart';
-import 'package:voicerra/widgets/notes/nothing_found.dart';
 import 'package:voicerra/widgets/notes/studio/note_grid.dart';
 import 'package:voicerra/widgets/notes/studio/note_stage.dart';
 
@@ -41,7 +41,7 @@ class StudioNotes extends StatelessWidget {
             ),
           ],
         ),
-        if (first == null) const NothingFound(),
+        if (first == null) const NothingFound(text: 'No note has these words.'),
         NoteGrid(notes: notes.skip(1).toList(), onOpen: onOpen),
       ],
     );

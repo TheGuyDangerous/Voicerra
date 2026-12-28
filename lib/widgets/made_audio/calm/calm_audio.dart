@@ -1,3 +1,4 @@
+import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/models/audio_format.dart';
 import 'package:voicerra/models/made_audio.dart';
@@ -10,6 +11,7 @@ import 'package:voicerra/widgets/common/show_app_sheet.dart';
 import 'package:voicerra/widgets/made_audio/audio_actions.dart';
 import 'package:voicerra/widgets/made_audio/calm/audio_dock.dart';
 import 'package:voicerra/widgets/made_audio/calm/format_sheet.dart';
+import 'package:voicerra/widgets/made_audio/calm/player_button.dart';
 import 'package:voicerra/widgets/made_audio/share_button.dart';
 
 class CalmAudio extends StatelessWidget {
@@ -39,7 +41,15 @@ class CalmAudio extends StatelessWidget {
     return PageFrame(
       title: audio.title,
       button: ShareButton(onTap: actions.onShare),
-      dock: AudioDock(player: player, onDelete: actions.onDelete),
+      dock: AudioDock(
+        player: player,
+        last: PlayerButton(
+          tooltip: 'Delete',
+          alignment: Alignment.centerRight,
+          onTap: actions.onDelete,
+          child: const Icon(Iconsax.trash_copy, size: 24),
+        ),
+      ),
       children: [
         const SentenceLine(text: 'Save it as'),
         SentenceLine(text: format.label, onTap: () => _chooseFormat(context)),

@@ -1,0 +1,41 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:voicerra/models/spoken_language.dart';
+import 'package:voicerra/models/spoken_languages.dart';
+import 'package:voicerra/screens/recorder/recording_controller.dart';
+import 'package:voicerra/services/models/model_downloads.dart';
+import 'package:voicerra/utils/messages.dart';
+import 'package:voicerra/widgets/common/show_app_sheet.dart';
+import 'package:voicerra/widgets/languages/language_sheet.dart';
+import 'package:voicerra/widgets/models/model_sheet.dart';
+
+Future<void> writeRecording(
+  BuildContext context,
+  RecordingController controller,
+  ModelDownloads? downloads, {
+  String? language,
+}) async {
+  if (!await askForSpeechModel(context, downloads) || !context.mounted) return;
+  await attempt(
+    context,
+    () => controller.texts.write(controller.recording, language: language),
+    onError: 'The text could not be written. Please try again.',
+  );
+}
+
+Future<void> rewriteRecording(
+  BuildContext context,
+  RecordingController controller,
+  ModelDownloads? downloads,
+) async {
+  final language = await showAppSheet<SpokenLanguage>(
+    context,
+    LanguageSheet(
+      title: 'Write it again',
+      subtitle: 'Choose the language that was spoken.',
+      languages: [anyLanguage, ...spokenLanguages],
+      selected: languageOf(controller.recording.details.language),
+    ),
+  );
+  if (language == null || !context.mounted) return;
+  await writeRecording(context, controller, downloads, language: language.code);
+}

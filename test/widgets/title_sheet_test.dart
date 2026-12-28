@@ -7,14 +7,19 @@ import '../helpers/app_driver.dart';
 void main() {
   late List<String?> results;
 
-  Future<void> openSheet(WidgetTester tester) async {
+  Future<void> openSheet(WidgetTester tester, {String initial = ''}) async {
     results = [];
     await pumpScreen(
       tester,
       Builder(
         builder: (context) => TextButton(
           onPressed: () async => results.add(
-            await showTitleSheet(context, heading: 'Rename', label: 'New Name'),
+            await showTitleSheet(
+              context,
+              heading: 'Rename',
+              label: 'New Name',
+              initial: initial,
+            ),
           ),
           child: const Text('open'),
         ),
@@ -34,6 +39,18 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(results, ['Physics1 lecture']);
+  });
+
+  testWidgets('a long automatic name can be corrected', (tester) async {
+    const name = 'Recording_3_05 PM - Mon, 29 Dec, 2026';
+    await openSheet(tester, initial: name);
+    expect(find.text(name), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), name.replaceAll('29', '28'));
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+
+    expect(results, ['Recording_3_05 PM - Mon, 28 Dec, 2026']);
   });
 
   testWidgets('keeps the vowel signs of Hindi', (tester) async {

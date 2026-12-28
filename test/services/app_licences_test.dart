@@ -14,6 +14,8 @@ void main() {
         'Speech model: Nemotron 3.5',
         'Speech model: Silero VAD',
         'Voice model: Supertonic 3',
+        'Translation model: Hy-MT3 1.8B',
+        'Translation engine: llama.cpp',
         'Fonts: Bebas Neue and Raleway',
       ],
     );

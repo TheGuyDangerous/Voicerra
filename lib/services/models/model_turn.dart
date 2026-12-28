@@ -1,7 +1,7 @@
 import 'package:voicerra/services/models/large_model.dart';
 
 class ModelTurn {
-  static final ModelTurn instance = ModelTurn();
+  static ModelTurn instance = ModelTurn();
 
   LargeModel? _loaded;
   Future<void> _queue = Future.value();
@@ -12,6 +12,13 @@ class ModelTurn {
   Future<void> take(LargeModel model) {
     _waiting++;
     return _queue = _queue.then((_) => _swap(model));
+  }
+
+  Future<void> untilQuiet(LargeModel model) async {
+    while (isWanted || (_loaded != model && _loaded?.work != null)) {
+      await _queue;
+      await _loaded?.work;
+    }
   }
 
   Future<void> _swap(LargeModel model) async {

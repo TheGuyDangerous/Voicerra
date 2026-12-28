@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recording_channel">Recording</string>
+    <string name="recording_title">Voicerra Recorder</string>
+    <string name="recording_text">Tap to come back to your recording.</string>
+</resources>

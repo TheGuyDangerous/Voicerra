@@ -6,8 +6,14 @@ import 'package:voicerra/theme/look_scope.dart';
 class SearchField extends StatelessWidget {
   final String hint;
   final ValueChanged<String> onChanged;
+  final TextEditingController? controller;
 
-  const SearchField({super.key, required this.hint, required this.onChanged});
+  const SearchField({
+    super.key,
+    required this.hint,
+    required this.onChanged,
+    this.controller,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -17,6 +23,7 @@ class SearchField extends StatelessWidget {
     final isCalm = LookScope.of(context).look == Look.calm;
 
     return TextField(
+      controller: controller,
       onChanged: onChanged,
       style: theme.textTheme.bodyLarge,
       decoration: InputDecoration(

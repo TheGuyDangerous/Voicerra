@@ -1,10 +1,15 @@
+import 'dart:math';
+
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/widgets/common/app_sheet.dart';
 import 'package:voicerra/widgets/recorder/title_sheet.dart';
 
 class TitleSheetState extends State<TitleSheet> {
-  final TextEditingController _controller = TextEditingController();
+  late final int _mostLetters = max(30, widget.initial.characters.length);
+  late final TextEditingController _controller = TextEditingController(
+    text: widget.initial,
+  );
 
   @override
   void dispose() {
@@ -21,10 +26,10 @@ class TitleSheetState extends State<TitleSheet> {
       children: [
         TextField(
           controller: _controller,
-          maxLength: 30,
+          maxLength: _mostLetters,
           inputFormatters: [
             FilteringTextInputFormatter.allow(
-              RegExp(r'[\p{L}\p{M}\p{N} ]', unicode: true),
+              RegExp(r'[\p{L}\p{M}\p{N} _,()-]', unicode: true),
             ),
           ],
           textCapitalization: TextCapitalization.sentences,

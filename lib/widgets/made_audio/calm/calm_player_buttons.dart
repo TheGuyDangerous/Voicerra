@@ -1,17 +1,17 @@
-import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/screens/voice/audio_player_controller.dart';
+import 'package:voicerra/utils/messages.dart';
 import 'package:voicerra/widgets/made_audio/calm/player_button.dart';
 import 'package:voicerra/widgets/made_audio/speed_label.dart';
 
 class CalmPlayerButtons extends StatelessWidget {
   final AudioPlayerController player;
-  final VoidCallback onDelete;
+  final Widget last;
 
   const CalmPlayerButtons({
     super.key,
     required this.player,
-    required this.onDelete,
+    required this.last,
   });
 
   @override
@@ -36,7 +36,11 @@ class CalmPlayerButtons extends StatelessWidget {
         ),
         PlayerButton(
           tooltip: player.isPlaying ? 'Pause' : 'Play',
-          onTap: player.toggle,
+          onTap: () => attempt(
+            context,
+            player.toggle,
+            onError: 'This audio could not be played.',
+          ),
           child: Icon(
             player.isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,
             size: 48,
@@ -48,12 +52,7 @@ class CalmPlayerButtons extends StatelessWidget {
           onTap: () => player.moveBy(10),
           child: const Icon(Icons.forward_10, size: 28),
         ),
-        PlayerButton(
-          tooltip: 'Delete',
-          alignment: Alignment.centerRight,
-          onTap: onDelete,
-          child: const Icon(Iconsax.trash_copy, size: 24),
-        ),
+        last,
       ],
     );
   }

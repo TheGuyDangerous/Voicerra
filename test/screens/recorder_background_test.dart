@@ -1,35 +1,53 @@
-import 'package:flutter/services.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:record/record.dart';
 import 'package:voicerra/screens/recorder/recorder_screen.dart';
 
 import '../helpers/app_driver.dart';
+import '../helpers/fake_recorder.dart';
+import '../helpers/fake_recordings.dart';
 
 void main() {
-  testWidgets('a recording pauses in the background', (tester) async {
-    mockChannel('flutter.baseflow.com/permissions/methods', (_) => {7: 1});
-    mockChannel('plugins.flutter.io/path_provider', (_) => '/cache');
-    final calls = mockChannel('com.llfbandit.record/messages', (call) {
-      if (call.method != 'create') return null;
-      final id = (call.arguments as Map<Object?, Object?>)['recorderId'];
-      tester.binding.defaultBinaryMessenger.setMockStreamHandler(
-        EventChannel('com.llfbandit.record/events/$id'),
-        MockStreamHandler.inline(
-          onListen: (_, sink) {
-            sink.success(1);
-          },
-        ),
-      );
-      return null;
+  Future<FakeRecorder> hideWhileRecording(
+    WidgetTester tester, {
+    required bool isServiceOn,
+  }) async {
+    final recorder = FakeRecorder();
+    mockChannel('com.voicerra/device', (call) {
+      return call.method == 'isRecordingServiceOn' ? isServiceOn : null;
     });
-    await pumpScreen(tester, const RecorderScreen());
-    await tester.tap(find.byTooltip('Record'));
-    await tester.pump();
-    await tester.pump();
-    expect(find.byTooltip('Pause'), findsOneWidget);
-
+    final texts = RecordingsDriver().texts;
+    await pumpScreen(tester, RecorderScreen(texts: texts));
+    await pumpFiles(tester);
+    await tester.tap(find.byTooltip('Start recording'));
+    await pumpFiles(tester);
     sendToBackground(tester);
-    await tester.pump();
+    await pumpFiles(tester);
+    return recorder;
+  }
 
-    expect(calls.map((call) => call.method), contains('pause'));
-  });
+  testWidgets('a recording goes on in the background', (tester) async {
+    final recorder = await hideWhileRecording(tester, isServiceOn: true);
+
+    expect(recorder.calls, isNot(contains('pause')));
+    expect(find.text('Pause'), findsOneWidget);
+  }, variant: TargetPlatformVariant.mobile());
+
+  testWidgets('sound of other apps does not pause it on Android', (
+    tester,
+  ) async {
+    final recorder = await hideWhileRecording(tester, isServiceOn: true);
+
+    final isAndroid = defaultTargetPlatform == TargetPlatform.android;
+    final mode = isAndroid
+        ? AudioInterruptionMode.none
+        : AudioInterruptionMode.pauseResume;
+    expect(recorder.config['audioInterruption'], mode.index);
+  }, variant: TargetPlatformVariant.mobile());
+
+  testWidgets('it pauses when Android does not let it go on', (tester) async {
+    final recorder = await hideWhileRecording(tester, isServiceOn: false);
+
+    expect(recorder.calls, contains('pause'));
+  }, variant: TargetPlatformVariant.only(TargetPlatform.android));
 }

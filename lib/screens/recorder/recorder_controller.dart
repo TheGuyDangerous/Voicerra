@@ -2,90 +2,88 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:record/record.dart';
 import 'package:stop_watch_timer/stop_watch_timer.dart';
-import 'package:voicerra/screens/home/listening_controller.dart';
-import 'package:voicerra/services/recordings_service.dart';
+import 'package:voicerra/models/recording.dart';
+import 'package:voicerra/screens/recorder/recording_device.dart';
+import 'package:voicerra/services/recordings/recording_drafts.dart';
+import 'package:voicerra/utils/level_meter.dart';
 import 'package:voicerra/utils/screen_awake.dart';
 
 class RecorderController with ChangeNotifier {
-  static const RecordingsService _recordings = RecordingsService();
-  static const RecordConfig _config = RecordConfig(
-    encoder: AudioEncoder.wav,
-    sampleRate: RecordingsService.sampleRate,
-    numChannels: 1,
-  );
-
+  final RecordingDrafts drafts;
   final VoidCallback onEndedBySystem;
   final StopWatchTimer stopWatch = StopWatchTimer();
-  AudioRecorder? _recorder;
+  final LevelMeter meter = LevelMeter();
+  late final RecordingDevice _device = RecordingDevice(
+    onState: _showState,
+    onPeak: meter.hearPeak,
+    onEndedBySystem: onEndedBySystem,
+  );
+  List<Duration> marks = [];
+  Recording? ended;
   RecordState _state = RecordState.stop;
+  bool _isPausedByUser = false;
 
-  RecorderController({required this.onEndedBySystem});
+  RecorderController({required this.drafts, required this.onEndedBySystem});
 
   bool get isRecording => _state == RecordState.record;
   bool get isPaused => _state == RecordState.pause;
   bool get isIdle => _state == RecordState.stop;
+  bool get isInterrupted => isPaused && !_isPausedByUser;
+  Duration get time => Duration(milliseconds: stopWatch.rawTime.value);
 
-  Future<bool> recoverDraft() async =>
-      _recorder == null && await _recordings.recoverDraft();
+  Future<Recording?> recoverDraft() async =>
+      _device.isOpen ? null : (ended = await drafts.recover());
 
   Future<void> start() async {
-    if (_recorder != null) return;
-    final recorder = _recorder = AudioRecorder();
-    recorder.onStateChanged().listen(_showState, onError: (_) {});
-    recorder.onStopped().listen(_handleStop);
-    try {
-      await ListeningController.instance.stop();
-      await _recordings.recoverDraft();
-      await recorder.start(_config, path: (await _recordings.draft()).path);
-    } catch (_) {
-      await _close();
-      rethrow;
-    }
+    if (_device.isOpen) return;
+    marks = [];
+    ended = null;
+    await _device.start(drafts.open);
   }
 
   Future<void> pause() async {
-    if (isRecording) await _recorder?.pause();
+    if (isIdle) return;
+    _isPausedByUser = true;
+    notifyListeners();
+    await _device.pause();
   }
 
-  Future<void> resume() async => _recorder?.resume();
+  Future<void> resume() => _device.resume();
 
-  Future<void> save(String title) async {
-    if (_recorder == null) return;
-    try {
-      await _recorder?.stop();
-    } finally {
-      await _close();
-    }
-    await _recordings.save(title);
+  Future<void> hide() async {
+    if (!isIdle && !await _device.canHide()) await pause();
+  }
+
+  Future<void> mark() async {
+    if (isIdle) return;
+    marks = [...marks, time];
+    notifyListeners();
+    await drafts.keepMarks(marks);
+  }
+
+  Future<Recording?> save(String title) async {
+    if (!_device.isOpen) return null;
+    await _device.stop();
+    return drafts.save(title);
   }
 
   Future<void> cancel() async {
-    try {
-      await _recorder?.cancel();
-    } finally {
-      await _close();
-    }
-  }
-
-  Future<void> _handleStop(RecordStop stop) async {
-    if (stop.reason == RecordStopReason.stop) return;
-    await _close();
-    onEndedBySystem();
-  }
-
-  Future<void> _close() async {
-    final recorder = _recorder;
-    _recorder = null;
-    await recorder?.dispose();
-    _showState(RecordState.stop);
+    await _device.cancel();
+    await drafts.forgetMarks();
   }
 
   void _showState(RecordState state) {
     if (state == _state) return;
     _state = state;
-    if (isRecording) stopWatch.onStartTimer();
+    if (isRecording) {
+      _isPausedByUser = false;
+      stopWatch.onStartTimer();
+    }
     if (isPaused) stopWatch.onStopTimer();
-    if (isIdle) stopWatch.onResetTimer();
+    if (isIdle) {
+      stopWatch.onResetTimer();
+      meter.reset();
+    }
     HapticFeedback.mediumImpact();
     keepScreenOn(this, isNeeded: isRecording);
     notifyListeners();
@@ -93,8 +91,9 @@ class RecorderController with ChangeNotifier {
 
   @override
   void dispose() {
-    _recorder?.dispose();
+    _device.dispose();
     stopWatch.dispose();
+    meter.dispose();
     super.dispose();
   }
 }
