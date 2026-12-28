@@ -49,6 +49,20 @@ class HomeScreenState extends State<HomeScreen> {
     await _controller.start();
   }
 
+  void _clear() {
+    final cleared = _controller.transcript.finished;
+    _controller.show([]);
+    showMessage(
+      context,
+      'The text is cleared.',
+      action: SnackBarAction(
+        label: 'Undo',
+        onPressed: () =>
+            _controller.show([...cleared, ..._controller.transcript.finished]),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -63,7 +77,7 @@ class HomeScreenState extends State<HomeScreen> {
             children: [
               TranscriptHeader(
                 text: transcript.text,
-                onClear: transcript.isEmpty ? null : _controller.clear,
+                onClear: transcript.isEmpty ? null : _clear,
               ),
               if (transcript.isEmpty)
                 const TranscriptText(text: 'Press the mic icon to start'),

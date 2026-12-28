@@ -23,13 +23,9 @@ class ListeningController with ChangeNotifier {
     required this.onFailed,
   });
 
-  Future<void> load() async {
-    await transcript.load();
-    if (!_isDisposed) notifyListeners();
-  }
+  Future<void> load() => transcript.load().then((_) => _show(step));
 
-  bool get isOn =>
-      step == ListeningStep.listening || step == ListeningStep.paused;
+  bool get isOn => step.isOn;
 
   Future<void> start() async {
     if (isOn) return;
@@ -48,7 +44,6 @@ class ListeningController with ChangeNotifier {
         onStep: _show,
         onEnded: () => _fail(session),
       );
-      if (_session != session || !isOn) await microphone.stop();
     } catch (_) {
       if (isOn) _fail(session);
     }
@@ -56,13 +51,16 @@ class ListeningController with ChangeNotifier {
 
   Future<void> stop() async {
     if (!isOn) return;
-    _show(_session == null ? ListeningStep.off : ListeningStep.finishing);
+    final session = _session;
+    _show(session == null ? ListeningStep.off : ListeningStep.finishing);
+    transcript.save().ignore();
     await microphone.stop();
-    _session?.finish();
+    session?.finish();
   }
 
-  void clear() {
+  void show(List<String> paragraphs) {
     transcript.clear();
+    transcript.restore(paragraphs);
     notifyListeners();
   }
 
@@ -80,14 +78,15 @@ class ListeningController with ChangeNotifier {
   void _close(SpeechSession session) {
     if (_session != session) return;
     _session = null;
+    transcript.keepRunning();
     if (isOn) microphone.stop();
     _show(ListeningStep.off);
   }
 
   void _show(ListeningStep next) {
     if (_isDisposed) return;
+    if (next.isOn != isOn) WakelockPlus.toggle(enable: next.isOn).ignore();
     step = next;
-    WakelockPlus.toggle(enable: isOn).ignore();
     notifyListeners();
   }
 

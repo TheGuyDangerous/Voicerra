@@ -32,13 +32,14 @@ void main() {
     await pumpScreen(tester, home.screen);
     await home.tapMic(tester);
     home.engine.finishPiece('Good morning.');
+    home.engine.write('How are');
 
     home.engine.fail('no memory');
     await tester.pump();
     await tester.pump();
 
     expect(find.textContaining('stopped listening'), findsOneWidget);
-    expect(find.text('Good morning.'), findsOneWidget);
+    expect(find.text('Good morning. How are'), findsOneWidget);
     expect(home.microphone.isOpen, isFalse);
   });
 

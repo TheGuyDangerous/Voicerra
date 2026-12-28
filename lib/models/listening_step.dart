@@ -1,1 +1,8 @@
-enum ListeningStep { off, listening, paused, finishing }
+enum ListeningStep {
+  off,
+  listening,
+  paused,
+  finishing;
+
+  bool get isOn => this == listening || this == paused;
+}

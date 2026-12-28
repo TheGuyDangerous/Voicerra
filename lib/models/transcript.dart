@@ -31,6 +31,12 @@ class Transcript {
     running = update.text;
   }
 
+  void keepRunning() {
+    if (running.isEmpty) return;
+    _addText(running);
+    running = '';
+  }
+
   void restore(List<String> paragraphs) => _paragraphs.insertAll(0, paragraphs);
 
   void clear() {

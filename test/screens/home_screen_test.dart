@@ -59,6 +59,11 @@ void main() {
     await tester.tap(find.byTooltip('Clear text'));
     await tester.pump();
     expect(find.text('Press the mic icon to start'), findsOneWidget);
+
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Undo'));
+    await tester.pump();
+    expect(find.text('One. Two.'), findsOneWidget);
   });
 
   testWidgets('releases the microphone when another tab opens', (tester) async {

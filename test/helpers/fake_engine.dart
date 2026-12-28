@@ -6,9 +6,13 @@ import 'package:voicerra/services/speech/speech_engine.dart';
 import 'package:voicerra/services/speech/speech_session.dart';
 
 class FakeEngine extends SpeechEngine {
-  final List<SpeechAction> actions = [];
+  final List<(int, SpeechAction)> sent = [];
   late SpeechSession session;
   Duration total = Duration.zero;
+
+  int _lastId = 0;
+
+  List<SpeechAction> get actions => [for (final (_, action) in sent) action];
 
   FakeEngine() : super(folder: () async => '');
 
@@ -39,9 +43,10 @@ class FakeEngine extends SpeechEngine {
   void end() => session.take(const SpeechReply(1));
 
   SpeechSession _open(SpeechAction action) {
-    actions.add(action);
-    return session = SpeechSession(1, (command) {
-      actions.add(command.action);
+    final id = ++_lastId;
+    sent.add((id, action));
+    return session = SpeechSession(id, (command) {
+      sent.add((command.session, command.action));
       if (command.action == SpeechAction.cancel) end();
     });
   }

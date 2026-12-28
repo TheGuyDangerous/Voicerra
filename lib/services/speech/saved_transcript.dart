@@ -13,17 +13,24 @@ class SavedTranscript extends Transcript {
   @override
   void add(SpeechUpdate update) {
     super.add(update);
-    if (update.pieces.isNotEmpty) _save();
+    if (update.pieces.isNotEmpty) save();
   }
 
   @override
   void clear() {
     super.clear();
-    _save();
+    save();
   }
 
-  Future<void> _save() async {
+  @override
+  void keepRunning() {
+    if (running.isEmpty) return;
+    super.keepRunning();
+    save();
+  }
+
+  Future<void> save() async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setStringList(_key, finished);
+    await prefs.setStringList(_key, paragraphs);
   }
 }

@@ -14,13 +14,14 @@ class Microphone {
   );
 
   AudioRecorder? _recorder;
+  Future<void> _closing = Future.value();
 
   Future<void> start({
     required ValueChanged<Uint8List> onAudio,
     required ValueChanged<ListeningStep> onStep,
     required VoidCallback onEnded,
   }) async {
-    await stop();
+    final closing = stop();
     final recorder = AudioRecorder();
     _recorder = recorder;
     recorder.onStateChanged().listen((state) {
@@ -34,13 +35,25 @@ class Microphone {
     recorder.onStopped().listen((stop) {
       if (_recorder == recorder) onEnded();
     });
+    await closing;
+    if (_recorder != recorder) return;
     final audio = await recorder.startStream(_config);
     audio.listen(onAudio, onError: (_) => onEnded());
   }
 
-  Future<void> stop() async {
+  Future<void> stop() {
     final recorder = _recorder;
     _recorder = null;
-    await recorder?.dispose();
+    if (recorder != null) _closing = _close(recorder);
+    return _closing;
+  }
+
+  Future<void> _close(AudioRecorder recorder) async {
+    try {
+      await recorder.stop();
+    } catch (_) {
+    } finally {
+      await recorder.dispose().catchError((_) {});
+    }
   }
 }
