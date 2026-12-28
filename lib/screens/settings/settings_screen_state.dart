@@ -5,10 +5,10 @@ import 'package:voicerra/screens/settings/settings_screen.dart';
 import 'package:voicerra/utils/messages.dart';
 import 'package:voicerra/widgets/common/header_button.dart';
 import 'package:voicerra/widgets/common/page_header.dart';
-import 'package:voicerra/widgets/settings/cloud_key_tile.dart';
 import 'package:voicerra/widgets/settings/contributors_section.dart';
 import 'package:voicerra/widgets/settings/links_section.dart';
 import 'package:voicerra/widgets/settings/settings_tile.dart';
+import 'package:voicerra/widgets/settings/speech_section.dart';
 
 class SettingsScreenState extends State<SettingsScreen> {
   String _version = '';
@@ -45,7 +45,7 @@ class SettingsScreenState extends State<SettingsScreen> {
               title: 'App Version',
               subtitle: _version,
             ),
-            const CloudKeyTile(),
+            const SpeechSection(),
             const ContributorsSection(),
             const LinksSection(),
           ],

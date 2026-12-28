@@ -28,9 +28,8 @@ An all-in-one Open-Source Notes App that deals with your problems, so you don't 
  - A Fully functional stand-alone notes app.
  - A Fully feature-rich Audio recorder.
  - store audio in highest quality in wav format.
- - An Offline transcriber.
- - An Online transcriber for longer durations. WAV files are sent to Google in parts of up to 55 seconds.
- - Option to transcribe files by importing them.
+ - Turns speech into text on the phone. It listens until you stop it and needs no internet and no key.
+ - Writes the text of your recordings and of WAV files too.
  - A full fledged Translator app in itself.
  - Made for students with low multitasking skills who want to make notes quickly while focusing on the teaching itself.
  - Made of foreign students to better translate in different countries.
@@ -68,11 +67,17 @@ flutter pub get
 flutter run
 ```
 
-Voicerra needs Flutter 3.50 or newer. Nonstop mode uses [Deepgram](https://deepgram.com); pass your own key to turn it on:
+Voicerra needs Flutter 3.50 or newer.
 
-```
-flutter run --dart-define=DEEPGRAM_API_KEY=your-key
-```
+### Speech model
+
+The app downloads its speech model (about 650 MB) once, when you first need it. After that speech becomes text on the phone and no audio leaves it.
+
+- [Nemotron 3.5 ASR Streaming](https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b) by NVIDIA, OpenMDW-1.1. It writes 28 languages, such as English, Hindi, Chinese, Vietnamese and Spanish.
+- [Silero VAD](https://github.com/snakers4/silero-vad), MIT, finds the pauses.
+- [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx), Apache-2.0, runs both with ONNX Runtime, MIT.
+
+To try the engine on a Mac without a phone, see `tool/speech_check.dart`.
 
 The app icons for Android and iOS are generated from `assets/images/icon.png` with `python3 tool/generate_icons.py`.
 
@@ -90,15 +95,10 @@ The app icons for Android and iOS are generated from `assets/images/icon.png` wi
 
 # Requirements
 - Android Version : sdk 29 and above
-- Connectivity : Active internet connection/offline features work too
+- Connectivity : Internet for the first download of the speech model and for the translator
 - Device permission :
                       1. Microphone🎙
                       2. Bluetooth
-
-## Update
-
-I have disabled the google cloud speech to text api json file, due to people reuploading and misusing the project without prior permission.
-will restart it later down the line
 
 Logic
 ---

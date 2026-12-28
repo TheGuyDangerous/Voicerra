@@ -1,16 +1,17 @@
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:voicerra/screens/cloud_key/cloud_key_screen.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:voicerra/screens/settings/settings_screen.dart';
-import 'package:voicerra/services/cloud_key_service.dart';
+import 'package:voicerra/services/speech/speech_settings.dart';
 
 import '../helpers/app_driver.dart';
-import '../helpers/cloud_key_json.dart';
+import '../helpers/fake_downloads.dart';
 
 void main() {
   setUp(() {
-    FlutterSecureStorage.setMockInitialValues({});
+    mockSupportFolder();
+    SharedPreferences.setMockInitialValues({});
     PackageInfo.setMockInitialValues(
       appName: 'Voicerra',
       packageName: 'com.voicerra',
@@ -20,21 +21,30 @@ void main() {
     );
   });
 
-  testWidgets('shows the version and offers to add a key', (tester) async {
+  testWidgets('shows the version and the state of the model', (tester) async {
     await pumpScreen(tester, const SettingsScreen());
+    await pumpFiles(tester);
 
     expect(find.text('5.0.0'), findsOneWidget);
-    expect(find.text('Add a Google Cloud key to turn it on'), findsOneWidget);
+    expect(find.text('Not on this phone yet'), findsOneWidget);
   });
 
-  testWidgets('a configured key opens its page', (tester) async {
-    await const CloudKeyService().save(cloudKeyJson());
+  testWidgets('keeps the chosen language', (tester) async {
     await pumpScreen(tester, const SettingsScreen());
+    await pumpFiles(tester);
 
-    await tester.tap(find.text('Google Cloud key configured'));
+    await tester.tap(find.text('Find it automatically'));
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('Hindi'),
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.tap(find.text('Hindi'));
+    await tester.pumpAndSettle();
+    await pumpFiles(tester);
 
-    expect(find.byType(CloudKeyScreen), findsOneWidget);
-    expect(find.text('Key configured'), findsOneWidget);
+    expect(find.text('Hindi'), findsOneWidget);
+    expect(await const SpeechSettings().loadLanguage(), 'hi-IN');
   });
 }

@@ -1,6 +1,4 @@
-import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:voicerra/screens/nonstop/nonstop_screen.dart';
 import 'package:voicerra/screens/settings/settings_screen.dart';
 import 'package:voicerra/screens/translate/translate_screen.dart';
 import 'package:voicerra/widgets/home/shortcut_card.dart';
@@ -17,11 +15,6 @@ class ShortcutList extends StatelessWidget {
       child: Row(
         spacing: 15,
         children: [
-          ShortcutCard(
-            title: 'Nonstop Mode',
-            icon: Iconsax.microphone_copy,
-            page: NonstopScreen(),
-          ),
           ShortcutCard(
             title: 'Translate',
             icon: Icons.translate,

@@ -1,53 +1,81 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:voicerra/screens/home/home_screen.dart';
-import 'package:voicerra/widgets/common/listening_wave.dart';
+import 'package:voicerra/models/speech_command.dart';
 
 import '../helpers/app_driver.dart';
-import '../helpers/fake_speech.dart';
+import '../helpers/home_driver.dart';
 
 void main() {
-  testWidgets('releases the microphone when another tab opens', (tester) async {
-    final calls = mockSpeech(isAllowed: true);
-    Widget tabs(int index) =>
-        IndexedStack(index: index, children: const [HomeScreen(), Scaffold()]);
-    await pumpScreen(tester, tabs(0));
-    await startListening(tester);
-    expect(find.byType(ListeningWave), findsOneWidget);
+  testWidgets('listens until it is tapped again', (tester) async {
+    final home = HomeDriver();
+    await pumpScreen(tester, home.screen);
+    await home.tapMic(tester);
+    home.microphone.onAudio(Uint8List(2));
+    home.engine.finishPiece('Good morning.');
+    await tester.pump(const Duration(minutes: 30));
+    home.engine.write('And now');
+    await tester.pump();
 
-    await pumpScreen(tester, tabs(1));
-    await pumpScreen(tester, tabs(0));
+    expect(find.text('Good morning.'), findsOneWidget);
+    expect(find.text('And now'), findsNWidgets(2));
+    expect(home.microphone.isOpen, isTrue);
 
-    expect(calls.map((call) => call.method), contains('stop'));
-    expect(find.byType(ListeningWave), findsNothing);
-    await tester.pumpWidget(const SizedBox());
-    await tester.pump(const Duration(seconds: 5));
+    await tester.tap(find.byTooltip('Stop listening'));
+    await tester.pump();
+    expect(home.microphone.isOpen, isFalse);
+    expect(find.text('Writing the last words'), findsOneWidget);
+    home.engine.finishPiece('And now the end.');
+    home.engine.end();
+    await tester.pump();
+    await tester.pump();
+
+    expect(find.text('Good morning. And now the end.'), findsOneWidget);
+    expect(home.engine.actions, [
+      SpeechAction.listen,
+      SpeechAction.hear,
+      SpeechAction.finish,
+    ]);
   });
 
-  testWidgets('releases the microphone when another page opens', (
-    tester,
-  ) async {
-    final calls = mockSpeech(isAllowed: true);
-    await pumpScreen(tester, const HomeScreen());
-    await startListening(tester);
+  testWidgets('goes on below the text that is there', (tester) async {
+    final home = HomeDriver();
+    await pumpScreen(tester, home.screen);
+    for (final text in ['One.', 'Two.']) {
+      await home.tapMic(tester);
+      home.engine.finishPiece(text);
+      await tester.tap(find.byTooltip('Stop listening'));
+      home.engine.end();
+      await tester.pump();
+      await tester.pump();
+    }
+    expect(find.text('One. Two.'), findsOneWidget);
 
-    await tester.tap(find.text('Nonstop Mode'));
+    await tester.tap(find.byTooltip('Clear text'));
     await tester.pump();
-    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('Press the mic icon to start'), findsOneWidget);
+  });
 
-    expect(calls.map((call) => call.method), contains('stop'));
-    await tester.pumpWidget(const SizedBox());
-    await tester.pump(const Duration(seconds: 5));
+  testWidgets('releases the microphone when another tab opens', (tester) async {
+    final home = HomeDriver();
+    Widget tabs(int index) =>
+        IndexedStack(index: index, children: [home.screen, const Scaffold()]);
+    await pumpScreen(tester, tabs(0));
+    await home.tapMic(tester);
+    expect(home.microphone.isOpen, isTrue);
+
+    await pumpScreen(tester, tabs(1));
+
+    expect(home.microphone.isOpen, isFalse);
   });
 
   testWidgets('releases the microphone in the background', (tester) async {
-    final calls = mockSpeech(isAllowed: true);
-    await pumpScreen(tester, const HomeScreen());
-    await startListening(tester);
+    final home = HomeDriver();
+    await pumpScreen(tester, home.screen);
+    await home.tapMic(tester);
 
     sendToBackground(tester);
 
-    expect(calls.map((call) => call.method), contains('stop'));
-    await tester.pump(const Duration(seconds: 5));
+    expect(home.microphone.isOpen, isFalse);
   });
 }

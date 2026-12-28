@@ -1,0 +1,74 @@
+import 'dart:async';
+import 'dart:io';
+
+import 'package:flutter/foundation.dart';
+import 'package:voicerra/models/speech_update.dart';
+import 'package:voicerra/models/transcript.dart';
+import 'package:voicerra/services/speech/speech_engine.dart';
+import 'package:voicerra/services/speech/speech_session.dart';
+import 'package:voicerra/services/speech/speech_settings.dart';
+import 'package:voicerra/utils/speech_error.dart';
+import 'package:wakelock_plus/wakelock_plus.dart';
+
+class FileTranscriber with ChangeNotifier {
+  final SpeechEngine engine;
+  final Transcript _transcript = Transcript();
+  SpeechSession? _session;
+  String _message = 'Select any audio from Storage';
+  double? progress;
+
+  FileTranscriber(this.engine);
+
+  String get text => paragraphs.join('\n\n');
+  List<String> get paragraphs => [
+    ..._transcript.paragraphs,
+    if (_message.isNotEmpty) _message,
+  ];
+
+  Future<void> start(File recording) async {
+    if (progress != null) return;
+    _transcript.clear();
+    _message = '';
+    _showProgress(0);
+    final language = await const SpeechSettings().loadLanguage();
+    final session = engine.transcribe(recording.path, language: language);
+    _session = session;
+    try {
+      await for (final update in session.updates) {
+        _add(update, session.total);
+      }
+      if (paragraphs.isEmpty) _message = 'No speech was found in that file.';
+    } catch (error) {
+      _message = speechError(error);
+    }
+    if (_session != session) return;
+    _session = null;
+    _showProgress(null);
+  }
+
+  void stop() {
+    _message = 'Stopped before the end.';
+    _session?.cancel();
+  }
+
+  void _add(SpeechUpdate update, Duration total) {
+    if (_session == null) return;
+    _transcript.add(update);
+    final length = total.inMilliseconds;
+    _showProgress(length == 0 ? 0 : update.position.inMilliseconds / length);
+  }
+
+  void _showProgress(double? next) {
+    progress = next;
+    WakelockPlus.toggle(enable: next != null).ignore();
+    notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _session?.cancel();
+    _session = null;
+    WakelockPlus.disable().ignore();
+    super.dispose();
+  }
+}

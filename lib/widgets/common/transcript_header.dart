@@ -4,8 +4,9 @@ import 'package:voicerra/utils/clipboard.dart';
 
 class TranscriptHeader extends StatelessWidget {
   final String text;
+  final VoidCallback? onClear;
 
-  const TranscriptHeader({super.key, required this.text});
+  const TranscriptHeader({super.key, required this.text, this.onClear});
 
   @override
   Widget build(BuildContext context) {
@@ -23,6 +24,12 @@ class TranscriptHeader extends StatelessWidget {
               style: theme.textTheme.titleLarge,
             ),
           ),
+          if (onClear != null)
+            IconButton(
+              onPressed: onClear,
+              tooltip: 'Clear text',
+              icon: const Icon(Iconsax.trash_copy, size: 20),
+            ),
           IconButton.filled(
             onPressed: () => copyToClipboard(text),
             tooltip: 'Copy text',

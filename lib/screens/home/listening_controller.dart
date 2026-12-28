@@ -1,0 +1,98 @@
+import 'package:flutter/foundation.dart';
+import 'package:voicerra/models/listening_step.dart';
+import 'package:voicerra/models/speech_update.dart';
+import 'package:voicerra/models/transcript.dart';
+import 'package:voicerra/services/speech/microphone.dart';
+import 'package:voicerra/services/speech/speech_engine.dart';
+import 'package:voicerra/services/speech/speech_session.dart';
+import 'package:voicerra/services/speech/speech_settings.dart';
+import 'package:wakelock_plus/wakelock_plus.dart';
+
+class ListeningController with ChangeNotifier {
+  final SpeechEngine engine;
+  final Microphone microphone;
+  final VoidCallback onFailed;
+  final Transcript transcript = Transcript();
+  ListeningStep step = ListeningStep.off;
+  SpeechSession? _session;
+  bool _isDisposed = false;
+
+  ListeningController({
+    required this.engine,
+    required this.microphone,
+    required this.onFailed,
+  });
+
+  bool get isOn =>
+      step == ListeningStep.listening || step == ListeningStep.paused;
+
+  Future<void> start() async {
+    if (isOn) return;
+    _show(ListeningStep.listening);
+    final language = await const SpeechSettings().loadLanguage();
+    if (!isOn) return;
+    final session = engine.listen(language: language);
+    _session = session;
+    session.updates.listen(
+      _add,
+      onError: (_) => _fail(session),
+      onDone: () => _close(session),
+    );
+    try {
+      await microphone.start(
+        onAudio: session.hear,
+        onPaused: (isPaused) =>
+            _show(isPaused ? ListeningStep.paused : ListeningStep.listening),
+        onEnded: () => _fail(session),
+      );
+      if (_session != session || !isOn) await microphone.stop();
+    } catch (_) {
+      if (isOn) _fail(session);
+    }
+  }
+
+  Future<void> stop() async {
+    if (!isOn) return;
+    _show(_session == null ? ListeningStep.off : ListeningStep.finishing);
+    await microphone.stop();
+    _session?.finish();
+  }
+
+  void clear() {
+    transcript.clear();
+    notifyListeners();
+  }
+
+  void _add(SpeechUpdate update) {
+    if (_isDisposed) return;
+    transcript.add(update);
+    notifyListeners();
+  }
+
+  void _fail(SpeechSession session) {
+    if (_session != session || _isDisposed) return;
+    stop();
+    onFailed();
+  }
+
+  void _close(SpeechSession session) {
+    if (_session != session) return;
+    _session = null;
+    if (isOn) microphone.stop();
+    _show(ListeningStep.off);
+  }
+
+  void _show(ListeningStep next) {
+    if (_isDisposed) return;
+    step = next;
+    WakelockPlus.toggle(enable: isOn).ignore();
+    notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    stop();
+    _isDisposed = true;
+    super.dispose();
+  }
+}

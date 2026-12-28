@@ -1,4 +1,3 @@
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sqflite/sqflite.dart';
@@ -9,7 +8,6 @@ import '../helpers/app_driver.dart';
 
 void main() {
   setUp(() {
-    FlutterSecureStorage.setMockInitialValues({});
     databaseFactory = databaseFactorySqflitePlugin;
     mockChannel('com.tekartik.sqflite', (call) {
       return switch (call.method) {
@@ -34,7 +32,7 @@ void main() {
     expect(find.text('Press the mic icon to start'), findsOneWidget);
     await tester.tap(find.bySemanticsLabel('Transcribe'));
     await tester.pumpAndSettle();
-    expect(find.text('Online transcription is off'), findsOneWidget);
+    expect(find.text('Pick an audio file'), findsOneWidget);
     await tester.tap(find.bySemanticsLabel('Recorder'));
     await tester.pumpAndSettle();
     expect(find.text('High Quality'), findsOneWidget);
