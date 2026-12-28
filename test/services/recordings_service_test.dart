@@ -53,7 +53,7 @@ void main() {
     final draft = await service.draft();
     draft.writeAsBytesSync(List.filled(44, 0) + List.filled(96000, 7));
 
-    expect(await service.recoverDraft(), isTrue);
+    expect(await service.recoverDraft(), isNotNull);
 
     final header = await readHeader((await service.list()).single);
     expect(header.audioLength, 96000);
@@ -62,12 +62,12 @@ void main() {
   });
 
   test('there is nothing to recover without audio', () async {
-    expect(await service.recoverDraft(), isFalse);
+    expect(await service.recoverDraft(), isNull);
 
     final draft = await service.draft();
     draft.writeAsBytesSync(List.filled(44, 0));
 
-    expect(await service.recoverDraft(), isFalse);
+    expect(await service.recoverDraft(), isNull);
     expect(await service.list(), isEmpty);
   });
 }

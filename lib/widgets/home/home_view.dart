@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/screens/home/listening_controller.dart';
+import 'package:voicerra/screens/recorder/recording_texts.dart';
 import 'package:voicerra/screens/texts/all_texts_screen.dart';
 import 'package:voicerra/screens/texts/file_controller.dart';
 import 'package:voicerra/screens/texts/text_screen.dart';
@@ -26,6 +27,14 @@ class HomeView extends StatelessWidget {
     required this.onListen,
     required this.onOpenFile,
   });
+
+  Listenable get _changes => Listenable.merge([
+    controller,
+    controller.library,
+    files,
+    SpeechSettings.instance,
+    RecordingTexts.instance,
+  ]);
 
   Future<void> _chooseLanguage(BuildContext context) async {
     final isChanged = await chooseSpokenLanguage(context);
@@ -55,11 +64,13 @@ class HomeView extends StatelessWidget {
     );
 
     return ListenableBuilder(
-      listenable: Listenable.merge([controller, settings, library, files]),
+      listenable: _changes,
       builder: (context, _) {
-        final job = files.isBusy ? files.job : null;
+        final recorded = RecordingTexts.instance.job;
+        final job = files.isBusy ? files.job : recorded;
+        final hidden = {job?.writer.id, recorded?.writer.id};
         final texts = library.texts
-            .where((text) => text.id != job?.writer.id)
+            .where((text) => !hidden.contains(text.id))
             .toList();
         return ByLook(
           calm: CalmHome(

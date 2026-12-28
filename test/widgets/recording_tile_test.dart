@@ -2,25 +2,30 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:voicerra/models/recording.dart';
+import 'package:voicerra/models/recording_details.dart';
 import 'package:voicerra/screens/recorder/player_controller.dart';
 import 'package:voicerra/widgets/recorder/recording_tile.dart';
 
 import '../helpers/app_driver.dart';
 import '../helpers/fake_player.dart';
+import '../helpers/fake_recordings.dart';
 
 void main() {
-  late int changes;
-
   Future<void> pumpDeletedRecording(WidgetTester tester) {
-    changes = 0;
     return pumpScreen(
       tester,
       Scaffold(
         body: RecordingTile(
-          recording: File('/gone/Lecture.wav'),
+          recording: Recording(
+            file: File('/gone/Lecture.wav'),
+            details: const RecordingDetails(name: 'Lecture.wav'),
+            recordedAt: DateTime(2026),
+            bytes: 10,
+          ),
+          texts: RecordingsDriver().texts,
           player: PlayerController(),
           canPlay: true,
-          onChanged: () => changes++,
         ),
       ),
     );
@@ -59,7 +64,6 @@ void main() {
     await choose(tester, 'Delete', 'Yes');
 
     expect(find.text('The recording could not be deleted.'), findsOneWidget);
-    expect(changes, 1);
   });
 
   testWidgets('says that it cannot be renamed', (tester) async {
@@ -68,6 +72,5 @@ void main() {
     await choose(tester, 'Rename', 'Save');
 
     expect(find.text('The recording could not be renamed.'), findsOneWidget);
-    expect(changes, 1);
   });
 }

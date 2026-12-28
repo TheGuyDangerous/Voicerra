@@ -1,19 +1,26 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:voicerra/screens/recorder/recorder_controller.dart';
+import 'package:voicerra/services/recordings/recording_drafts.dart';
 
 import '../helpers/fake_recorder.dart';
+import '../helpers/fake_recordings.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late FakeRecorder recorder;
   late RecorderController controller;
+  late RecordingsDriver recordings;
   late int endings;
 
   setUp(() {
     recorder = FakeRecorder();
     endings = 0;
-    controller = RecorderController(onEndedBySystem: () => endings++);
+    recordings = RecordingsDriver();
+    controller = RecorderController(
+      drafts: RecordingDrafts(recordings.library),
+      onEndedBySystem: () => endings++,
+    );
     addTearDown(() {
       controller.dispose();
       return pumpEventQueue();
@@ -49,7 +56,7 @@ void main() {
 
     expect(controller.isIdle, isTrue);
     expect(recorder.draft.existsSync(), isFalse);
-    expect(await controller.recoverDraft(), isFalse);
+    expect(await controller.recoverDraft(), isNull);
   });
 
   test('records again after the system ended a recording', () async {
@@ -68,7 +75,7 @@ void main() {
   test('a running recording is not taken for a lost one', () async {
     await start();
 
-    expect(await controller.recoverDraft(), isFalse);
+    expect(await controller.recoverDraft(), isNull);
     expect(recorder.draft.existsSync(), isTrue);
   });
 

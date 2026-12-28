@@ -9,4 +9,9 @@ class MainActivity : FlutterActivity() {
         DeviceChannel.register(flutterEngine, this)
         deleteSharedPreferences("FlutterSecureStorage")
     }
+
+    override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
+        RecordingService.stop(this)
+        super.cleanUpFlutterEngine(flutterEngine)
+    }
 }

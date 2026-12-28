@@ -1,45 +1,43 @@
-import 'dart:io';
-
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/screens/recorder/player_controller.dart';
 import 'package:voicerra/screens/recorder/recorder_controller.dart';
+import 'package:voicerra/screens/recorder/recording_texts.dart';
 import 'package:voicerra/widgets/common/section_title.dart';
 import 'package:voicerra/widgets/recorder/recording_tile.dart';
 
 class RecordingList extends StatelessWidget {
-  final List<File> recordings;
+  final RecordingTexts texts;
   final PlayerController player;
   final RecorderController recorder;
-  final VoidCallback onChanged;
 
   const RecordingList({
     super.key,
-    required this.recordings,
+    required this.texts,
     required this.player,
     required this.recorder,
-    required this.onChanged,
   });
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final library = texts.library;
 
     return ListenableBuilder(
-      listenable: Listenable.merge([player, recorder]),
+      listenable: Listenable.merge([player, recorder, library, texts]),
       builder: (context, _) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const SizedBox(height: 16),
           const SectionTitle(text: 'Recordings'),
-          if (recordings.isEmpty)
+          if (library.recordings.isEmpty)
             Text('No recordings', style: theme.textTheme.titleSmall),
-          for (final recording in recordings)
+          for (final recording in library.recordings)
             RecordingTile(
-              key: ValueKey(recording.path),
+              key: ValueKey(recording.name),
               recording: recording,
+              texts: texts,
               player: player,
               canPlay: recorder.isIdle,
-              onChanged: onChanged,
             ),
         ],
       ),

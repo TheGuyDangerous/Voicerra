@@ -3,11 +3,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/screens/recorder/recorder_screen.dart';
 
 import '../helpers/app_driver.dart';
+import '../helpers/fake_recordings.dart';
 
 void main() {
   testWidgets('says that the microphone is denied', (tester) async {
     mockChannel('flutter.baseflow.com/permissions/methods', (_) => {7: 0});
-    await pumpScreen(tester, const RecorderScreen());
+    await pumpScreen(tester, RecorderScreen(texts: RecordingsDriver().texts));
 
     await tester.tap(find.byTooltip('Record'));
     await tester.pumpAndSettle();
@@ -20,7 +21,7 @@ void main() {
     tester.view.viewInsets = const FakeViewPadding(bottom: 336);
     await pumpScreen(
       tester,
-      const RecorderScreen(),
+      RecorderScreen(texts: RecordingsDriver().texts),
       size: const Size(375, 667),
     );
 
@@ -31,7 +32,11 @@ void main() {
 
   testWidgets('the record button can be reached in landscape', (tester) async {
     const spaceAboveTheTabs = Size(667, 285);
-    await pumpScreen(tester, const RecorderScreen(), size: spaceAboveTheTabs);
+    await pumpScreen(
+      tester,
+      RecorderScreen(texts: RecordingsDriver().texts),
+      size: spaceAboveTheTabs,
+    );
     expect(tester.takeException(), isNull);
 
     await tester.ensureVisible(find.byTooltip('Record'));

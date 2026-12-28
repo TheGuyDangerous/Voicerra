@@ -13,6 +13,15 @@ object DeviceChannel {
                 when (call.method) {
                     "freeBytes" -> result.success(app.filesDir.usableSpace)
                     "hasTransferJobs" -> result.success(hasTransferJobs(app))
+                    "startRecordingService" -> {
+                        RecordingService.start(app)
+                        result.success(null)
+                    }
+                    "stopRecordingService" -> {
+                        RecordingService.stop(app)
+                        result.success(null)
+                    }
+                    "isRecordingServiceOn" -> result.success(RecordingService.isOn)
                     "encodeM4a" -> AudioExport.encode(call, result)
                     else -> result.notImplemented()
                 }

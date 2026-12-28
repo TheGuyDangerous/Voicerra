@@ -3,10 +3,14 @@ import 'package:voicerra/screens/recorder/recorder_screen.dart';
 
 import '../helpers/app_driver.dart';
 import '../helpers/fake_recorder.dart';
+import '../helpers/fake_recordings.dart';
 
 void main() {
   Future<void> startRecording(WidgetTester tester) async {
-    await pumpScreen(tester, const RecorderScreen());
+    await pumpScreen(
+      tester,
+      RecorderScreen(texts: RecordingsDriver(hasModel: false).texts),
+    );
     await pumpFiles(tester);
     await tester.tap(find.byTooltip('Record'));
     await pumpFiles(tester);
@@ -17,7 +21,10 @@ void main() {
     final recorder = FakeRecorder();
     recorder.draft.writeAsBytesSync(List.filled(500, 0));
 
-    await pumpScreen(tester, const RecorderScreen());
+    await pumpScreen(
+      tester,
+      RecorderScreen(texts: RecordingsDriver(hasModel: false).texts),
+    );
     await pumpFiles(tester);
 
     expect(find.textContaining('An unsaved recording is back'), findsOneWidget);

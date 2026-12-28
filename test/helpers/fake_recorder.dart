@@ -4,12 +4,14 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'app_driver.dart';
+import 'wav_bytes.dart';
 
 class FakeRecorder {
   final Directory folder = Directory.systemTemp.createTempSync('voicerra');
   final Set<String> failing = {};
   late final List<MethodCall> _calls;
   MockStreamHandlerEventSink? _events;
+  bool isRunning = false;
 
   FakeRecorder() {
     addTearDown(() => folder.deleteSync(recursive: true));
@@ -22,6 +24,8 @@ class FakeRecorder {
   File get draft => File('${folder.path}/draft.wav');
   Directory get saved => Directory('${folder.path}/audios');
   Iterable<String> get calls => _calls.map((call) => call.method);
+
+  void pauseBySystem() => _events?.success(0);
 
   void endBySystem() {
     _events?.success({'state': 2, 'reason': 'error', 'path': draft.path});
@@ -43,9 +47,12 @@ class FakeRecorder {
         draft.deleteSync();
         _events?.success({'state': 2, 'reason': 'stop'});
       case 'stop':
+        draft.writeAsBytesSync(wavBytes(100));
         _events?.success({'state': 2, 'reason': 'stop', 'path': draft.path});
       case 'isRecording':
-        return false;
+        return isRunning;
+      case 'getAmplitude':
+        return {'current': -20.0, 'max': -10.0};
     }
     return null;
   }
