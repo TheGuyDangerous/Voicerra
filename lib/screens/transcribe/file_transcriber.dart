@@ -16,9 +16,11 @@ class FileTranscriber with ChangeNotifier {
   SpeechSession? _session;
   String _message = 'Pick a WAV file and read its words here.';
   double? progress;
+  bool isStopped = false;
 
   FileTranscriber(this.engine);
 
+  String get words => _transcript.text;
   String get text => paragraphs.join('\n\n');
   List<String> get paragraphs => [
     ..._transcript.paragraphs,
@@ -28,6 +30,7 @@ class FileTranscriber with ChangeNotifier {
   Future<void> start(File recording) async {
     if (progress != null) return;
     _transcript.clear();
+    isStopped = false;
     _message = '';
     _showProgress(0);
     final language = await SpeechSettings.instance.load();
@@ -47,6 +50,7 @@ class FileTranscriber with ChangeNotifier {
   }
 
   void stop() {
+    isStopped = true;
     _message = 'Stopped before the end.';
     _session?.cancel();
   }

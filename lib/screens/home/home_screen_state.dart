@@ -7,6 +7,7 @@ import 'package:voicerra/screens/translate/translate_screen.dart';
 import 'package:voicerra/services/speech/microphone.dart';
 import 'package:voicerra/services/speech/phone_speech.dart';
 import 'package:voicerra/services/speech/speech_settings.dart';
+import 'package:voicerra/utils/app_hidden.dart';
 import 'package:voicerra/utils/messages.dart';
 import 'package:voicerra/utils/permissions.dart';
 import 'package:voicerra/widgets/home/home_view.dart';
@@ -47,12 +48,6 @@ class HomeScreenState extends State<HomeScreen> {
     super.dispose();
   }
 
-  bool get _isHidden {
-    final state = WidgetsBinding.instance.lifecycleState;
-    return state == AppLifecycleState.hidden ||
-        state == AppLifecycleState.paused;
-  }
-
   void _followText() {
     if (_controller.isOn) _scroll.follow();
   }
@@ -60,8 +55,8 @@ class HomeScreenState extends State<HomeScreen> {
   Future<void> _toggleListening() async {
     if (_controller.isOn) return _controller.stop();
     if (!await askForSpeechModel(context, widget.downloads)) return;
-    if (!mounted || _isHidden) return;
-    if (!await askForMicrophone(context) || !mounted || _isHidden) return;
+    if (!mounted || isAppHidden) return;
+    if (!await askForMicrophone(context) || !mounted || isAppHidden) return;
     _scroll.follow(fromAnywhere: true);
     await _controller.start();
   }

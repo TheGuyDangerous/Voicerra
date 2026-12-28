@@ -3,8 +3,14 @@ import 'package:material_ui/material_ui.dart';
 class SectionTitle extends StatelessWidget {
   final String text;
   final String? detail;
+  final VoidCallback? onDetail;
 
-  const SectionTitle({super.key, required this.text, this.detail});
+  const SectionTitle({
+    super.key,
+    required this.text,
+    this.detail,
+    this.onDetail,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -15,7 +21,18 @@ class SectionTitle extends StatelessWidget {
       child: Row(
         children: [
           Expanded(child: Text(text, style: theme.textTheme.headlineSmall)),
-          if (detail != null) Text(detail!, style: theme.textTheme.bodySmall),
+          if (onDetail != null)
+            TextButton(
+              onPressed: onDetail,
+              child: Text(
+                detail!,
+                style: theme.textTheme.titleSmall?.copyWith(
+                  color: theme.colorScheme.primary,
+                ),
+              ),
+            )
+          else if (detail != null)
+            Text(detail!, style: theme.textTheme.bodySmall),
         ],
       ),
     );

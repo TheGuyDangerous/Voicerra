@@ -7,16 +7,12 @@ import 'package:voicerra/services/speech/speech_audio.dart';
 import 'package:voicerra/utils/level_meter.dart';
 
 class Microphone {
-  static const RecordConfig _config = RecordConfig(
-    encoder: AudioEncoder.pcm16bits,
-    sampleRate: speechRate,
-    numChannels: 1,
-    audioInterruption: AudioInterruptionMode.pauseResume,
-  );
-
-  final LevelMeter meter = LevelMeter();
+  final int rate;
+  late final LevelMeter meter = LevelMeter(rate: rate);
   AudioRecorder? _recorder;
   Future<void> _closing = Future.value();
+
+  Microphone({this.rate = speechRate});
 
   Future<void> start({
     required ValueChanged<Uint8List> onAudio,
@@ -39,7 +35,14 @@ class Microphone {
     });
     await closing;
     if (_recorder != recorder) return;
-    final audio = await recorder.startStream(_config);
+    final audio = await recorder.startStream(
+      RecordConfig(
+        encoder: AudioEncoder.pcm16bits,
+        sampleRate: rate,
+        numChannels: 1,
+        audioInterruption: AudioInterruptionMode.pauseResume,
+      ),
+    );
     audio.listen((bytes) {
       if (_recorder == recorder) meter.hear(bytes);
       onAudio(bytes);

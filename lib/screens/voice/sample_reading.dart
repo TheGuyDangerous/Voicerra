@@ -36,6 +36,11 @@ class SampleReading {
     said = SaidWords.of(sentence, _heard.text);
   }
 
+  int get lettersRead {
+    final words = RegExp(r'\S+').allMatches(sentence).take(said.reached);
+    return words.isEmpty ? 0 : words.last.end;
+  }
+
   Sound get sample {
     final samples = quality.withoutSilence(samplesOf(_audio.toBytes()));
     return Sound(evenLoudness(samples), rate);

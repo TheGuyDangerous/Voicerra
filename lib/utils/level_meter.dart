@@ -8,11 +8,12 @@ class LevelMeter extends ValueNotifier<List<double>> {
   static const double _quietest = -55;
   static const double _loudest = -15;
 
+  final int rate;
   int _heard = 0;
 
-  LevelMeter() : super(List.filled(_count, 0));
+  LevelMeter({this.rate = speechRate}) : super(List.filled(_count, 0));
 
-  Duration get time => speechTime(_heard);
+  Duration get time => Duration(milliseconds: _heard * 1000 ~/ rate);
 
   void hear(Uint8List pcm) {
     final samples = samplesOf(pcm);

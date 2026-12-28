@@ -1,3 +1,4 @@
+import 'package:voicerra/models/audio_format.dart';
 import 'package:voicerra/models/read_piece.dart';
 
 class MadeAudio {
@@ -7,6 +8,7 @@ class MadeAudio {
   final String voiceId;
   final String voiceName;
   final DateTime madeAt;
+  final int bytes;
   final List<ReadPiece> pieces;
 
   const MadeAudio({
@@ -16,10 +18,14 @@ class MadeAudio {
     required this.voiceId,
     required this.voiceName,
     required this.madeAt,
+    required this.bytes,
     required this.pieces,
   });
 
   Duration get length => pieces.last.time;
+
+  int sizeAs(AudioFormat format) =>
+      format.sizeOf(length: length, wavBytes: bytes);
 
   int lettersReadAt(Duration position) {
     ReadPiece last = const ReadPiece(0, Duration.zero);
@@ -44,6 +50,7 @@ class MadeAudio {
       voiceId: json['voiceId'] as String,
       voiceName: json['voiceName'] as String,
       madeAt: DateTime.parse(json['madeAt'] as String),
+      bytes: json['bytes'] as int,
       pieces: [
         for (final piece in json['pieces'] as List) ReadPiece.fromJson(piece),
       ],
@@ -56,6 +63,7 @@ class MadeAudio {
     'voiceId': voiceId,
     'voiceName': voiceName,
     'madeAt': madeAt.toIso8601String(),
+    'bytes': bytes,
     'pieces': pieces,
   };
 }

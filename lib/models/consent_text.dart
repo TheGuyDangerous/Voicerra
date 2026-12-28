@@ -33,6 +33,9 @@ enum ConsentText {
 
   const ConsentText(this.label, this.language, this.consent, this.endings);
 
+  static ConsentText withLabel(String label) =>
+      values.firstWhere((text) => text.label == label);
+
   String sentence([Random? random]) =>
       '$consent ${endings[(random ?? Random()).nextInt(endings.length)]}';
 }

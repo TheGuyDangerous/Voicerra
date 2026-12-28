@@ -8,12 +8,18 @@ import 'package:voicerra/widgets/models/model_sheet_state.dart';
 Future<bool> askForSpeechModel(
   BuildContext context, [
   ModelDownloads? downloads,
+]) => askForModel(context, speechModel, downloads);
+
+Future<bool> askForModel(
+  BuildContext context,
+  PhoneModel model, [
+  ModelDownloads? downloads,
 ]) async {
   final source = downloads ?? ModelDownloads.instance;
-  if (await source.store.isInstalled(speechModel)) return true;
+  if (await source.store.isInstalled(model)) return true;
   if (!context.mounted) return false;
   final sheet = ModelSheet(
-    model: speechModel,
+    model: model,
     downloads: source,
     isInstalled: false,
     closesWhenReady: true,

@@ -17,6 +17,7 @@ class SoundWriter {
 
   SoundWriter(this.path);
 
+  int get bytes => _samples * 2;
   Duration get length => Duration(milliseconds: _samples * 1000 ~/ _rate);
 
   Future<void> add(Sound sound) async {

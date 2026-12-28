@@ -15,26 +15,29 @@ class AudioMaker with ChangeNotifier {
   final VoiceEngine engine;
   final MadeAudioStore store;
   double? progress;
-  bool _isStopped = false;
+  Object? _run;
   bool _isDisposed = false;
 
   AudioMaker(this.engine, {this.store = const MadeAudioStore()});
 
   bool get isMaking => progress != null;
 
-  void stop() => _isStopped = true;
+  void stop() {
+    _run = null;
+    _show(null);
+  }
 
   Future<MadeAudio?> make(VoiceOrder order, VoiceKind kind) async {
-    _isStopped = false;
+    final run = _run = Object();
     _show(0);
     final writer = SoundWriter(await store.newPath());
     try {
-      final pieces = await _read(order, kind, writer);
+      final pieces = await _read(order, kind, writer, run);
       if (pieces.isEmpty) return null;
       return await _save(order, pieces, writer);
     } finally {
       if (!writer.isDone) await writer.discard();
-      _show(null);
+      if (_run == run) stop();
     }
   }
 
@@ -42,6 +45,7 @@ class AudioMaker with ChangeNotifier {
     VoiceOrder order,
     VoiceKind kind,
     SoundWriter writer,
+    Object run,
   ) async {
     final pieces = <ReadPiece>[];
     for (final piece in sentencesOf(order.text)) {
@@ -51,7 +55,7 @@ class AudioMaker with ChangeNotifier {
         voice: order.voice,
       );
       final sound = await engine.read(kind, line);
-      if (_isStopped) return [];
+      if (_run != run) return [];
       await writer.add(sound);
       pieces.add(ReadPiece(piece.end, writer.length));
       _show(piece.end / order.text.length);
@@ -71,6 +75,7 @@ class AudioMaker with ChangeNotifier {
       voiceId: order.voice.id,
       voiceName: order.voice.name,
       madeAt: DateTime.now(),
+      bytes: writer.bytes,
       pieces: pieces,
     );
     await writer.finish(audioTags(audio));
@@ -88,7 +93,6 @@ class AudioMaker with ChangeNotifier {
   @override
   void dispose() {
     stop();
-    keepScreenOn(this, isNeeded: false);
     _isDisposed = true;
     super.dispose();
   }
