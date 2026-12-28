@@ -8,7 +8,8 @@ import background_downloader
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
-    keepModelsOutOfBackup()
+    keepOutOfBackup("models")
+    keepOutOfBackup("voices")
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 
@@ -32,23 +33,38 @@ import background_downloader
       completionHandler: completionHandler)
   }
 
-  private func keepModelsOutOfBackup() {
+  private func keepOutOfBackup(_ name: String) {
     let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-    var models = support.appendingPathComponent("models", isDirectory: true)
-    try? FileManager.default.createDirectory(at: models, withIntermediateDirectories: true)
+    var folder = support.appendingPathComponent(name, isDirectory: true)
+    try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
     var values = URLResourceValues()
     values.isExcludedFromBackup = true
-    try? models.setResourceValues(values)
+    try? folder.setResourceValues(values)
   }
 
   private func registerDeviceChannel(with messenger: FlutterBinaryMessenger) {
     let channel = FlutterMethodChannel(name: "com.voicerra/device", binaryMessenger: messenger)
     channel.setMethodCallHandler { [weak self] call, result in
-      if call.method == "freeBytes" {
-        result(self?.freeBytes)
-      } else {
-        result(FlutterMethodNotImplemented)
+      switch call.method {
+      case "freeBytes": result(self?.freeBytes)
+      case "encodeM4a": self?.encodeM4a(call, result: result)
+      default: result(FlutterMethodNotImplemented)
       }
+    }
+  }
+
+  private func encodeM4a(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+    guard let files = call.arguments as? [String: String], let from = files["from"],
+      let to = files["to"]
+    else { return result(FlutterMethodNotImplemented) }
+    DispatchQueue.global(qos: .userInitiated).async {
+      var failure: FlutterError?
+      do {
+        try M4aEncoder.encode(from: from, to: to)
+      } catch {
+        failure = FlutterError(code: "encode", message: error.localizedDescription, details: nil)
+      }
+      DispatchQueue.main.async { result(failure) }
     }
   }
 
