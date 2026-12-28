@@ -14,6 +14,7 @@ class ThemeDots extends StatelessWidget {
       children: [
         for (final theme in ColorTheme.values)
           Align(
+            alignment: Alignment.centerLeft,
             widthFactor: 0.74,
             child: Container(
               width: 36,
