@@ -4,6 +4,7 @@ import 'package:voicerra/screens/recorder/recording_texts.dart';
 import 'package:voicerra/utils/format.dart';
 import 'package:voicerra/utils/recording_text_label.dart';
 import 'package:voicerra/widgets/common/calm/entry_row.dart';
+import 'package:voicerra/widgets/recorder/recording_texture.dart';
 import 'package:voicerra/widgets/texts/progress_line.dart';
 
 class RecordingRow extends StatelessWidget {
@@ -21,11 +22,24 @@ class RecordingRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final text = texts.library.textOf(recording);
-    final row = EntryRow(
-      title: recording.title,
-      text: text?.opening ?? recordingTextLabel(texts, recording),
-      detail: formatTime(recording.length),
-      onTap: onTap,
+    final row = Stack(
+      children: [
+        Positioned.fill(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 6),
+            child: RecordingTexture(
+              key: ValueKey('${recording.name} ${recording.bytes}'),
+              recording: recording,
+            ),
+          ),
+        ),
+        EntryRow(
+          title: recording.title,
+          text: text?.opening ?? recordingTextLabel(texts, recording),
+          detail: formatTime(recording.length),
+          onTap: onTap,
+        ),
+      ],
     );
 
     if (!texts.isWriting(recording)) return row;

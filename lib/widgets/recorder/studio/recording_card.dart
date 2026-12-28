@@ -6,7 +6,7 @@ import 'package:voicerra/utils/format.dart';
 import 'package:voicerra/utils/recording_text_label.dart';
 import 'package:voicerra/widgets/common/studio/line_card.dart';
 import 'package:voicerra/widgets/languages/language_disc.dart';
-import 'package:voicerra/widgets/recorder/studio/small_wave.dart';
+import 'package:voicerra/widgets/recorder/recording_texture.dart';
 
 class RecordingCard extends StatelessWidget {
   final Recording recording;
@@ -36,16 +36,32 @@ class RecordingCard extends StatelessWidget {
         ? texts.job!.writer.transcript.language
         : texts.library.textOf(recording)?.language;
 
-    return LineCard(
-      leading: LanguageDisc(language: languageOf(code ?? '')),
-      title: recording.title,
-      subtitle: _subtitle,
-      trailing: SmallWave(
-        key: ValueKey('${recording.name} ${recording.bytes}'),
-        path: recording.file.path,
-        progress: isWriting ? texts.job!.progress ?? 1 : 1,
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: Theme.of(context).colorScheme.surfaceContainerHigh,
+        borderRadius: BorderRadius.circular(20),
       ),
-      onTap: onTap,
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              child: RecordingTexture(
+                key: ValueKey('${recording.name} ${recording.bytes}'),
+                recording: recording,
+                progress: isWriting ? texts.job!.progress ?? 1 : 0,
+              ),
+            ),
+          ),
+          LineCard(
+            leading: LanguageDisc(language: languageOf(code ?? '')),
+            title: recording.title,
+            subtitle: _subtitle,
+            color: Colors.transparent,
+            onTap: onTap,
+          ),
+        ],
+      ),
     );
   }
 }
