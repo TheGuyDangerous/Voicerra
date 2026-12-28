@@ -47,6 +47,12 @@ class HomeScreenState extends State<HomeScreen> {
     super.dispose();
   }
 
+  bool get _isHidden {
+    final state = WidgetsBinding.instance.lifecycleState;
+    return state == AppLifecycleState.hidden ||
+        state == AppLifecycleState.paused;
+  }
+
   void _followText() {
     if (_controller.isOn) _scroll.follow();
   }
@@ -54,7 +60,8 @@ class HomeScreenState extends State<HomeScreen> {
   Future<void> _toggleListening() async {
     if (_controller.isOn) return _controller.stop();
     if (!await askForSpeechModel(context, widget.downloads)) return;
-    if (!mounted || !await askForMicrophone(context) || !mounted) return;
+    if (!mounted || _isHidden) return;
+    if (!await askForMicrophone(context) || !mounted || _isHidden) return;
     _scroll.follow(fromAnywhere: true);
     await _controller.start();
   }

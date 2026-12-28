@@ -26,7 +26,8 @@ class ModelSheetState extends State<ModelSheet> {
     final isInstalled =
         !isLoading && await widget.downloads.store.isInstalled(widget.model);
     if (!mounted) return;
-    if (isInstalled && widget.closesWhenReady && !_isInstalled) {
+    final isOpen = ModalRoute.of(context)?.isCurrent ?? false;
+    if (isInstalled && widget.closesWhenReady && !_isInstalled && isOpen) {
       Navigator.pop(context, true);
     }
     setState(() => _isInstalled = isInstalled);
