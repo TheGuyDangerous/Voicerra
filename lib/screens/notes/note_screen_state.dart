@@ -33,9 +33,7 @@ class NoteScreenState extends State<NoteScreen> {
     _controller.addListener(_followText);
     _lifecycle = AppLifecycleListener(onHide: _controller.leave);
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      renameOpenEntry(context, _controller.note.id);
-      if (widget.startsListening) _toggleListening();
+      if (mounted && widget.startsListening) _toggleListening();
     });
   }
 
@@ -43,6 +41,9 @@ class NoteScreenState extends State<NoteScreen> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (!Visibility.of(context)) Future.microtask(_controller.leave);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) renameOpenEntry(context, _controller.note.id);
+    });
   }
 
   @override
