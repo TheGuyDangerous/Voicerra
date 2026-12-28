@@ -13,6 +13,7 @@ import 'package:voicerra/widgets/made_audio/calm/audio_dock.dart';
 import 'package:voicerra/widgets/made_audio/calm/format_sheet.dart';
 import 'package:voicerra/widgets/made_audio/calm/player_button.dart';
 import 'package:voicerra/widgets/made_audio/share_button.dart';
+import 'package:voicerra/widgets/made_audio/trim_row.dart';
 
 class CalmAudio extends StatelessWidget {
   final MadeAudio audio;
@@ -60,7 +61,8 @@ class CalmAudio extends StatelessWidget {
           'Marked as made by a machine.',
           style: theme.textTheme.bodyMedium,
         ),
-        const SizedBox(height: 28),
+        TrimRow(onTap: actions.onTrim),
+        const SizedBox(height: 16),
         ListenableBuilder(
           listenable: player,
           builder: (context, _) => ReadText(
