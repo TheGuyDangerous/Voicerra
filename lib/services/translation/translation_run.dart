@@ -5,6 +5,7 @@ import 'package:voicerra/services/texts/translations.dart';
 import 'package:voicerra/services/translation/gpu_rest.dart';
 import 'package:voicerra/services/translation/translate_piece.dart';
 import 'package:voicerra/services/translation/translation_engine.dart';
+import 'package:voicerra/utils/screen_awake.dart';
 
 class TranslationRun {
   final TranslationEngine engine;
@@ -29,6 +30,7 @@ class TranslationRun {
     final done = await store.read(text, language.code);
     if (_isStopped) return;
     onWords(done);
+    keepScreenOn(this, isNeeded: true);
     final rest = GpuRest(onStart: () => _piece.stop());
     try {
       for (final (number, piece) in pieces.indexed) {
@@ -47,12 +49,14 @@ class TranslationRun {
       }
     } finally {
       rest.dispose();
+      keepScreenOn(this, isNeeded: false);
     }
   }
 
   void stop() {
     _isStopped = true;
     _piece.stop();
+    keepScreenOn(this, isNeeded: false);
   }
 
   Future<String?> _translate(String words, GpuRest rest) async {
