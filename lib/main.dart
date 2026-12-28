@@ -3,6 +3,7 @@ import 'package:voicerra/screens/main/main_screen.dart';
 import 'package:voicerra/theme/app_theme.dart';
 import 'package:voicerra/theme/look_controller.dart';
 import 'package:voicerra/theme/look_scope.dart';
+import 'package:voicerra/widgets/common/fitted_page.dart';
 import 'package:voicerra/widgets/common/keyboard_dismisser.dart';
 
 Future<void> main() async {
@@ -29,7 +30,8 @@ class MyApp extends StatelessWidget {
           theme: appTheme(look.look, look.colorTheme, Brightness.light),
           darkTheme: appTheme(look.look, look.colorTheme, Brightness.dark),
           themeMode: look.mode,
-          builder: (context, child) => KeyboardDismisser(child: child!),
+          builder: (context, child) =>
+              FittedPage(child: KeyboardDismisser(child: child!)),
           home: const MainScreen(),
         ),
       ),
