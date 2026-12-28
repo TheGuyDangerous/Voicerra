@@ -19,7 +19,7 @@ void main() {
     await openTab(tester, 'Voice');
     expect(find.text('Read it as'), findsOneWidget);
     await openTab(tester, 'Recorder');
-    expect(find.text('Tap to record'), findsOneWidget);
+    expect(find.byTooltip('Start recording'), findsOneWidget);
     await openTab(tester, 'Notes');
     expect(find.text('Say it instead'), findsOneWidget);
     await openTab(tester, 'Settings');

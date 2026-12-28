@@ -2,8 +2,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/screens/recorder/recording_finder.dart';
 import 'package:voicerra/screens/recorder/recording_texts.dart';
 import 'package:voicerra/utils/recording_days.dart';
-import 'package:voicerra/widgets/common/calm/empty_words.dart';
-import 'package:voicerra/widgets/common/calm/sound_line.dart';
 import 'package:voicerra/widgets/common/nothing_found.dart';
 import 'package:voicerra/widgets/common/page_frame.dart';
 import 'package:voicerra/widgets/common/search_field.dart';
@@ -32,27 +30,14 @@ class CalmRecordings extends StatelessWidget {
     return PageFrame(
       title: 'Recorder',
       button: RecordButton(onTap: actions.onRecord),
-      dock: SoundLine(
-        icon: Icons.radio_button_checked,
-        tooltip: 'Record',
-        label: 'Tap to record',
-        levels: const [0],
-        progress: 0,
-        onTap: actions.onRecord,
-      ),
       children: [
-        if (finder.isEmpty)
-          const EmptyWords(
-            title: 'Nothing\nrecorded\nyet',
-            text: 'Record a talk, a lesson or an idea. You get its text too.',
-          )
-        else
+        if (finder.isReady)
           SearchField(
             hint: 'Search in every word',
             controller: finder.field,
             onChanged: finder.look,
           ),
-        if (finder.isReady && !finder.isEmpty && found.isEmpty)
+        if (finder.isReady && found.isEmpty)
           const NothingFound(text: 'No recording has these words.'),
         for (final MapEntry(key: day, value: recordings) in days.entries) ...[
           SectionTitle(text: day),

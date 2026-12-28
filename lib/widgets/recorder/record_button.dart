@@ -12,6 +12,7 @@ class RecordButton extends StatelessWidget {
     return HeaderButton(
       icon: FluentIcons.record_12_regular,
       tooltip: 'Start recording',
+      isActive: true,
       onTap: onTap,
     );
   }
