@@ -10,7 +10,6 @@ import 'package:voicerra/services/note_writer.dart';
 import 'package:voicerra/services/notes_library.dart';
 
 class NoteController with ChangeNotifier {
-  static const Duration _pause = Duration(seconds: 1);
   static const String unsaved = 'The note could not be saved.';
 
   final NotesLibrary library;
@@ -91,7 +90,7 @@ class NoteController with ChangeNotifier {
 
   void _saveSoon() {
     _timer?.cancel();
-    _timer = Timer(_pause, save);
+    _timer = Timer(const Duration(seconds: 1), save);
   }
 
   void _takeWords() {
