@@ -14,11 +14,12 @@ class PageHeader extends StatelessWidget {
     final theme = Theme.of(context);
     final isCalm = LookScope.of(context).look == Look.calm;
     final canGoBack = ModalRoute.canPopOf(context) ?? false;
+    final double arrowSpace = canGoBack ? 16 : 0;
 
     return Padding(
       padding: isCalm
-          ? const EdgeInsets.fromLTRB(28, 20, 28, 24)
-          : const EdgeInsets.fromLTRB(33, 25, 25, 25),
+          ? EdgeInsets.fromLTRB(28 - arrowSpace, 20, 28, 24)
+          : EdgeInsets.fromLTRB(33 - arrowSpace, 25, 25, 25),
       child: Row(
         children: [
           if (canGoBack) const BackArrow(),

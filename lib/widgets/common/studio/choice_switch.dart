@@ -18,7 +18,7 @@ class ChoiceSwitch extends StatelessWidget {
     final colors = theme.colorScheme;
 
     return Container(
-      height: 48,
+      height: 56,
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
         color: colors.surfaceContainerHighest,

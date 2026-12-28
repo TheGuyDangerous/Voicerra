@@ -27,7 +27,7 @@ void main() {
       of: find.text('Light'),
       matching: find.byType(InkWell),
     );
-    expect(tester.getSize(button.first).height, 40);
+    expect(tester.getSize(button.first).height, 48);
     await tester.tap(button.first);
     await tester.tap(find.text('Ocean'));
     await tester.pumpAndSettle();

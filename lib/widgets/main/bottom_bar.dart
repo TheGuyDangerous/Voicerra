@@ -36,6 +36,7 @@ class BottomBar extends StatelessWidget {
         child: SizedBox(
           height: 70,
           child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               for (final (index, tab) in tabs.indexed)
                 Expanded(

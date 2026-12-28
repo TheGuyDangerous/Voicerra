@@ -15,15 +15,12 @@ class BackArrow extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: () => Navigator.of(context).maybePop(),
         child: SizedBox(
-          width: 34,
+          width: 50,
           height: 62,
-          child: Transform.translate(
-            offset: const Offset(-9, 0),
-            child: Icon(
-              Iconsax.arrow_left_2_copy,
-              size: 28,
-              color: theme.colorScheme.onSurface,
-            ),
+          child: Icon(
+            Iconsax.arrow_left_2_copy,
+            size: 28,
+            color: theme.colorScheme.onSurface,
           ),
         ),
       ),
