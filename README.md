@@ -94,7 +94,8 @@ The app icons for Android and iOS are generated from `assets/images/icon.png` wi
 
 
 # Requirements
-- Android Version : sdk 29 and above
+- Android 7 (sdk 24) and above, or iOS 15 and above
+- About 1 GB of free storage for the speech model. It runs best with more than 6 GB of memory.
 - Connectivity : Internet for the first download of the speech model and for the translator
 - Device permission :
                       1. Microphone🎙
