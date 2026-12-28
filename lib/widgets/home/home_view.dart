@@ -16,7 +16,7 @@ class HomeView extends StatelessWidget {
   final FileController files;
   final ScrollController scroll;
   final VoidCallback onListen;
-  final VoidCallback onOpenFile;
+  final ValueChanged<BuildContext> onOpenFile;
 
   const HomeView({
     super.key,
@@ -44,7 +44,7 @@ class HomeView extends StatelessWidget {
     final library = controller.library;
     return HomeActions(
       onListen: onListen,
-      onOpenFile: onOpenFile,
+      onOpenFile: () => onOpenFile(context),
       onLanguage: () => _chooseLanguage(context),
       onTranslate: () => Navigator.of(
         context,

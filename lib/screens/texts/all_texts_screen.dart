@@ -15,7 +15,7 @@ import 'package:voicerra/widgets/texts/studio/recent_card.dart';
 Future<void> openAllTexts(
   BuildContext context,
   TextLibrary library,
-  VoidCallback onOpenFile,
+  ValueChanged<BuildContext> onOpenFile,
 ) {
   return Navigator.of(context).push(
     ListRoute(
@@ -26,7 +26,7 @@ Future<void> openAllTexts(
 
 class AllTextsScreen extends StatelessWidget {
   final TextLibrary library;
-  final VoidCallback onOpenFile;
+  final ValueChanged<BuildContext> onOpenFile;
 
   const AllTextsScreen({
     super.key,
@@ -48,7 +48,7 @@ class AllTextsScreen extends StatelessWidget {
           button: HeaderButton(
             icon: Iconsax.document_upload_copy,
             tooltip: 'Open an audio file',
-            onTap: onOpenFile,
+            onTap: () => onOpenFile(context),
           ),
           children: [
             for (final text in library.texts)

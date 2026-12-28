@@ -76,15 +76,15 @@ class HomeScreenState extends State<HomeScreen> {
     await _controller.start();
   }
 
-  Future<void> _openFile() async {
+  Future<void> _openFile(BuildContext page) async {
     if (_files.isBusy) return _say('One file is still being written.');
-    final file = await chooseAudioFile(context, widget.pickAudio);
-    if (file == null || !mounted) return;
-    if (!await askForSpeechModel(context, widget.downloads)) return;
-    if (!mounted || _files.isBusy) return;
+    final file = await chooseAudioFile(page, widget.pickAudio);
+    if (file == null || !page.mounted) return;
+    if (!await askForSpeechModel(page, widget.downloads)) return;
+    if (!mounted || !page.mounted || _files.isBusy) return;
     final job = _files.start(file);
     final text = job.writer.text;
-    await openText(context, text, library: _controller.library, job: job);
+    await openText(page, text, library: _controller.library, job: job);
   }
 
   @override
