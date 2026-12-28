@@ -32,8 +32,7 @@ class ChosenRow extends StatelessWidget {
         final isChosen = isWide && (open == null ? isFirst : open.$2 == entry);
         final isInCard = cardInset != null;
         final isRing = !isCalm && !isInCard;
-        final double side = cardInset ?? (isCalm ? -14 : -3);
-        final double edge = isRing ? -3 : 0;
+        final double side = cardInset ?? (isCalm ? -14 : 0);
         final mark = BoxDecoration(
           color: isInCard
               ? colors.onSurface.withValues(alpha: 0.12)
@@ -41,23 +40,22 @@ class ChosenRow extends StatelessWidget {
           border: isRing ? Border.all(color: colors.primary, width: 2) : null,
           borderRadius: BorderRadius.circular(isRing ? 20 : 16),
         );
+        final markBox = Positioned.fill(
+          left: side,
+          right: side,
+          child: IgnorePointer(
+            child: DecoratedBox(
+              decoration: isChosen ? mark : const BoxDecoration(),
+            ),
+          ),
+        );
+
         return Semantics(
           selected: isChosen,
           child: Stack(
             clipBehavior: Clip.none,
             fit: StackFit.passthrough,
-            children: [
-              Positioned.fill(
-                left: side,
-                right: side,
-                top: edge,
-                bottom: edge,
-                child: DecoratedBox(
-                  decoration: isChosen ? mark : const BoxDecoration(),
-                ),
-              ),
-              row!,
-            ],
+            children: [if (!isRing) markBox, row!, if (isRing) markBox],
           ),
         );
       },
