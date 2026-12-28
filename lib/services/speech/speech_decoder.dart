@@ -55,7 +55,10 @@ class SpeechDecoder {
     if (_isAsleep) {
       _lead.add(samples);
       if (_lead.length > _leadWindows) _lead.removeAt(0);
-      if (hasVoice) _wakeUp();
+      if (!hasVoice) return;
+      _isAsleep = false;
+      _lead.forEach(recognizer.hear);
+      _lead.clear();
       return;
     }
     recognizer.hear(samples);
@@ -63,12 +66,6 @@ class SpeechDecoder {
     if (_heard - _lastVoice < _sleepAfter) return;
     _endPiece();
     _isAsleep = true;
-  }
-
-  void _wakeUp() {
-    _isAsleep = false;
-    _lead.forEach(recognizer.hear);
-    _lead.clear();
   }
 
   void _readText() {
