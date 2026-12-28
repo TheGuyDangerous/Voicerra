@@ -12,10 +12,6 @@ String formatFileSize(int bytes) {
   return '${size.toStringAsFixed(unit == 0 ? 0 : 1)} ${units[unit]}';
 }
 
-String formatDuration(Duration duration) {
-  return duration.toString().split('.').first.padLeft(8, '0');
-}
-
 String formatTime(Duration time) {
   final seconds = '${time.inSeconds % 60}'.padLeft(2, '0');
   if (time.inHours == 0) return '${time.inMinutes}:$seconds';

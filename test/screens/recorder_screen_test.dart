@@ -10,11 +10,11 @@ void main() {
     mockChannel('flutter.baseflow.com/permissions/methods', (_) => {7: 0});
     await pumpScreen(tester, RecorderScreen(texts: RecordingsDriver().texts));
 
-    await tester.tap(find.byTooltip('Record'));
+    await tester.tap(find.byTooltip('Start recording'));
     await tester.pumpAndSettle();
 
     expect(find.textContaining('Voicerra cannot hear you'), findsOneWidget);
-    expect(find.byTooltip('Pause'), findsNothing);
+    expect(find.text('Pause'), findsNothing);
   });
 
   testWidgets('keeps its size while the keyboard is open', (tester) async {
@@ -27,7 +27,7 @@ void main() {
 
     expect(tester.takeException(), isNull);
     expect(tester.getSize(find.byType(Scaffold)).height, 667);
-    expect(find.byTooltip('Record').hitTestable(), findsOneWidget);
+    expect(find.byTooltip('Start recording').hitTestable(), findsOneWidget);
   });
 
   testWidgets('the record button can be reached in landscape', (tester) async {
@@ -39,8 +39,8 @@ void main() {
     );
     expect(tester.takeException(), isNull);
 
-    await tester.ensureVisible(find.byTooltip('Record'));
+    await tester.ensureVisible(find.byTooltip('Start recording'));
     await tester.pump();
-    expect(find.byTooltip('Record').hitTestable(), findsOneWidget);
+    expect(find.byTooltip('Start recording').hitTestable(), findsOneWidget);
   });
 }

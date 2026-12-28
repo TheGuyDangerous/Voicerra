@@ -13,14 +13,14 @@ void main() {
     final look = await pumpApp(tester, hasFolder: true);
     await pumpFiles(tester);
     await openTab(tester, 'Recorder');
-    await tester.tap(find.byTooltip('Record'));
+    await tester.tap(find.byTooltip('Start recording'));
     await pumpFiles(tester);
-    expect(find.byTooltip('Pause'), findsOneWidget);
+    expect(find.text('Pause'), findsOneWidget);
 
     await look.setLook(Look.studio);
     await pumpFiles(tester);
 
-    expect(find.byTooltip('Pause'), findsOneWidget);
+    expect(find.text('Pause'), findsOneWidget);
     expect(recorder.calls, isNot(contains('stop')));
     expect(recorder.calls, isNot(contains('dispose')));
   });

@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:just_audio/just_audio.dart';
-import 'package:voicerra/screens/recorder/player_controller.dart';
+import 'package:voicerra/screens/voice/player_controller.dart';
 
 import '../helpers/fake_player.dart';
 
@@ -18,7 +18,6 @@ void main() {
     await pumpEventQueue();
 
     expect(controller.playingPath, lecture.path);
-    expect(controller.duration, const Duration(seconds: 3));
 
     player.finish();
     await playback;

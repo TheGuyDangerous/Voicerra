@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
-import 'package:voicerra/screens/recorder/open_recording_text.dart';
+import 'package:voicerra/screens/recorder/recording_screen.dart';
 import 'package:voicerra/screens/recorder/recording_texts.dart';
 import 'package:voicerra/services/recordings_service.dart';
 import 'package:voicerra/theme/look_scope.dart';
@@ -25,7 +25,7 @@ Future<File?> chooseAudioFile(
   final texts = RecordingTexts.instance;
   final recording = texts.library.at(file);
   if (recording == null) return file;
-  await openRecordingText(context, texts, recording);
+  await openRecording(context, recording, texts: texts, writesText: true);
   return null;
 }
 

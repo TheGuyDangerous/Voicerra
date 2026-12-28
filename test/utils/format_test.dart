@@ -10,13 +10,6 @@ void main() {
     expect(formatFileSize(3 * 1024 * 1024 * 1024), '3.0 GB');
   });
 
-  test('durations are padded and drop fractions', () {
-    const duration = Duration(minutes: 3, seconds: 7, milliseconds: 900);
-
-    expect(formatDuration(duration), '00:03:07');
-    expect(formatDuration(const Duration(hours: 12, minutes: 1)), '12:01:00');
-  });
-
   test('recordings of today show the time, older ones the date', () {
     final now = DateTime(2022, 11, 12, 18);
 

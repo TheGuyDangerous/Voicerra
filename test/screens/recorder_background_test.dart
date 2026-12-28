@@ -18,7 +18,7 @@ void main() {
     final texts = RecordingsDriver().texts;
     await pumpScreen(tester, RecorderScreen(texts: texts));
     await pumpFiles(tester);
-    await tester.tap(find.byTooltip('Record'));
+    await tester.tap(find.byTooltip('Start recording'));
     await pumpFiles(tester);
     sendToBackground(tester);
     await pumpFiles(tester);
@@ -29,7 +29,7 @@ void main() {
     final recorder = await hideWhileRecording(tester, isServiceOn: true);
 
     expect(recorder.calls, isNot(contains('pause')));
-    expect(find.byTooltip('Pause'), findsOneWidget);
+    expect(find.text('Pause'), findsOneWidget);
   }, variant: TargetPlatformVariant.mobile());
 
   testWidgets('it pauses when Android does not let it go on', (tester) async {

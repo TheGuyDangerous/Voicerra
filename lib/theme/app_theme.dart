@@ -28,10 +28,6 @@ ThemeData appTheme(Look look, ColorTheme colorTheme, Brightness brightness) {
       space: 1,
       thickness: 1,
     ),
-    popupMenuTheme: PopupMenuThemeData(
-      color: colors.surfaceContainerHighest,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-    ),
     bottomSheetTheme: BottomSheetThemeData(
       backgroundColor: colors.surfaceContainer,
       modalBarrierColor: Colors.black.withValues(alpha: 0.62),

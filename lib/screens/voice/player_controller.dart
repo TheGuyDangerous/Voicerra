@@ -7,7 +7,6 @@ import 'package:voicerra/utils/prepare_playing.dart';
 class PlayerController with ChangeNotifier {
   AudioPlayer? _player;
   String? playingPath;
-  Duration duration = Duration.zero;
 
   Future<void> toggle(File recording) async {
     final wasPlaying = playingPath == recording.path;
@@ -17,7 +16,7 @@ class PlayerController with ChangeNotifier {
     final player = AudioPlayer();
     _player = player;
     try {
-      duration = await player.setFilePath(recording.path) ?? Duration.zero;
+      await player.setFilePath(recording.path);
     } catch (_) {
       if (_player != player) return;
       await stop();
