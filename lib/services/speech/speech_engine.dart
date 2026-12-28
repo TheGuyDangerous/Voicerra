@@ -65,7 +65,9 @@ class SpeechEngine {
     replies.listen((message) {
       if (message is SendPort) setup.complete(message);
       if (message is SpeechReply) _take(message);
-      if (message == null) replies.close();
+      if (message != null) return;
+      replies.close();
+      if (!setup.isCompleted) setup.completeError('The engine did not start');
     });
     await Isolate.spawn(SpeechWorker.start, (
       replies.sendPort,
