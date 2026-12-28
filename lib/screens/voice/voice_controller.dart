@@ -1,46 +1,46 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/foundation.dart';
 import 'package:voicerra/models/made_audio.dart';
-import 'package:voicerra/models/source_text.dart';
 import 'package:voicerra/models/voice_order.dart';
-import 'package:voicerra/services/speech/speech_settings.dart';
+import 'package:voicerra/models/voice_work.dart';
+import 'package:voicerra/screens/transcribe/file_transcriber.dart';
+import 'package:voicerra/screens/voice/voice_text.dart';
+import 'package:voicerra/services/speech/speech_engine.dart';
+import 'package:voicerra/services/voice/audio_maker.dart';
 import 'package:voicerra/services/voice/made_audio_store.dart';
 import 'package:voicerra/services/voice/voice_choice.dart';
-import 'package:voicerra/utils/voice/text_language.dart';
-import 'package:voicerra/utils/voice/text_title.dart';
+import 'package:voicerra/services/voice/voice_engine.dart';
 
 class VoiceController with ChangeNotifier {
-  static final RegExp _letters = RegExp(r'[\p{L}\p{N}]', unicode: true);
-  static const int _lettersPerSecond = 14;
-
-  final TextEditingController text = TextEditingController();
+  final VoiceText text = VoiceText();
   final VoiceChoice choice = VoiceChoice();
+  final AudioMaker maker;
+  final FileTranscriber writer;
   List<MadeAudio> made = [];
-  String _title = '';
-  String? _language;
   bool _isDisposed = false;
 
-  VoiceController() {
-    text.addListener(_followText);
-    choice.addListener(notifyListeners);
+  VoiceController({required VoiceEngine engine, required SpeechEngine speech})
+    : maker = AudioMaker(engine),
+      writer = FileTranscriber(speech) {
+    for (final part in _parts) {
+      part.addListener(notifyListeners);
+    }
   }
 
-  bool get isEmpty => !text.text.contains(_letters);
-
-  String get language =>
-      _language ??
-      languageOf(text.text, spoken: SpeechSettings.instance.value.shortCode);
-
-  int get words => RegExp(r'\S+').allMatches(text.text).length;
-
-  Duration get length =>
-      Duration(seconds: (text.text.trim().length / _lettersPerSecond).ceil());
+  List<ChangeNotifier> get _parts => [text, choice, maker, writer];
 
   VoiceOrder get order => VoiceOrder(
-    title: _title.isEmpty ? titleOf(text.text) : _title,
-    text: text.text.trim(),
-    language: language,
+    title: text.title,
+    text: text.text,
+    language: text.language,
     voice: choice.value,
   );
+
+  VoiceWork? get work {
+    final written = writer.progress;
+    if (written != null) return VoiceWork('Writing the words', written);
+    final made = maker.progress;
+    return made == null ? null : VoiceWork('Making the audio', made);
+  }
 
   Future<void> load() async {
     await choice.load();
@@ -52,31 +52,17 @@ class VoiceController with ChangeNotifier {
     if (!_isDisposed) notifyListeners();
   }
 
-  void take(SourceText source) {
-    _language = null;
-    text.text = source.text;
-    _title = source.title;
-    notifyListeners();
-  }
-
-  void chooseLanguage(String code) {
-    _language = code;
-    notifyListeners();
-  }
-
-  void _followText() {
-    if (isEmpty) {
-      _title = '';
-      _language = null;
-    }
-    notifyListeners();
+  void stop() {
+    maker.stop();
+    if (writer.progress != null) writer.stop();
   }
 
   @override
   void dispose() {
     _isDisposed = true;
-    text.dispose();
-    choice.dispose();
+    for (final part in _parts) {
+      part.dispose();
+    }
     super.dispose();
   }
 }

@@ -27,7 +27,8 @@ void main() {
 
     expect(find.text('Version 5.0.0'), findsOneWidget);
     expect(find.text('Not on this phone, 652.3 MB'), findsOneWidget);
-    expect(find.text('Download'), findsOneWidget);
+    expect(find.text('Not on this phone, 138.6 MB'), findsOneWidget);
+    expect(find.text('Download'), findsNWidgets(4));
   });
 
   testWidgets('keeps the chosen language', (tester) async {

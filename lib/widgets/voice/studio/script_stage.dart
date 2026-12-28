@@ -1,18 +1,14 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:voicerra/screens/voice/voice_controller.dart';
+import 'package:voicerra/screens/voice/voice_text.dart';
 import 'package:voicerra/widgets/common/studio/studio_card.dart';
 import 'package:voicerra/widgets/voice/studio/script_bar.dart';
 import 'package:voicerra/widgets/voice/voice_actions.dart';
 
 class ScriptStage extends StatelessWidget {
-  final VoiceController controller;
+  final VoiceText text;
   final VoiceActions actions;
 
-  const ScriptStage({
-    super.key,
-    required this.controller,
-    required this.actions,
-  });
+  const ScriptStage({super.key, required this.text, required this.actions});
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +23,7 @@ class ScriptStage extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(right: 12),
             child: TextField(
-              controller: controller.text,
+              controller: text.field,
               minLines: 4,
               maxLines: 8,
               cursorColor: color,
@@ -44,7 +40,7 @@ class ScriptStage extends StatelessWidget {
               ),
             ),
           ),
-          ScriptBar(controller: controller, actions: actions),
+          ScriptBar(text: text, actions: actions),
         ],
       ),
     );

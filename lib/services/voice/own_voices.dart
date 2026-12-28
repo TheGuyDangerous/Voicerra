@@ -48,7 +48,7 @@ class OwnVoices {
     return Voice(
       id: 'own-${madeAt.millisecondsSinceEpoch}',
       name: p.basenameWithoutExtension(file.path),
-      about: 'Made by you on ${DateFormat('d MMMM').format(madeAt)}',
+      about: 'Made by you, ${DateFormat('d MMM').format(madeAt)}',
       samplePath: file.path,
     );
   }

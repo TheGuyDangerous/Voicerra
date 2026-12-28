@@ -1,5 +1,7 @@
+import 'dart:async';
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart';
 import 'package:voicerra/models/sound.dart';
 import 'package:voicerra/models/speech_update.dart';
 import 'package:voicerra/models/transcript.dart';
@@ -22,7 +24,29 @@ class SampleReading {
   final BytesBuilder _audio = BytesBuilder();
   late SaidWords said = SaidWords.of(sentence, '');
 
+  StreamSubscription<SpeechUpdate>? _updates;
+
   SampleReading(this.sentence, this.session);
+
+  void follow({
+    required VoidCallback onChanged,
+    required VoidCallback onFailed,
+    required VoidCallback onDone,
+  }) {
+    _updates = session.updates.listen(
+      (update) {
+        _write(update);
+        onChanged();
+      },
+      onError: (_) => onFailed(),
+      onDone: onDone,
+    );
+  }
+
+  void cancel() {
+    _updates?.cancel();
+    session.cancel();
+  }
 
   void hear(Uint8List audio) {
     final samples = samplesOf(audio);
@@ -31,7 +55,7 @@ class SampleReading {
     session.hear(pcmOf(_resampler.convert(samples)));
   }
 
-  void write(SpeechUpdate update) {
+  void _write(SpeechUpdate update) {
     _heard.add(update);
     said = SaidWords.of(sentence, _heard.text);
   }

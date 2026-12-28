@@ -1,6 +1,5 @@
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:voicerra/models/voice_work.dart';
 import 'package:voicerra/screens/voice/voice_controller.dart';
 import 'package:voicerra/widgets/common/calm/sentence_line.dart';
 import 'package:voicerra/widgets/common/header_button.dart';
@@ -13,18 +12,13 @@ import 'package:voicerra/widgets/voice/voice_actions.dart';
 
 class CalmVoice extends StatelessWidget {
   final VoiceController controller;
-  final VoiceWork? work;
   final VoiceActions actions;
 
-  const CalmVoice({
-    super.key,
-    required this.controller,
-    required this.work,
-    required this.actions,
-  });
+  const CalmVoice({super.key, required this.controller, required this.actions});
 
   @override
   Widget build(BuildContext context) {
+    final work = controller.work;
     final isWorking = work != null;
 
     return PageFrame(
@@ -42,7 +36,7 @@ class CalmVoice extends StatelessWidget {
           onTap: actions.onVoice,
         ),
         const SizedBox(height: 20),
-        LetterInput(controller: controller, onLanguage: actions.onLanguage),
+        LetterInput(text: controller.text, onLanguage: actions.onLanguage),
         const SizedBox(height: 12),
         VoiceRows(actions: actions),
         MadeShelf(made: controller.made, actions: actions),

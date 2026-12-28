@@ -1,16 +1,12 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:voicerra/screens/voice/voice_controller.dart';
+import 'package:voicerra/screens/voice/voice_text.dart';
 import 'package:voicerra/widgets/voice/calm/letter_detail.dart';
 
 class LetterInput extends StatelessWidget {
-  final VoiceController controller;
+  final VoiceText text;
   final VoidCallback onLanguage;
 
-  const LetterInput({
-    super.key,
-    required this.controller,
-    required this.onLanguage,
-  });
+  const LetterInput({super.key, required this.text, required this.onLanguage});
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +18,7 @@ class LetterInput extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         TextField(
-          controller: controller.text,
+          controller: text.field,
           minLines: 5,
           maxLines: null,
           scrollPadding: EdgeInsets.fromLTRB(20, 20, 20, 40 + keyboardHeight),
@@ -42,7 +38,7 @@ class LetterInput extends StatelessWidget {
             ),
           ),
         ),
-        LetterDetail(controller: controller, onLanguage: onLanguage),
+        LetterDetail(text: text, onLanguage: onLanguage),
       ],
     );
   }

@@ -2,16 +2,14 @@ import 'package:flutter/foundation.dart';
 import 'package:voicerra/models/consent_text.dart';
 import 'package:voicerra/models/listening_step.dart';
 import 'package:voicerra/models/sound.dart';
-import 'package:voicerra/models/speech_update.dart';
 import 'package:voicerra/screens/voice/sample_reading.dart';
 import 'package:voicerra/services/speech/microphone.dart';
 import 'package:voicerra/services/speech/speech_engine.dart';
 import 'package:voicerra/utils/screen_awake.dart';
 
 class OwnVoiceController with ChangeNotifier {
-  static const String _interrupted =
-      'The sample was interrupted. Please start again.';
-  static const Duration longest = Duration(seconds: 30);
+  static const String _interrupted = 'Interrupted. Please start again.';
+  static const Duration _longest = Duration(seconds: 30);
 
   final SpeechEngine engine;
   final Microphone microphone;
@@ -22,9 +20,9 @@ class OwnVoiceController with ChangeNotifier {
   SampleReading? reading;
   bool isChecking = false;
 
-  OwnVoiceController({
-    required this.engine,
-    required this.microphone,
+  OwnVoiceController(
+    this.engine,
+    this.microphone, {
     required this.onMade,
     required this.onFailed,
   });
@@ -35,30 +33,25 @@ class OwnVoiceController with ChangeNotifier {
   void choose(ConsentText next) {
     if (reading != null) return;
     text = next;
-    sentence = next.sentence();
-    notifyListeners();
+    stop();
   }
 
   Future<void> start() async {
     if (this.reading != null) return;
     final session = engine.listen(language: text.language);
     final reading = this.reading = SampleReading(sentence, session);
+    reading.follow(onChanged: notifyListeners, onFailed: _fail, onDone: _end);
     _show(isChecking: false);
-    session.updates.listen(
-      (update) => _write(reading, update),
-      onError: (_) => _fail(reading),
-      onDone: () => _end(reading),
-    );
     try {
       await microphone.start(
         onAudio: (audio) => _hear(reading, audio),
         onStep: (step) {
-          if (step == ListeningStep.paused) _fail(reading);
+          if (step == ListeningStep.paused) _fail();
         },
-        onEnded: () => _fail(reading),
+        onEnded: _fail,
       );
     } catch (_) {
-      _fail(reading);
+      if (this.reading == reading) _fail();
     }
   }
 
@@ -70,12 +63,11 @@ class OwnVoiceController with ChangeNotifier {
   }
 
   void stop() {
-    final session = reading?.session;
+    reading?.cancel();
     reading = null;
     sentence = text.sentence();
     _show(isChecking: false);
     microphone.stop();
-    session?.cancel();
   }
 
   @override
@@ -84,27 +76,21 @@ class OwnVoiceController with ChangeNotifier {
     super.dispose();
   }
 
-  void _write(SampleReading reading, SpeechUpdate update) {
-    reading.write(update);
-    if (this.reading == reading) notifyListeners();
-  }
-
   void _hear(SampleReading reading, Uint8List audio) {
     if (this.reading != reading || isChecking) return;
     reading.hear(audio);
-    if (microphone.meter.time > longest) finish();
+    if (microphone.meter.time > _longest) finish();
   }
 
-  void _end(SampleReading reading) {
-    if (this.reading != reading) return;
-    final problem = isChecking ? reading.problem : _interrupted;
-    if (problem != null) return _fail(reading, problem);
-    onMade(reading.sample);
+  void _end() {
+    final done = reading!;
+    final problem = isChecking ? done.problem : _interrupted;
+    if (problem != null) return _fail(problem);
     stop();
+    onMade(done.sample);
   }
 
-  void _fail(SampleReading reading, [String problem = _interrupted]) {
-    if (this.reading != reading) return;
+  void _fail([String problem = _interrupted]) {
     stop();
     onFailed(problem);
   }

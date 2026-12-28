@@ -28,6 +28,7 @@ class MadeAudio {
       format.sizeOf(length: length, wavBytes: bytes);
 
   int lettersReadAt(Duration position) {
+    if (position == Duration.zero) return text.length;
     ReadPiece last = const ReadPiece(0, Duration.zero);
     for (final piece in pieces) {
       if (position < piece.time) {

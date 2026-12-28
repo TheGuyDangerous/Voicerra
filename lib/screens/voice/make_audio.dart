@@ -4,7 +4,6 @@ import 'package:voicerra/screens/voice/voice_controller.dart';
 import 'package:voicerra/services/models/model_downloads.dart';
 import 'package:voicerra/services/models/phone_models.dart';
 import 'package:voicerra/services/models/voice_models.dart';
-import 'package:voicerra/services/voice/audio_maker.dart';
 import 'package:voicerra/utils/messages.dart';
 import 'package:voicerra/utils/voice/order_problem.dart';
 import 'package:voicerra/widgets/models/model_sheet.dart';
@@ -12,11 +11,10 @@ import 'package:voicerra/widgets/models/model_sheet.dart';
 Future<MadeAudio?> makeAudio(
   BuildContext context, {
   required VoiceController controller,
-  required AudioMaker maker,
   ModelDownloads? downloads,
 }) async {
   FocusManager.instance.primaryFocus?.unfocus();
-  if (controller.isEmpty) {
+  if (controller.text.isEmpty) {
     showMessage(context, 'Write or paste a text first.');
     return null;
   }
@@ -32,7 +30,7 @@ Future<MadeAudio?> makeAudio(
   if (!context.mounted) return null;
   await attempt(
     context,
-    () async => audio = await maker.make(order, kind),
+    () async => audio = await controller.maker.make(order, kind),
     onError: 'The audio could not be made. Please try again.',
   );
   return audio;

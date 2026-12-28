@@ -1,3 +1,4 @@
+import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/models/voice.dart';
 import 'package:voicerra/widgets/common/by_look.dart';
@@ -32,7 +33,7 @@ class VoiceRow extends StatelessWidget {
         IconButton(
           onPressed: onDelete,
           tooltip: 'Delete ${voice.name}',
-          icon: const Icon(Icons.delete_outline_rounded, size: 24),
+          icon: const Icon(Iconsax.trash_copy, size: 22),
         ),
       HearButton(
         name: voice.name,

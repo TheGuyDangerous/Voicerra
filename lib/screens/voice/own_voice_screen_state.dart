@@ -16,8 +16,8 @@ import 'package:voicerra/widgets/own_voice/studio/studio_own_voice.dart';
 
 class OwnVoiceScreenState extends State<OwnVoiceScreen> {
   late final OwnVoiceController _controller = OwnVoiceController(
-    engine: widget.engine ?? phoneSpeech,
-    microphone: widget.microphone ?? Microphone(rate: SampleReading.rate),
+    widget.engine ?? phoneSpeech,
+    widget.microphone ?? Microphone(rate: SampleReading.rate),
     onMade: _save,
     onFailed: (problem) {
       if (mounted) showMessage(context, problem);
@@ -28,15 +28,14 @@ class OwnVoiceScreenState extends State<OwnVoiceScreen> {
   @override
   void initState() {
     super.initState();
-    _lifecycle = AppLifecycleListener(onHide: _controller.stop);
+    _lifecycle = AppLifecycleListener(onHide: _stop);
   }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     final isOnTop = ModalRoute.isCurrentOf(context) ?? true;
-    if (isOnTop && Visibility.of(context)) return;
-    if (_controller.reading != null) _controller.stop();
+    if (!isOnTop || !Visibility.of(context)) _stop();
   }
 
   @override
@@ -44,6 +43,10 @@ class OwnVoiceScreenState extends State<OwnVoiceScreen> {
     _lifecycle.dispose();
     _controller.dispose();
     super.dispose();
+  }
+
+  void _stop() {
+    if (_controller.reading != null) _controller.stop();
   }
 
   Future<void> _start() async {

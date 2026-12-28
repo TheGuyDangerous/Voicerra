@@ -1,6 +1,5 @@
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:voicerra/models/voice_work.dart';
 import 'package:voicerra/screens/voice/voice_controller.dart';
 import 'package:voicerra/widgets/common/header_button.dart';
 import 'package:voicerra/widgets/common/page_frame.dart';
@@ -13,19 +12,17 @@ import 'package:voicerra/widgets/voice/voice_actions.dart';
 
 class StudioVoice extends StatelessWidget {
   final VoiceController controller;
-  final VoiceWork? work;
   final VoiceActions actions;
 
   const StudioVoice({
     super.key,
     required this.controller,
-    required this.work,
     required this.actions,
   });
 
   @override
   Widget build(BuildContext context) {
-    final work = this.work;
+    final work = controller.work;
 
     return PageFrame(
       title: 'Voice',
@@ -35,7 +32,7 @@ class StudioVoice extends StatelessWidget {
         onTap: actions.onAllMade,
       ),
       children: [
-        ScriptStage(controller: controller, actions: actions),
+        ScriptStage(text: controller.text, actions: actions),
         VoiceCard(voice: controller.choice.value, onTap: actions.onVoice),
         if (work == null)
           FilledButton.icon(
