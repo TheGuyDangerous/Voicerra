@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:voicerra/models/speech_update.dart';
 import 'package:voicerra/services/speech/speech_session.dart';
+import 'package:voicerra/services/speech/unfinished_speech.dart';
 import 'package:voicerra/services/texts/text_writer.dart';
 
 class ListeningTalk {
@@ -9,9 +10,25 @@ class ListeningTalk {
 
   final TextWriter writer;
   final Duration offset;
+  final UnfinishedSpeech _unfinished;
   SpeechSession? session;
 
-  ListeningTalk(this.writer) : offset = writer.transcript.length;
+  ListeningTalk(this.writer)
+    : offset = writer.transcript.length,
+      _unfinished = UnfinishedSpeech(
+        textId: writer.id,
+        offset: writer.transcript.length,
+      );
+
+  void hear(Uint8List audio) {
+    if (writer.keepsText) _unfinished.hear(audio);
+    session?.hear(audio);
+  }
+
+  Future<void> finish() async {
+    await writer.finish();
+    _unfinished.drop().ignore();
+  }
 
   SpeechSession follow(
     SpeechSession session, {
@@ -33,6 +50,7 @@ class ListeningTalk {
     final transcript = writer.transcript;
     final (text, language) = (transcript.running, transcript.language);
     writer.add(update, offset: offset);
+    _unfinished.follow(update, piecesBefore: transcript.pieces.length);
     return update.pieces.isNotEmpty ||
         transcript.running != text ||
         transcript.language != language;
