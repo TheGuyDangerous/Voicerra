@@ -35,9 +35,10 @@ class StudioText extends StatelessWidget {
     required this.actions,
   });
 
+  bool get _isShown => translation?.isShown ?? false;
+
   String get _label {
-    final isShown = translation?.isShown ?? false;
-    if (isShown) return 'In ${translation!.language!.name}';
+    if (_isShown) return 'In ${translation!.language!.name}';
     final when = formatSpokenAt(text.createdTime, DateTime.now());
     return 'As spoken, $when, ${formatLength(text.length)}';
   }
@@ -53,7 +54,7 @@ class StudioText extends StatelessWidget {
       children: [
         SpokenCard(
           text: text,
-          reading: translation?.language,
+          reading: _isShown ? translation?.language : null,
           onReadingLanguage: actions.onReadingLanguage,
         ),
         if (translation?.language != null)

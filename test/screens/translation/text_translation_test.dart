@@ -20,7 +20,8 @@ void main() {
     expect(wordsOf(first), ['One.', 'Two.']);
 
     final again = await driver.reopen();
-    expect((again.started.single, again.isShown), (hindi, true));
+    expect((again.started.single, again.isShown), (hindi, false));
+    again.show(isTranslated: true);
     expect(wordsOf(again), ['Hindi: One.', 'Hindi: Two.']);
     expect(driver.model.asked, ['One.', 'Two.']);
   });
@@ -30,7 +31,7 @@ void main() {
     expect(translation.isWorking, isTrue);
     translation.cancel();
     expect(translation.isWorking, isFalse);
-    expect(wordsOf(translation), ['Hindi: One.']);
+    expect(wordsOf(translation), ['Hindi: One.', 'Two.']);
 
     await translation.choose(hindi);
     expect(wordsOf(translation), ['Hindi: One.', 'Hindi: Two.']);

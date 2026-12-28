@@ -54,17 +54,19 @@ class LiveTranslation with ChangeNotifier {
         .where((language) => codes.contains(language.code))
         .toList();
     final chosen = language;
-    final shown = started.contains(chosen) ? chosen : started.firstOrNull;
+    final isStarted = started.contains(chosen);
+    final ready = isStarted ? chosen : started.firstOrNull;
     final translation = TextTranslation(
       text: text.id,
       original: original,
       store: store,
       engine: engine,
       started: started,
-      language: shown,
-      words: shown == null ? {} : await store.read(text.id, shown.code),
+      language: ready,
+      isShown: isStarted,
+      words: ready == null ? {} : await store.read(text.id, ready.code),
     );
-    if (shown == null && chosen != null && !_isIn(chosen, original)) {
+    if (!isStarted && chosen != null && !_isIn(chosen, original)) {
       translation.choose(chosen).ignore();
     }
     return translation;

@@ -27,14 +27,17 @@ class TextTranslation with ChangeNotifier {
     required this.engine,
     List<SpokenLanguage>? started,
     this.language,
+    this.isShown = false,
     Map<int, String>? words,
   }) : started = started ?? [],
-       _words = words ?? {},
-       isShown = language != null;
+       _words = words ?? {} {
+    engine.isWaiting.addListener(notifyListeners);
+  }
 
   int get done => _words.length;
   int get total => original.length;
   bool get isWorking => _run != null;
+  bool get isWaiting => isWorking && engine.isWaiting.value;
   bool get isComplete => language != null && done == total;
   bool get needsWork => !isComplete && (isShown || error != null);
   List<SpeechPiece> get pieces => isShown
@@ -83,6 +86,7 @@ class TextTranslation with ChangeNotifier {
 
   @override
   void dispose() {
+    engine.isWaiting.removeListener(notifyListeners);
     _run?.stop();
     _run = null;
     super.dispose();

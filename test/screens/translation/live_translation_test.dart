@@ -36,5 +36,17 @@ void main() {
       await pumpEventQueue();
     }
     expect(translation.pieces.single.text, 'Hindi: One.');
+
+    await again.choose(null);
+    final spoken = await again.open(text);
+    expect((spoken.isShown, spoken.isWorking), (false, false));
+
+    await again.choose(translationLanguageOf('fr'));
+    final french = await again.open(text);
+    expect((french.language?.code, french.isShown), ('fr', true));
+    while (!french.isComplete) {
+      await pumpEventQueue();
+    }
+    expect(french.pieces.single.text, 'French: One.');
   });
 }

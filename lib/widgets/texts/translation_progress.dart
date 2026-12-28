@@ -18,6 +18,16 @@ class TranslationProgress extends StatelessWidget {
     final percent = '${(done * 100).round()}%';
     final error = translation.error;
 
+    if (translation.isWaiting) {
+      return WorkProgress(
+        title: 'Waiting',
+        detail: percent,
+        message: 'It goes on after the listening or reading aloud.',
+        progress: done,
+        button: 'Stop',
+        onButton: translation.cancel,
+      );
+    }
     if (translation.isWorking) {
       return WorkProgress(
         title: 'Translating',

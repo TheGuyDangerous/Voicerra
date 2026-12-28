@@ -13,6 +13,8 @@ List<SpeechPiece> translatedPieces(
           start: piece.start,
           end: piece.end,
           language: language,
-        ),
+        )
+      else
+        piece,
   ];
 }

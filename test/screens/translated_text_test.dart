@@ -57,6 +57,8 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Good morning.'), findsOneWidget);
       expect(find.textContaining('Hindi:'), findsNothing);
+      final isStudio = look == Look.studio;
+      expect(find.text('As spoken'), isStudio ? findsOneWidget : findsNothing);
       await copy();
       expect(copied.last, contains('{text: Good morning. The'));
       await tester.pump(const Duration(seconds: 11));
@@ -67,6 +69,7 @@ void main() {
       home.translator.quickAnswers = 1;
       await chooseHindi(tester);
       expect(find.text('50%'), findsOneWidget);
+      expect(find.text('The train is late.'), findsOneWidget);
       await tester.tap(find.text('Stop'));
       await tester.pumpAndSettle();
       expect(find.text('Not finished'), findsOneWidget);
