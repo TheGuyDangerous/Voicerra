@@ -6,6 +6,7 @@ import 'package:voicerra/utils/format.dart';
 import 'package:voicerra/utils/recording_text_label.dart';
 import 'package:voicerra/widgets/common/calm/entry_row.dart';
 import 'package:voicerra/widgets/common/progress_line.dart';
+import 'package:voicerra/widgets/recorder/recording_texture.dart';
 
 class RecordingRow extends StatelessWidget {
   final Recording recording;
@@ -22,13 +23,26 @@ class RecordingRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isWritten = texts.library.stepOf(recording) == RecordingStep.written;
-    final row = EntryRow(
-      title: recording.title,
-      text: isWritten
-          ? texts.library.textOf(recording)!.opening
-          : recordingTextLabel(texts, recording),
-      detail: formatTime(recording.length),
-      onTap: onTap,
+    final row = Stack(
+      children: [
+        Positioned.fill(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 6),
+            child: RecordingTexture(
+              key: ValueKey('${recording.name} ${recording.bytes}'),
+              recording: recording,
+            ),
+          ),
+        ),
+        EntryRow(
+          title: recording.title,
+          text: isWritten
+              ? texts.library.textOf(recording)!.opening
+              : recordingTextLabel(texts, recording),
+          detail: formatTime(recording.length),
+          onTap: onTap,
+        ),
+      ],
     );
 
     if (!texts.isWriting(recording)) return row;

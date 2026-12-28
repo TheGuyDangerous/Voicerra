@@ -36,7 +36,7 @@ void main() {
       await pumpScreen(tester, RecorderScreen(texts: texts), look: look);
       await pumpFiles(tester);
 
-      expect(find.textContaining('You get its text too.'), findsOneWidget);
+      expect(find.text('Record a talk and get its text too.'), findsOneWidget);
       expect(find.byType(TextField), findsNothing);
     });
   }

@@ -17,19 +17,13 @@ class RecorderDesk extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: 12,
       children: [
-        TwinRow(
-          left: WordCard(
-            icon: Iconsax.flag_copy,
-            label: 'Mark',
-            onTap: actions.onMark,
-          ),
-          right: WordCard(
-            icon: isPaused ? Icons.play_arrow_rounded : Icons.pause_rounded,
-            label: isPaused ? 'Continue' : 'Pause',
-            onTap: actions.onPause,
-          ),
+        WordCard(
+          icon: isPaused ? Iconsax.play_copy : Iconsax.pause_copy,
+          label: isPaused ? 'Continue' : 'Pause',
+          onTap: actions.onPause,
         ),
         TwinRow(
           left: WordCard(
@@ -38,9 +32,9 @@ class RecorderDesk extends StatelessWidget {
             onTap: actions.onDiscard,
           ),
           right: WordCard(
-            icon: Icons.check_rounded,
-            label: 'Save',
-            onTap: actions.onSave,
+            icon: Iconsax.flag_copy,
+            label: 'Mark',
+            onTap: actions.onMark,
           ),
         ),
       ],
