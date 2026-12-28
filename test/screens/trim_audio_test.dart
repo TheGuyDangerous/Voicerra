@@ -41,9 +41,11 @@ void main() {
       await tester.pump();
       await tester.tap(find.text('Keep this part'));
       await tester.pumpAndSettle();
+      final cutWords = find.textContaining('My train');
+      await pumpFiles(tester, until: () => cutWords.evaluate().isEmpty);
       await pumpFiles(tester);
 
-      expect(find.textContaining('My train'), findsNothing);
+      expect(cutWords, findsNothing);
       expect(find.textContaining('Please do not'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });

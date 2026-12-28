@@ -34,8 +34,9 @@ Future<LookController> pumpScreen(
   return controller;
 }
 
-Future<void> pumpFiles(WidgetTester tester) async {
-  for (int turn = 0; turn < 40; turn++) {
+Future<void> pumpFiles(WidgetTester tester, {bool Function()? until}) async {
+  for (int turn = 0; turn < (until == null ? 40 : 1000); turn++) {
+    if (until?.call() ?? false) return;
     await tester.runAsync(
       () => Future<void>.delayed(const Duration(milliseconds: 10)),
     );
