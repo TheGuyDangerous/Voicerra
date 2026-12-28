@@ -14,6 +14,13 @@ class ModelTurn {
     return _queue = _queue.then((_) => _swap(model));
   }
 
+  Future<void> untilQuiet(LargeModel model) async {
+    while (isWanted || (_loaded != model && _loaded?.work != null)) {
+      await _queue;
+      await _loaded?.work;
+    }
+  }
+
   Future<void> _swap(LargeModel model) async {
     try {
       if (_loaded != model) await _loaded?.leave();

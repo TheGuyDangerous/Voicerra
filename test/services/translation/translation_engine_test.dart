@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:voicerra/models/translation_stop.dart';
 import 'package:voicerra/services/models/large_model.dart';
@@ -6,7 +8,12 @@ import 'package:voicerra/services/translation/translation_engine.dart';
 
 import '../../helpers/fake_translator.dart';
 
-class _Speech implements LargeModel {
+class _Speech extends LargeModel {
+  Completer<void>? talk;
+
+  @override
+  Future<void>? get work => talk?.future;
+
   @override
   Future<void> leave() async {}
 }
@@ -54,6 +61,21 @@ void main() {
     expect(models.first.isClosed, isTrue);
     expect(await words, 'Hindi: One.');
     expect(models, hasLength(2));
+  });
+
+  test('waits until a long reading is over and then loads once', () async {
+    final talk = Completer<void>();
+    final speech = _Speech()..talk = talk;
+    final words = translate('One.');
+    await pumpEventQueue();
+    await ModelTurn.instance.take(speech);
+    await pumpEventQueue();
+    expect((models.length, engine.isWaiting.value), (1, true));
+
+    speech.talk = null;
+    talk.complete();
+    expect(await words, 'Hindi: One.');
+    expect((models.length, engine.isWaiting.value), (2, false));
   });
 
   test('a sentence that was stopped early never loads the model', () async {

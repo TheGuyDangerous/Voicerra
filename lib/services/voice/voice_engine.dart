@@ -6,15 +6,17 @@ import 'package:voicerra/models/voice_line.dart';
 import 'package:voicerra/services/models/large_model.dart';
 import 'package:voicerra/services/models/model_turn.dart';
 import 'package:voicerra/services/models/model_worker.dart';
+import 'package:voicerra/services/models/steady_work.dart';
 import 'package:voicerra/services/voice/voice_setup.dart';
 import 'package:voicerra/services/voice/voice_worker.dart';
 
-class VoiceEngine implements LargeModel {
+class VoiceEngine extends LargeModel {
   static const Duration _idleTime = Duration(minutes: 1);
 
   final Future<String> Function(VoiceKind kind) folderOf;
   final String? library;
   final String onnxLibrary;
+  final SteadyWork _work = SteadyWork();
   ModelWorker? _worker;
   VoiceKind? _kind;
   Completer<void>? _busy;
@@ -29,10 +31,14 @@ class VoiceEngine implements LargeModel {
   });
 
   Future<Sound> read(VoiceKind kind, VoiceLine line) {
+    _work.start();
     final sound = _queue.then((_) => _read(kind, line));
     _queue = sound.then((_) {}, onError: (_) {});
     return sound;
   }
+
+  @override
+  Future<void>? get work => _work.over;
 
   @override
   Future<void> leave() async {
@@ -50,6 +56,7 @@ class VoiceEngine implements LargeModel {
 
   Future<Sound> _read(VoiceKind kind, VoiceLine line) async {
     _idle?.cancel();
+    _work.start();
     if (_kind != kind || ModelTurn.instance.isWanted) await close();
     if (_worker == null) await ModelTurn.instance.take(this);
     final busy = _busy = Completer();
@@ -61,6 +68,7 @@ class VoiceEngine implements LargeModel {
     } finally {
       _busy = null;
       busy.complete();
+      _work.end();
       _idle = Timer(_idleTime, close);
     }
   }

@@ -8,7 +8,7 @@ import 'package:voicerra/services/models/model_worker.dart';
 import 'package:voicerra/services/speech/speech_session.dart';
 import 'package:voicerra/services/speech/speech_worker.dart';
 
-class SpeechEngine implements LargeModel {
+class SpeechEngine extends LargeModel {
   static const Duration _idleTime = Duration(minutes: 1);
 
   final Future<String> Function() folder;
@@ -23,14 +23,18 @@ class SpeechEngine implements LargeModel {
   SpeechEngine({required this.folder, this.library});
 
   SpeechSession listen({String language = ''}) =>
-      _start(SpeechAction.listen, language);
+      _start(SpeechAction.listen, language, '');
 
   SpeechSession transcribe(String path, {String language = ''}) =>
       _start(SpeechAction.readFile, language, path);
 
   @override
+  Future<void>? get work =>
+      _sessions.isEmpty ? null : (_done ??= Completer()).future;
+
+  @override
   Future<void> leave() async {
-    if (_sessions.isNotEmpty) await (_done ??= Completer()).future;
+    await work;
     await close();
   }
 
@@ -41,11 +45,7 @@ class SpeechEngine implements LargeModel {
     return worker == null ? _closing : _closing = _close(worker);
   }
 
-  SpeechSession _start(
-    SpeechAction action,
-    String language, [
-    String path = '',
-  ]) {
+  SpeechSession _start(SpeechAction action, String language, String path) {
     _idle?.cancel();
     final session = SpeechSession(++_lastId, _send);
     _sessions[session.id] = session;

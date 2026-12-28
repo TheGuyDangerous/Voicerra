@@ -1,15 +1,17 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:voicerra/models/translation_stop.dart';
 import 'package:voicerra/services/models/large_model.dart';
 import 'package:voicerra/services/models/model_turn.dart';
 import 'package:voicerra/services/translation/loaded_translator.dart';
 
-class TranslationEngine implements LargeModel {
+class TranslationEngine extends LargeModel {
   static const Duration _idleTime = Duration(seconds: 10);
 
   final Future<String> Function() file;
   final Future<LoadedTranslator> Function(String path) load;
+  final ValueNotifier<bool> isWaiting = ValueNotifier(false);
   LoadedTranslator? _model;
   Completer<void>? _busy;
   Future<void> _queue = Future.value();
@@ -63,7 +65,13 @@ class TranslationEngine implements LargeModel {
   ) async {
     _idle?.cancel();
     if (ModelTurn.instance.isWanted) await close();
-    if (_model == null) await ModelTurn.instance.take(this);
+    if (_model == null) {
+      isWaiting.value = true;
+      await ModelTurn.instance.untilQuiet(this);
+      isWaiting.value = false;
+      if (stop.isStopped) return null;
+      await ModelTurn.instance.take(this);
+    }
     final busy = _busy = Completer();
     _isCut = false;
     try {
