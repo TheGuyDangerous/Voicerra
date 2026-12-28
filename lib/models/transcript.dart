@@ -13,6 +13,8 @@ class Transcript {
     if (running.isNotEmpty) running,
   ];
 
+  List<String> get finished => List.of(_paragraphs);
+
   String get text => paragraphs.join('\n\n');
   bool get isEmpty => paragraphs.isEmpty;
 
@@ -28,6 +30,8 @@ class Transcript {
     }
     running = update.text;
   }
+
+  void restore(List<String> paragraphs) => _paragraphs.insertAll(0, paragraphs);
 
   void clear() {
     _paragraphs.clear();

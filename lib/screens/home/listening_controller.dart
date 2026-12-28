@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:voicerra/models/listening_step.dart';
 import 'package:voicerra/models/speech_update.dart';
-import 'package:voicerra/models/transcript.dart';
 import 'package:voicerra/services/speech/microphone.dart';
+import 'package:voicerra/services/speech/saved_transcript.dart';
 import 'package:voicerra/services/speech/speech_engine.dart';
 import 'package:voicerra/services/speech/speech_session.dart';
 import 'package:voicerra/services/speech/speech_settings.dart';
@@ -12,7 +12,7 @@ class ListeningController with ChangeNotifier {
   final SpeechEngine engine;
   final Microphone microphone;
   final VoidCallback onFailed;
-  final Transcript transcript = Transcript();
+  final SavedTranscript transcript = SavedTranscript();
   ListeningStep step = ListeningStep.off;
   SpeechSession? _session;
   bool _isDisposed = false;
@@ -23,6 +23,11 @@ class ListeningController with ChangeNotifier {
     required this.onFailed,
   });
 
+  Future<void> load() async {
+    await transcript.load();
+    if (!_isDisposed) notifyListeners();
+  }
+
   bool get isOn =>
       step == ListeningStep.listening || step == ListeningStep.paused;
 
@@ -31,8 +36,7 @@ class ListeningController with ChangeNotifier {
     _show(ListeningStep.listening);
     final language = await const SpeechSettings().loadLanguage();
     if (!isOn) return;
-    final session = engine.listen(language: language);
-    _session = session;
+    final session = _session = engine.listen(language: language);
     session.updates.listen(
       _add,
       onError: (_) => _fail(session),
@@ -41,8 +45,7 @@ class ListeningController with ChangeNotifier {
     try {
       await microphone.start(
         onAudio: session.hear,
-        onPaused: (isPaused) =>
-            _show(isPaused ? ListeningStep.paused : ListeningStep.listening),
+        onStep: _show,
         onEnded: () => _fail(session),
       );
       if (_session != session || !isOn) await microphone.stop();
@@ -64,13 +67,12 @@ class ListeningController with ChangeNotifier {
   }
 
   void _add(SpeechUpdate update) {
-    if (_isDisposed) return;
     transcript.add(update);
-    notifyListeners();
+    if (!_isDisposed) notifyListeners();
   }
 
   void _fail(SpeechSession session) {
-    if (_session != session || _isDisposed) return;
+    if (_session != session) return;
     stop();
     onFailed();
   }

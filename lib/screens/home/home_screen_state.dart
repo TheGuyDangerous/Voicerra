@@ -24,6 +24,7 @@ class HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
+    _controller.load();
     _lifecycle = AppLifecycleListener(onHide: _controller.stop);
   }
 

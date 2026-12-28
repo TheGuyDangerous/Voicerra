@@ -1,21 +1,22 @@
 import 'package:flutter/foundation.dart';
+import 'package:voicerra/models/listening_step.dart';
 import 'package:voicerra/services/speech/microphone.dart';
 
 class FakeMicrophone extends Microphone {
   bool isOpen = false;
   late ValueChanged<Uint8List> onAudio;
-  late ValueChanged<bool> onPaused;
+  late ValueChanged<ListeningStep> onStep;
   late VoidCallback onEnded;
 
   @override
   Future<void> start({
     required ValueChanged<Uint8List> onAudio,
-    required ValueChanged<bool> onPaused,
+    required ValueChanged<ListeningStep> onStep,
     required VoidCallback onEnded,
   }) async {
     isOpen = true;
     this.onAudio = onAudio;
-    this.onPaused = onPaused;
+    this.onStep = onStep;
     this.onEnded = onEnded;
   }
 

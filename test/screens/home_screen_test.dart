@@ -38,7 +38,7 @@ void main() {
     ]);
   });
 
-  testWidgets('goes on below the text that is there', (tester) async {
+  testWidgets('goes on below the text, also after a restart', (tester) async {
     final home = HomeDriver();
     await pumpScreen(tester, home.screen);
     for (final text in ['One.', 'Two.']) {
@@ -49,6 +49,11 @@ void main() {
       await tester.pump();
       await tester.pump();
     }
+    expect(find.text('One. Two.'), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox());
+    await pumpScreen(tester, home.screen);
+    await tester.pump();
     expect(find.text('One. Two.'), findsOneWidget);
 
     await tester.tap(find.byTooltip('Clear text'));

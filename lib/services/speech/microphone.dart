@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:record/record.dart';
+import 'package:voicerra/models/listening_step.dart';
 import 'package:voicerra/services/speech/speech_audio.dart';
 
 class Microphone {
@@ -16,7 +17,7 @@ class Microphone {
 
   Future<void> start({
     required ValueChanged<Uint8List> onAudio,
-    required ValueChanged<bool> onPaused,
+    required ValueChanged<ListeningStep> onStep,
     required VoidCallback onEnded,
   }) async {
     await stop();
@@ -24,7 +25,11 @@ class Microphone {
     _recorder = recorder;
     recorder.onStateChanged().listen((state) {
       if (_recorder != recorder || state == RecordState.stop) return;
-      onPaused(state == RecordState.pause);
+      onStep(
+        state == RecordState.pause
+            ? ListeningStep.paused
+            : ListeningStep.listening,
+      );
     }, onError: (_) {});
     recorder.onStopped().listen((stop) {
       if (_recorder == recorder) onEnded();

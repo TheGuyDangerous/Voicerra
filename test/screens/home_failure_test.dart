@@ -1,5 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:voicerra/models/listening_step.dart';
+
 import '../helpers/app_driver.dart';
 import '../helpers/home_driver.dart';
 
@@ -45,11 +47,11 @@ void main() {
     await pumpScreen(tester, home.screen);
     await home.tapMic(tester);
 
-    home.microphone.onPaused(true);
+    home.microphone.onStep(ListeningStep.paused);
     await tester.pump();
     expect(find.text('Paused by the phone'), findsOneWidget);
 
-    home.microphone.onPaused(false);
+    home.microphone.onStep(ListeningStep.listening);
     await tester.pump();
     expect(find.text('Paused by the phone'), findsNothing);
     expect(home.microphone.isOpen, isTrue);
