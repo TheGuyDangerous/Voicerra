@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/models/saved_text.dart';
 import 'package:voicerra/models/speech_piece.dart';
 import 'package:voicerra/screens/texts/file_transcriber.dart';
+import 'package:voicerra/services/speech/sound_file.dart';
 import 'package:voicerra/widgets/common/by_look.dart';
 import 'package:voicerra/widgets/common/header_button.dart';
 import 'package:voicerra/widgets/texts/calm/calm_text.dart';
@@ -25,7 +26,8 @@ class TextView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final title = text.title.isEmpty ? 'Transcript' : text.title;
+    final name = SoundFile.nameOf(text.title);
+    final title = name.isEmpty ? 'Transcript' : name;
     final button = HeaderButton(
       icon: Iconsax.export_1_copy,
       tooltip: 'Share text',

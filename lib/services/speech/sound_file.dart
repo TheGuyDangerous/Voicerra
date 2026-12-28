@@ -16,6 +16,12 @@ class SoundFile {
 
   SoundFile(this.path);
 
+  static String nameOf(String fileName) {
+    final end = p.extension(fileName).toLowerCase().replaceFirst('.', '');
+    final isSound = extensions.contains(end);
+    return isSound ? p.basenameWithoutExtension(fileName) : fileName;
+  }
+
   Future<String> open(void Function(double progress) onProgress) async {
     if (await _isReadable()) return path;
     final folder = await getTemporaryDirectory();

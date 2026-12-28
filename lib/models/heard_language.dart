@@ -15,6 +15,9 @@ class HeardLanguage {
     required String found,
   }) {
     if (chosen.code.isNotEmpty) return HeardLanguage._(chosen, 'Chosen by you');
-    return HeardLanguage._(languageOf(found), 'Found by itself');
+    final language = languageOf(found);
+    final isFound = language.code.isNotEmpty;
+    final source = isFound ? 'Found by itself' : 'Waiting for your voice';
+    return HeardLanguage._(language, source);
   }
 }
