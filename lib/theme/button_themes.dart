@@ -1,9 +1,10 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:voicerra/utils/liquid_glass.dart';
 
 const Size _size = Size(64, 56);
-final RoundedRectangleBorder _shape = RoundedRectangleBorder(
-  borderRadius: BorderRadius.circular(16),
-);
+OutlinedBorder get _shape => LiquidGlass.isAvailable
+    ? const StadiumBorder()
+    : RoundedRectangleBorder(borderRadius: BorderRadius.circular(16));
 
 FilledButtonThemeData filledButtons(ColorScheme colors, TextTheme text) {
   return FilledButtonThemeData(

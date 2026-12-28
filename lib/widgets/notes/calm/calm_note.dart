@@ -40,7 +40,7 @@ class CalmNote extends StatelessWidget {
       title: 'Note',
       button: button,
       scroll: scroll,
-      dock: SafeArea(top: false, child: dock),
+      dock: dock,
       children: [
         NoteField(
           controller: controller.title,

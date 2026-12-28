@@ -17,6 +17,9 @@ import background_downloader
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
     registerDeviceChannel(with: engineBridge.applicationRegistrar.messenger())
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "GlassParts") {
+      GlassParts.register(with: registrar)
+    }
   }
 
   override func application(

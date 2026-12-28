@@ -44,7 +44,7 @@ class PageFrame extends StatelessWidget {
                 itemBuilder: (_, index) => children[index],
               ),
             ),
-            ?dock,
+            if (dock != null) SafeArea(top: false, child: dock!),
           ],
         ),
       ),
