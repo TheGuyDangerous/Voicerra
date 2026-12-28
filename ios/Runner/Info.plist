@@ -28,8 +28,6 @@
 	<true/>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Voicerra records audio for voice notes and transcribes what you say.</string>
-	<key>NSSpeechRecognitionUsageDescription</key>
-	<string>Voicerra turns your speech into text using Apple speech recognition.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

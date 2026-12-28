@@ -1,52 +1,65 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:voicerra/screens/home/home_screen.dart';
+import 'package:voicerra/models/speech_command.dart';
 
 import '../helpers/app_driver.dart';
-import '../helpers/fake_speech.dart';
+import '../helpers/home_driver.dart';
 
 void main() {
-  testWidgets('releases the microphone when another tab opens', (tester) async {
-    final calls = mockSpeech(isAllowed: true);
-    Widget tabs(int index) =>
-        IndexedStack(index: index, children: const [HomeScreen(), Scaffold()]);
-    await pumpScreen(tester, tabs(0));
-    await startListening(tester);
-    expect(find.byTooltip('Stop listening'), findsOneWidget);
+  testWidgets('listens until it is tapped again', (tester) async {
+    final home = HomeDriver();
+    await pumpScreen(tester, home.screen);
+    await home.tapMic(tester);
+    home.microphone.send(Uint8List(2));
+    home.engine.finishPiece('Good morning.');
+    await tester.pump(const Duration(minutes: 30));
+    home.engine.write('And now');
+    await tester.pumpAndSettle();
 
-    await pumpScreen(tester, tabs(1));
-    await pumpScreen(tester, tabs(0));
+    expect(find.text('Good morning.'), findsOneWidget);
+    expect(find.text('And now'), findsOneWidget);
+    expect(home.microphone.isOpen, isTrue);
 
-    expect(calls.map((call) => call.method), contains('stop'));
-    expect(find.byTooltip('Stop listening'), findsNothing);
-    await tester.pumpWidget(const SizedBox());
-    await tester.pump(const Duration(seconds: 5));
+    await tester.tap(find.byTooltip('Stop listening'));
+    await tester.pumpAndSettle();
+    expect(home.microphone.isOpen, isFalse);
+    expect(find.text('Writing the last words'), findsOneWidget);
+    home.engine.finishPiece('And now the end.');
+    home.engine.end();
+    await tester.pumpAndSettle();
+
+    expect(find.text('Good morning. And now the end.'), findsOneWidget);
+    expect(home.engine.actions, [
+      SpeechAction.listen,
+      SpeechAction.hear,
+      SpeechAction.finish,
+    ]);
   });
 
-  testWidgets('releases the microphone when another page opens', (
-    tester,
-  ) async {
-    final calls = mockSpeech(isAllowed: true);
-    await pumpScreen(tester, const HomeScreen());
-    await startListening(tester);
+  testWidgets('goes on below the text, also after a restart', (tester) async {
+    final home = HomeDriver();
+    await pumpScreen(tester, home.screen);
+    for (final text in ['One.', 'Two.']) {
+      await home.tapMic(tester);
+      home.engine.finishPiece(text);
+      await tester.tap(find.byTooltip('Stop listening'));
+      home.engine.end();
+      await tester.pumpAndSettle();
+    }
+    expect(find.text('One. Two.'), findsOneWidget);
 
-    await tester.tap(find.text('Translate a text'));
-    await tester.pump();
-    await tester.pump(const Duration(seconds: 1));
-
-    expect(calls.map((call) => call.method), contains('stop'));
     await tester.pumpWidget(const SizedBox());
-    await tester.pump(const Duration(seconds: 5));
-  });
+    await pumpScreen(tester, home.screen, keepsData: true);
+    await tester.pumpAndSettle();
+    expect(find.text('One. Two.'), findsOneWidget);
 
-  testWidgets('releases the microphone in the background', (tester) async {
-    final calls = mockSpeech(isAllowed: true);
-    await pumpScreen(tester, const HomeScreen());
-    await startListening(tester);
+    await tester.tap(find.byTooltip('Clear text'));
+    await tester.pumpAndSettle();
+    expect(find.text('Your words'), findsNothing);
 
-    sendToBackground(tester);
-
-    expect(calls.map((call) => call.method), contains('stop'));
-    await tester.pump(const Duration(seconds: 5));
+    await tester.tap(find.text('Undo'));
+    await tester.pumpAndSettle();
+    expect(find.text('One. Two.'), findsOneWidget);
   });
 }

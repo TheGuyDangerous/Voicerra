@@ -1,47 +1,59 @@
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:voicerra/screens/home/home_screen.dart';
+
+import 'package:voicerra/models/listening_step.dart';
 
 import '../helpers/app_driver.dart';
+import '../helpers/home_driver.dart';
 
 void main() {
-  testWidgets('says that listening failed', (tester) async {
-    const speech = 'plugin.csdcorp.com/speech_to_text';
-    mockChannel('flutter.baseflow.com/permissions/methods', (_) => {7: 1});
-    mockChannel(speech, (_) => true);
-    await pumpScreen(tester, const HomeScreen());
-    await tester.tap(find.byTooltip('Start listening'));
-    await tester.pump();
-    await tester.pump();
-    expect(find.byTooltip('Stop listening'), findsOneWidget);
+  testWidgets('does not listen without the microphone', (tester) async {
+    final home = HomeDriver(isAllowed: false);
+    await pumpScreen(tester, home.screen);
+    await home.tapMic(tester);
 
-    const error = '{"errorMsg": "error_listen_failed", "permanent": true}';
-    await tester.binding.defaultBinaryMessenger.handlePlatformMessage(
-      speech,
-      const StandardMethodCodec().encodeMethodCall(
-        const MethodCall('notifyError', error),
-      ),
-      null,
-    );
+    expect(find.textContaining('Voicerra cannot hear you'), findsOneWidget);
+    expect(home.engine.actions, isEmpty);
+  });
+
+  testWidgets('offers the model when it is missing', (tester) async {
+    final home = HomeDriver(hasModel: false);
+    await pumpScreen(tester, home.screen);
+    await home.tapMic(tester);
+
+    expect(find.text('Download 652.3 MB'), findsOneWidget);
+    await tester.tap(find.text('Not now'));
+    await tester.pumpAndSettle();
+    expect(home.microphone.isOpen, isFalse);
+  });
+
+  testWidgets('says that listening failed and keeps the text', (tester) async {
+    final home = HomeDriver();
+    await pumpScreen(tester, home.screen);
+    await home.tapMic(tester);
+    home.engine.finishPiece('Good morning.');
+    home.engine.write('How are');
+
+    home.engine.fail('no memory');
+    await tester.pump();
     await tester.pump();
 
     expect(find.textContaining('stopped listening'), findsOneWidget);
-    expect(find.byTooltip('Stop listening'), findsNothing);
+    expect(find.text('Good morning. How are'), findsOneWidget);
+    expect(home.microphone.isOpen, isFalse);
   });
 
-  testWidgets('says when listening cannot start', (tester) async {
-    mockChannel('flutter.baseflow.com/permissions/methods', (_) => {7: 1});
-    mockChannel('plugin.csdcorp.com/speech_to_text', (call) {
-      if (call.method != 'listen') return true;
-      throw PlatformException(code: 'noRecognizerError');
-    });
-    await pumpScreen(tester, const HomeScreen());
+  testWidgets('says that a call paused it and goes on', (tester) async {
+    final home = HomeDriver();
+    await pumpScreen(tester, home.screen);
+    await home.tapMic(tester);
 
-    await tester.tap(find.byTooltip('Start listening'));
+    home.microphone.onStep(ListeningStep.paused);
     await tester.pump();
-    await tester.pump();
+    expect(find.text('Paused by the phone'), findsOneWidget);
 
-    expect(find.textContaining('no speech recognition'), findsOneWidget);
-    expect(find.byTooltip('Stop listening'), findsNothing);
+    home.microphone.onStep(ListeningStep.listening);
+    await tester.pump();
+    expect(find.text('Paused by the phone'), findsNothing);
+    expect(home.microphone.isOpen, isTrue);
   });
 }

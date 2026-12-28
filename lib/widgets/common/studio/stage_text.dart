@@ -27,7 +27,7 @@ class StageText extends StatelessWidget {
         if (subtitle != null)
           Text(
             subtitle!,
-            maxLines: 1,
+            maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: theme.textTheme.bodyMedium?.copyWith(color: textColor),
           ),

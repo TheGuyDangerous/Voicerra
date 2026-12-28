@@ -1,4 +1,3 @@
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -8,12 +7,13 @@ import 'package:voicerra/main.dart';
 import 'package:voicerra/theme/look_controller.dart';
 
 import 'app_driver.dart';
+import 'fake_downloads.dart';
 
 Future<LookController> pumpApp(
   WidgetTester tester, {
   Object Function()? readNotes,
+  bool hasFolder = false,
 }) async {
-  FlutterSecureStorage.setMockInitialValues({});
   SharedPreferences.setMockInitialValues({});
   PackageInfo.setMockInitialValues(
     appName: 'Voicerra',
@@ -22,6 +22,7 @@ Future<LookController> pumpApp(
     buildNumber: '1',
     buildSignature: '',
   );
+  if (!hasFolder) mockSupportFolder();
   databaseFactory = databaseFactorySqflitePlugin;
   mockChannel('com.tekartik.sqflite', (call) {
     return switch (call.method) {

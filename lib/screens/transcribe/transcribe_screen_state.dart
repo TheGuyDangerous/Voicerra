@@ -2,82 +2,55 @@ import 'dart:io';
 
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:voicerra/models/cloud_key.dart';
+import 'package:voicerra/screens/transcribe/file_transcriber.dart';
 import 'package:voicerra/screens/transcribe/transcribe_screen.dart';
-import 'package:voicerra/services/cloud_key_service.dart';
+import 'package:voicerra/services/speech/phone_speech.dart';
 import 'package:voicerra/utils/clipboard.dart';
-import 'package:voicerra/utils/transcription_error.dart';
 import 'package:voicerra/widgets/common/header_button.dart';
 import 'package:voicerra/widgets/common/page_frame.dart';
 import 'package:voicerra/widgets/common/transcript_text.dart';
+import 'package:voicerra/widgets/models/model_sheet.dart';
 import 'package:voicerra/widgets/transcribe/transcribe_actions.dart';
 
 class TranscribeScreenState extends State<TranscribeScreen> {
-  CloudKey? _key;
-  bool _isReady = false;
-  bool _isTranscribing = false;
-  String _text = 'Select any audio from Storage';
+  late final FileTranscriber _transcriber = FileTranscriber(
+    widget.engine ?? phoneSpeech,
+  );
 
   @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (Visibility.of(context)) _loadKey();
+  void dispose() {
+    _transcriber.dispose();
+    super.dispose();
   }
-
-  Future<void> _loadKey() async {
-    final key = await const CloudKeyService().load();
-    if (!mounted) return;
-    setState(() {
-      _key = key;
-      _isReady = true;
-    });
-  }
-
-  Future<void> _pickFile() async => _transcribe(await widget.pickAudio());
 
   Future<void> _transcribe(File? recording) async {
-    await _loadKey();
-    final key = _key;
-    if (recording == null || key == null || !mounted) return;
-    setState(() => _isTranscribing = true);
-    final lines = <String>[];
-    try {
-      await for (final text in widget.speech.transcribe(key, recording)) {
-        if (!mounted) return;
-        if (text.isNotEmpty) lines.add(text);
-        if (lines.isNotEmpty) setState(() => _text = lines.join('\n'));
-      }
-      if (lines.isEmpty) lines.add('No speech was recognised in that file.');
-    } catch (error) {
-      lines.add(transcriptionError(error));
-    }
-    if (!mounted) return;
-    setState(() {
-      _text = lines.join('\n');
-      _isTranscribing = false;
-    });
+    if (recording == null || !mounted) return;
+    if (!await askForSpeechModel(context, widget.downloads)) return;
+    await _transcriber.start(recording);
   }
 
   @override
   Widget build(BuildContext context) {
-    return PageFrame(
-      title: 'Audio file',
-      button: HeaderButton(
-        icon: Iconsax.copy_copy,
-        tooltip: 'Copy text',
-        onTap: () => copyToClipboard(_text),
-      ),
-      children: [
-        if (_isReady)
+    return ListenableBuilder(
+      listenable: _transcriber,
+      builder: (context, _) => PageFrame(
+        title: 'Audio file',
+        button: HeaderButton(
+          icon: Iconsax.copy_copy,
+          tooltip: 'Copy text',
+          onTap: () => copyToClipboard(_transcriber.text),
+        ),
+        children: [
           TranscribeActions(
-            hasKey: _key != null,
-            isTranscribing: _isTranscribing,
-            onKeyChanged: _loadKey,
-            onPickFile: _pickFile,
+            progress: _transcriber.progress,
+            onStop: _transcriber.stop,
+            onPickFile: () async => _transcribe(await widget.pickAudio()),
             onRecordingPicked: _transcribe,
           ),
-        TranscriptText(text: _text),
-      ],
+          for (final paragraph in _transcriber.paragraphs)
+            TranscriptText(text: paragraph),
+        ],
+      ),
     );
   }
 }

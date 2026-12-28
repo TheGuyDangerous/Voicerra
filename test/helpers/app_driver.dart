@@ -8,13 +8,14 @@ import 'package:voicerra/theme/look.dart';
 import 'package:voicerra/theme/look_controller.dart';
 import 'package:voicerra/theme/look_scope.dart';
 
-Future<void> pumpScreen(
+Future<LookController> pumpScreen(
   WidgetTester tester,
   Widget screen, {
   Size size = const Size(393, 852),
   Look look = Look.calm,
+  bool keepsData = false,
 }) async {
-  SharedPreferences.setMockInitialValues({});
+  if (!keepsData) SharedPreferences.setMockInitialValues({});
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -30,6 +31,7 @@ Future<void> pumpScreen(
     ),
   );
   await tester.pump();
+  return controller;
 }
 
 Future<void> pumpFiles(WidgetTester tester) async {

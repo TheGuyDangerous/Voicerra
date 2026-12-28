@@ -7,6 +7,7 @@ class PageFrame extends StatelessWidget {
   final Widget button;
   final List<Widget> children;
   final Widget? dock;
+  final ScrollController? scroll;
 
   const PageFrame({
     super.key,
@@ -14,6 +15,7 @@ class PageFrame extends StatelessWidget {
     required this.button,
     required this.children,
     this.dock,
+    this.scroll,
   });
 
   @override
@@ -30,6 +32,7 @@ class PageFrame extends StatelessWidget {
             PageHeader(title: title, trailing: button),
             Expanded(
               child: ListView.separated(
+                controller: scroll,
                 padding: EdgeInsets.fromLTRB(
                   look.pageEdge,
                   0,

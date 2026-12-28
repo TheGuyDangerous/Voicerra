@@ -1,26 +1,26 @@
-import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:voicerra/utils/links.dart';
+import 'package:voicerra/models/phone_model.dart';
+import 'package:voicerra/screens/settings/settings_controller.dart';
 import 'package:voicerra/widgets/common/page_frame.dart';
-import 'package:voicerra/widgets/common/studio/desk_card.dart';
-import 'package:voicerra/widgets/common/studio/icon_disc.dart';
-import 'package:voicerra/widgets/common/studio/twin_row.dart';
-import 'package:voicerra/widgets/settings/about_links.dart';
 import 'package:voicerra/widgets/settings/brightness_button.dart';
-import 'package:voicerra/widgets/settings/cloud_key_tile.dart';
 import 'package:voicerra/widgets/settings/studio/about_list.dart';
-import 'package:voicerra/widgets/settings/studio/look_stage.dart';
+import 'package:voicerra/widgets/settings/studio/model_stage.dart';
+import 'package:voicerra/widgets/settings/studio/settings_desk.dart';
 
 class StudioSettings extends StatelessWidget {
-  final String version;
+  final SettingsController controller;
   final VoidCallback onLook;
+  final ValueChanged<PhoneModel> onModel;
+  final VoidCallback onLanguage;
   final VoidCallback onContributors;
   final VoidCallback onLicences;
 
   const StudioSettings({
     super.key,
-    required this.version,
+    required this.controller,
     required this.onLook,
+    required this.onModel,
+    required this.onLanguage,
     required this.onContributors,
     required this.onLicences,
   });
@@ -31,23 +31,13 @@ class StudioSettings extends StatelessWidget {
       title: 'Settings',
       button: const BrightnessButton(),
       children: [
-        LookStage(onTap: onLook),
-        TwinRow(
-          left: DeskCard(
-            leading: const IconDisc(icon: Iconsax.people_copy),
-            title: 'People',
-            subtitle: 'Who made it',
-            onTap: onContributors,
-          ),
-          right: DeskCard(
-            leading: const IconDisc(icon: Iconsax.message_question_copy),
-            title: 'Report a bug',
-            subtitle: 'On GitHub',
-            onTap: () => openLink(context, bugUrl),
-          ),
+        ModelStage(controller: controller, onModel: onModel),
+        SettingsDesk(
+          onLook: onLook,
+          onLanguage: onLanguage,
+          onContributors: onContributors,
         ),
-        const CloudKeyTile(),
-        AboutList(version: version, onLicences: onLicences),
+        AboutList(version: controller.version, onLicences: onLicences),
       ],
     );
   }

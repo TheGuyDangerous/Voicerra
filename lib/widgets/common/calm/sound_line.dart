@@ -41,7 +41,10 @@ class SoundLine extends StatelessWidget {
                   child: Wave(levels: levels, progress: progress, step: 8),
                 ),
                 const SizedBox(width: 16),
-                Text(label, style: theme.textTheme.titleSmall),
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 170),
+                  child: Text(label, style: theme.textTheme.titleSmall),
+                ),
               ],
             ),
           ),

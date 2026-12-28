@@ -4,22 +4,19 @@ import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/theme/look_scope.dart';
 import 'package:voicerra/widgets/common/item_row.dart';
-import 'package:voicerra/widgets/common/listening_wave.dart';
-import 'package:voicerra/widgets/transcribe/key_notice.dart';
 import 'package:voicerra/widgets/transcribe/recording_picker.dart';
+import 'package:voicerra/widgets/transcribe/transcribe_progress.dart';
 
 class TranscribeActions extends StatelessWidget {
-  final bool hasKey;
-  final bool isTranscribing;
-  final VoidCallback onKeyChanged;
+  final double? progress;
+  final VoidCallback onStop;
   final VoidCallback onPickFile;
   final ValueChanged<File> onRecordingPicked;
 
   const TranscribeActions({
     super.key,
-    required this.hasKey,
-    required this.isTranscribing,
-    required this.onKeyChanged,
+    required this.progress,
+    required this.onStop,
     required this.onPickFile,
     required this.onRecordingPicked,
   });
@@ -31,12 +28,11 @@ class TranscribeActions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (isTranscribing) {
-      return const Center(
-        child: SizedBox.square(dimension: 90, child: ListeningWave()),
-      );
+    final progress = this.progress;
+
+    if (progress != null) {
+      return TranscribeProgress(progress: progress, onStop: onStop);
     }
-    if (!hasKey) return KeyNotice(onKeyChanged: onKeyChanged);
     return Column(
       spacing: LookScope.of(context).look.gap,
       children: [

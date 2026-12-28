@@ -16,7 +16,7 @@ void main() {
   testWidgets('every tab opens', (tester) async {
     await pumpApp(tester);
 
-    expect(find.text('Read it here'), findsOneWidget);
+    expect(find.text('Write it down'), findsOneWidget);
     await openTab(tester, 'Recorder');
     expect(find.text('High Quality'), findsOneWidget);
     await openTab(tester, 'Notes');
@@ -40,7 +40,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(TranscribeScreen), findsNothing);
-    expect(find.text('Read it here'), findsOneWidget);
+    expect(find.text('Write it down'), findsOneWidget);
   });
 
   testWidgets('a swipe from the left edge goes back on iPhone', (tester) async {

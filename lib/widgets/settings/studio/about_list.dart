@@ -35,6 +35,12 @@ class AboutList extends StatelessWidget {
             onTap: () => openLink(context, sourceUrl),
           ),
           AboutTile(
+            icon: Iconsax.message_question_copy,
+            title: 'Report a bug',
+            detail: 'GitHub',
+            onTap: () => openLink(context, bugUrl),
+          ),
+          AboutTile(
             icon: Iconsax.heart_copy,
             title: 'Donate',
             detail: 'PayPal',

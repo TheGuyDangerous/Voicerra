@@ -11,6 +11,7 @@ class ThemeDots extends StatelessWidget {
     final selected = LookScope.of(context).colorTheme;
 
     return Row(
+      mainAxisSize: MainAxisSize.min,
       children: [
         for (final theme in ColorTheme.values)
           Align(
@@ -25,8 +26,8 @@ class ThemeDots extends StatelessWidget {
                 border: Border.all(
                   width: 2.5,
                   color: theme == selected
-                      ? colors.onPrimaryContainer
-                      : colors.primaryContainer,
+                      ? colors.onSurface
+                      : colors.surfaceContainerHigh,
                 ),
               ),
             ),

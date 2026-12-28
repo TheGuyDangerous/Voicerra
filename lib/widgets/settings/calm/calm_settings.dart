@@ -1,22 +1,28 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:voicerra/models/phone_model.dart';
+import 'package:voicerra/screens/settings/settings_controller.dart';
 import 'package:voicerra/theme/look_scope.dart';
 import 'package:voicerra/widgets/common/calm/sentence_line.dart';
 import 'package:voicerra/widgets/common/page_frame.dart';
 import 'package:voicerra/widgets/settings/brightness_button.dart';
 import 'package:voicerra/widgets/settings/calm/calm_about.dart';
-import 'package:voicerra/widgets/settings/cloud_key_tile.dart';
+import 'package:voicerra/widgets/settings/calm/calm_models.dart';
 import 'package:voicerra/widgets/settings/look_name.dart';
 
 class CalmSettings extends StatelessWidget {
-  final String version;
+  final SettingsController controller;
   final VoidCallback onLook;
+  final ValueChanged<PhoneModel> onModel;
+  final VoidCallback onLanguage;
   final VoidCallback onContributors;
   final VoidCallback onLicences;
 
   const CalmSettings({
     super.key,
-    required this.version,
+    required this.controller,
     required this.onLook,
+    required this.onModel,
+    required this.onLanguage,
     required this.onContributors,
     required this.onLicences,
   });
@@ -30,10 +36,13 @@ class CalmSettings extends StatelessWidget {
         const SentenceLine(text: 'Look'),
         SentenceLine(text: LookScope.of(context).look.label, onTap: onLook),
         SentenceLine(text: lookName(context), onTap: onLook),
-        const SizedBox(height: 16),
-        const CloudKeyTile(),
+        CalmModels(
+          controller: controller,
+          onModel: onModel,
+          onLanguage: onLanguage,
+        ),
         CalmAbout(
-          version: version,
+          version: controller.version,
           onContributors: onContributors,
           onLicences: onLicences,
         ),

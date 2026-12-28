@@ -22,7 +22,15 @@ void main() {
       for (final tab in ['Recorder', 'Notes', 'Settings']) {
         await openTab(tester, tab);
       }
-      await tester.tap(find.text('Dark, Green'));
+      final lookName = find.text('Dark, Green');
+      await tester.scrollUntilVisible(
+        lookName,
+        100,
+        scrollable: find.byType(Scrollable).hitTestable().last,
+      );
+      await tester.ensureVisible(lookName);
+      await tester.pumpAndSettle();
+      await tester.tap(lookName);
       await tester.pumpAndSettle();
 
       expect(tester.takeException(), isNull);

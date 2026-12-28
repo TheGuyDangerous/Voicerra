@@ -4,9 +4,6 @@ import 'package:voicerra/utils/messages.dart';
 
 const String microphoneDenied =
     'Voicerra cannot hear you. Allow the microphone in Settings.';
-const String speechDenied =
-    'Voicerra cannot listen. Allow speech recognition in Settings.';
-const String speechMissing = 'This device has no speech recognition.';
 const String speechStopped = 'Voicerra stopped listening. Please try again.';
 
 Future<bool> askForMicrophone(BuildContext context) async {
