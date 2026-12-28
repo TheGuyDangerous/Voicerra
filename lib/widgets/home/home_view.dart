@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:voicerra/models/listening_step.dart';
 import 'package:voicerra/screens/home/listening_controller.dart';
 import 'package:voicerra/screens/recorder/recording_texts.dart';
 import 'package:voicerra/screens/texts/all_texts_screen.dart';
@@ -6,10 +7,8 @@ import 'package:voicerra/screens/texts/file_controller.dart';
 import 'package:voicerra/screens/texts/text_screen.dart';
 import 'package:voicerra/screens/translate/translate_screen.dart';
 import 'package:voicerra/services/speech/speech_settings.dart';
-import 'package:voicerra/widgets/common/by_look.dart';
-import 'package:voicerra/widgets/home/calm/calm_home.dart';
 import 'package:voicerra/widgets/home/home_actions.dart';
-import 'package:voicerra/widgets/home/studio/studio_home.dart';
+import 'package:voicerra/widgets/home/home_columns.dart';
 import 'package:voicerra/widgets/languages/language_sheet.dart';
 
 class HomeView extends StatelessWidget {
@@ -41,54 +40,46 @@ class HomeView extends StatelessWidget {
     if (isChanged && controller.isOn) await controller.restart();
   }
 
-  void _open(BuildContext context, Widget page) {
-    Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
+  HomeActions _actions(BuildContext context) {
+    final library = controller.library;
+    return HomeActions(
+      onListen: onListen,
+      onOpenFile: onOpenFile,
+      onLanguage: () => _chooseLanguage(context),
+      onTranslate: () => Navigator.of(
+        context,
+      ).push(MaterialPageRoute<void>(builder: (_) => const TranslateScreen())),
+      onText: (text) => openText(context, text, library: library),
+      onJob: (job) =>
+          openText(context, job.writer.text, library: library, job: job),
+      onAllTexts: () => openAllTexts(context, library, onOpenFile),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final library = controller.library;
-    final settings = SpeechSettings.instance;
-    final actions = HomeActions(
-      onListen: onListen,
-      onOpenFile: onOpenFile,
-      onLanguage: () => _chooseLanguage(context),
-      onTranslate: () => _open(context, const TranslateScreen()),
-      onText: (text) => openText(context, text, library: library),
-      onJob: (job) =>
-          openText(context, job.writer.text, library: library, job: job),
-      onAllTexts: () => _open(
-        context,
-        AllTextsScreen(library: library, onOpenFile: onOpenFile),
-      ),
-    );
+    final actions = _actions(context);
 
     return ListenableBuilder(
       listenable: _changes,
       builder: (context, _) {
         final recorded = RecordingTexts.instance.job;
         final job = files.isBusy ? files.job : recorded;
-        final hidden = {job?.writer.id, recorded?.writer.id};
+        final hidden = {
+          job?.writer.id,
+          recorded?.writer.id,
+          if (controller.step != ListeningStep.off) controller.writer?.id,
+        };
         final texts = library.texts
             .where((text) => !hidden.contains(text.id))
             .toList();
-        return ByLook(
-          calm: CalmHome(
-            controller: controller,
-            language: settings.value,
-            texts: texts,
-            job: job,
-            scroll: scroll,
-            actions: actions,
-          ),
-          studio: StudioHome(
-            controller: controller,
-            language: settings.value,
-            texts: texts,
-            job: job,
-            scroll: scroll,
-            actions: actions,
-          ),
+        return HomeColumns(
+          controller: controller,
+          texts: texts,
+          job: job,
+          scroll: scroll,
+          actions: actions,
         );
       },
     );
