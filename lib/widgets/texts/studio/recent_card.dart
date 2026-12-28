@@ -26,25 +26,28 @@ class RecentCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: 6,
         children: [
-          Row(
-            spacing: 12,
-            children: [
-              Expanded(
-                child: Text(
+          SizedBox(
+            width: double.infinity,
+            child: Wrap(
+              spacing: 12,
+              runSpacing: 2,
+              alignment: WrapAlignment.spaceBetween,
+              children: [
+                Text(
                   _label,
-                  maxLines: 1,
+                  maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: theme.textTheme.titleSmall?.copyWith(
                     fontWeight: FontWeight.w600,
                     color: theme.colorScheme.primary,
                   ),
                 ),
-              ),
-              Text(
-                '$when  ·  ${formatTime(text.length)}',
-                style: theme.textTheme.titleSmall,
-              ),
-            ],
+                Text(
+                  '$when  ·  ${formatTime(text.length)}',
+                  style: theme.textTheme.titleSmall,
+                ),
+              ],
+            ),
           ),
           Text(
             text.opening,

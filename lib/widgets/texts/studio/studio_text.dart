@@ -17,7 +17,7 @@ import 'package:voicerra/widgets/texts/translation_progress.dart';
 class StudioText extends StatelessWidget {
   static const int _piecesPerCard = 20;
 
-  final String title;
+  final String name;
   final Widget button;
   final SavedText text;
   final List<SpeechPiece> pieces;
@@ -27,7 +27,7 @@ class StudioText extends StatelessWidget {
 
   const StudioText({
     super.key,
-    required this.title,
+    required this.name,
     required this.button,
     required this.text,
     required this.pieces,
@@ -53,9 +53,11 @@ class StudioText extends StatelessWidget {
     final canRead = pieces.isNotEmpty && !isBusy;
 
     return PageFrame(
-      title: title,
+      title: 'Transcript',
       button: button,
       children: [
+        if (name.isNotEmpty)
+          Text(name, style: Theme.of(context).textTheme.headlineMedium),
         SpokenCard(
           text: text,
           reading: _isShown ? translation?.language : null,

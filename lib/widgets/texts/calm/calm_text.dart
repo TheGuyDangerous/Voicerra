@@ -14,7 +14,7 @@ import 'package:voicerra/widgets/texts/text_actions.dart';
 import 'package:voicerra/widgets/texts/translation_progress.dart';
 
 class CalmText extends StatelessWidget {
-  final String title;
+  final String name;
   final Widget button;
   final SavedText text;
   final List<SpeechPiece> pieces;
@@ -24,7 +24,7 @@ class CalmText extends StatelessWidget {
 
   const CalmText({
     super.key,
-    required this.title,
+    required this.name,
     required this.button,
     required this.text,
     required this.pieces,
@@ -44,10 +44,11 @@ class CalmText extends StatelessWidget {
     final when = formatSpokenAt(text.createdTime, DateTime.now());
 
     return PageFrame(
-      title: title,
+      title: 'Transcript',
       button: button,
       dock: TextDock(actions: actions, canDelete: !(job?.isRunning ?? false)),
       children: [
+        if (name.isNotEmpty) Text(name, style: theme.textTheme.displaySmall),
         Text(
           '$when, ${formatLength(text.length)}',
           style: theme.textTheme.bodyMedium,
