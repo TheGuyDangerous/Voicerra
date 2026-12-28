@@ -7,11 +7,13 @@ import 'package:voicerra/services/speech/microphone_turn.dart';
 class RecordingDevice {
   static const BackgroundRecording _background = BackgroundRecording();
   static const Duration _levelTime = Duration(milliseconds: 100);
-  static const RecordConfig _config = RecordConfig(
+  static RecordConfig get _config => RecordConfig(
     encoder: AudioEncoder.wav,
     sampleRate: RecordingsService.sampleRate,
     numChannels: 1,
-    audioInterruption: AudioInterruptionMode.pauseResume,
+    audioInterruption: defaultTargetPlatform == TargetPlatform.android
+        ? AudioInterruptionMode.none
+        : AudioInterruptionMode.pauseResume,
     audioRouteChange: AudioRouteChangeMode.follow,
   );
 

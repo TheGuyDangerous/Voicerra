@@ -17,6 +17,11 @@ class RecordingDrafts {
 
   Future<File> file() => library.files.draft();
 
+  Future<String> open() async {
+    await recover();
+    return (await file()).path;
+  }
+
   Future<void> keepMarks(List<Duration> marks) =>
       library.database.save(RecordingDetails(name: _name, marks: marks));
 

@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/screens/recorder/recorder_controller.dart';
+import 'package:voicerra/screens/recorder/recording_editor.dart';
 import 'package:voicerra/screens/recorder/recording_texts.dart';
 import 'package:voicerra/utils/messages.dart';
 import 'package:voicerra/widgets/recorder/delete_dialog.dart';
@@ -20,11 +21,22 @@ Future<void> saveRecording(
   if (title == null || !context.mounted) return;
   await attempt(context, () async {
     final recording = await recorder.save(title);
-    if (recording != null) texts.write(recording).ignore();
+    if (recording == null) return _nameEnded(recorder, texts, title.trim());
+    texts.write(recording).ignore();
   }, onError: 'The recording could not be saved.');
   if (!context.mounted) return;
   const message = 'The recording was saved under its date.';
   await recoverRecording(context, recorder, texts, message);
+}
+
+Future<void> _nameEnded(
+  RecorderController recorder,
+  RecordingTexts texts,
+  String title,
+) async {
+  final ended = recorder.ended;
+  if (ended == null || title.isEmpty) return;
+  await RecordingEditor(texts).rename(ended, title);
 }
 
 Future<void> discardRecording(
