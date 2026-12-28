@@ -13,8 +13,11 @@ class SteadyWork {
     _over ??= Completer();
   }
 
-  void end() => _ending = Timer(_pause, () {
-    _over?.complete();
-    _over = null;
-  });
+  void end() {
+    _ending?.cancel();
+    _ending = Timer(_pause, () {
+      _over?.complete();
+      _over = null;
+    });
+  }
 }

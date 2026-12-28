@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:voicerra/models/speech_reply.dart';
+import 'package:voicerra/services/models/steady_work.dart';
 import 'package:voicerra/services/speech/speech_session.dart';
 
 class SpeechSessions {
@@ -9,6 +10,7 @@ class SpeechSessions {
 
   final void Function() onStuck;
   final void Function() onIdle;
+  final SteadyWork steady = SteadyWork();
   final Map<int, SpeechSession> _open = {};
   final Set<int> _finishing = {};
   Completer<void>? _done;
@@ -22,6 +24,7 @@ class SpeechSessions {
 
   void add(SpeechSession session) {
     stopWaiting();
+    steady.start();
     _open[session.id] = session;
   }
 
@@ -41,6 +44,7 @@ class SpeechSessions {
     }
     _watch();
     if (_open.isNotEmpty) return;
+    steady.end();
     _done?.complete();
     _done = null;
     stopWaiting();

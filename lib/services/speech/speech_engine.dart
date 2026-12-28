@@ -31,11 +31,11 @@ class SpeechEngine extends LargeModel {
       _start(SpeechAction.readFile, language, path);
 
   @override
-  Future<void>? get work => _sessions.over;
+  Future<void>? get work => _sessions.steady.over;
 
   @override
   Future<void> leave() async {
-    await work;
+    await _sessions.over;
     await close();
   }
 

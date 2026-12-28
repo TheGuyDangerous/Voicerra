@@ -19,8 +19,11 @@ class TextLine extends StatelessWidget {
         spacing: 12,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(
+          Container(
             padding: const EdgeInsets.only(top: 5),
+            constraints: BoxConstraints(
+              minWidth: MediaQuery.textScalerOf(context).scale(34),
+            ),
             child: Text(
               formatTime(piece.start),
               style: theme.textTheme.titleSmall?.copyWith(color: color),

@@ -15,7 +15,10 @@ class LoadedTranslator {
 
   const LoadedTranslator._(this._engine);
 
-  static Future<LoadedTranslator> load(String path) async {
+  static Future<LoadedTranslator> load(String path) =>
+      _open(path).onError<LlamaException>((_, _) => _open(path));
+
+  static Future<LoadedTranslator> _open(String path) async {
     final model = LlamaModel(ModelSource.path(path));
     return LoadedTranslator._(await LlamaEngine.load(model, params: _loading));
   }

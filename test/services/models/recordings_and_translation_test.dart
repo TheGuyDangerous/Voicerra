@@ -22,7 +22,7 @@ void endWhenAsked((SendPort, String, String?) setup) {
 }
 
 void main() {
-  test('a translation waits for a recording and makes room again', () async {
+  test('a translation waits for all recordings and makes room again', () async {
     ModelTurn.instance = ModelTurn();
     final models = <FakeTranslator>[];
     final speech = SpeechEngine(folder: () async => '', run: endWhenAsked);
@@ -44,6 +44,11 @@ void main() {
     expect((models.length, translation.isWaiting.value), (0, true));
 
     recording.finish();
+    await Future<void>.delayed(const Duration(milliseconds: 300));
+    final second = speech.transcribe('next.wav');
+    await Future<void>.delayed(const Duration(milliseconds: 300));
+    expect(models, isEmpty);
+    second.finish();
     expect(await words, 'Hindi: One.');
     expect((models.length, translation.isWaiting.value), (1, false));
 
