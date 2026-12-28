@@ -43,10 +43,9 @@ class AudioScreenState extends State<AudioScreen> {
 
   Future<void> _load() async {
     await attempt(context, () async {
-      await _player.load(widget.audio.path);
-      if (mounted && widget.startsPlaying && !isAppHidden) {
-        await _player.toggle();
-      }
+      await _player.load(widget.audio.path, start: widget.start);
+      if (!mounted || isAppHidden || !Visibility.of(context)) return;
+      if (widget.startsPlaying) await _player.toggle();
     }, onError: 'This audio could not be played.');
   }
 

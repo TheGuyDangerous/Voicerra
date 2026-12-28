@@ -1,5 +1,7 @@
+import 'package:voicerra/models/text_piece.dart';
 import 'package:voicerra/models/voice.dart';
 import 'package:voicerra/models/voice_kind.dart';
+import 'package:voicerra/models/voice_line.dart';
 
 class VoiceOrder {
   final String title;
@@ -13,6 +15,12 @@ class VoiceOrder {
     required this.language,
     required this.voice,
   });
+
+  VoiceLine lineOf(TextPiece piece) => VoiceLine(
+    text: text.substring(piece.start, piece.end).trim(),
+    language: language,
+    voice: voice,
+  );
 
   VoiceKind? kind({required bool canReadHindi}) {
     if (!voice.isOwn) return VoiceKind.ready;

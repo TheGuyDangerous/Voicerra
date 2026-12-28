@@ -11,11 +11,13 @@ import 'package:voicerra/utils/messages.dart';
 Future<void> openAudio(
   BuildContext context,
   MadeAudio audio, {
+  Duration start = Duration.zero,
   bool startsPlaying = false,
 }) {
   return Navigator.of(context).push(
     MaterialPageRoute<void>(
-      builder: (_) => AudioScreen(audio: audio, startsPlaying: startsPlaying),
+      builder: (_) =>
+          AudioScreen(audio: audio, start: start, startsPlaying: startsPlaying),
     ),
   );
 }

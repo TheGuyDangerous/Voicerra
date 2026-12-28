@@ -4,11 +4,13 @@ import 'package:voicerra/screens/voice/audio_screen_state.dart';
 
 class AudioScreen extends StatefulWidget {
   final MadeAudio audio;
+  final Duration start;
   final bool startsPlaying;
 
   const AudioScreen({
     super.key,
     required this.audio,
+    this.start = Duration.zero,
     this.startsPlaying = false,
   });
 
