@@ -23,6 +23,8 @@ dependencies:
   iconsax_flutter: ^1.0.1
   intl: ^0.20.3
   just_audio: ^0.10.6
+  llamadart: 0.38.0
+  llamadart_llama_cpp_flutter: 0.38.0
   material_color_utilities: ^0.13.0
   material_ui: ^1.14.0
   package_info_plus: ^10.2.2
@@ -44,6 +46,15 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   sqflite_common_ffi: ^2.4.8
+
+hooks:
+  user_defines:
+    llamadart:
+      llamadart_native_runtimes: [llama_cpp]
+      llamadart_native_backends:
+        platforms:
+          android-arm64: [cpu]
+          android-x64: [cpu]
 
 flutter:
   uses-material-design: true
