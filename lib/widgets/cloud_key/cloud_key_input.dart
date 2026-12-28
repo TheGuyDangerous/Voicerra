@@ -22,7 +22,7 @@ class CloudKeyInput extends StatelessWidget {
         decoration: InputDecoration(
           border: const OutlineInputBorder(),
           enabledBorder: OutlineInputBorder(
-            borderSide: BorderSide(color: theme.colorScheme.inversePrimary),
+            borderSide: BorderSide(color: theme.colorScheme.outline),
           ),
           labelText: 'Service-account key (JSON)',
           hintText: '{"type": "service_account", ...}',

@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/screens/cloud_key/cloud_key_screen.dart';
 import 'package:voicerra/services/cloud_key_service.dart';
+import 'package:voicerra/widgets/common/item_row.dart';
 import 'package:voicerra/widgets/settings/cloud_key_tile.dart';
-import 'package:voicerra/widgets/settings/settings_tile.dart';
 
 class CloudKeyTileState extends State<CloudKeyTile> {
   bool _hasKey = false;
@@ -26,8 +26,8 @@ class CloudKeyTileState extends State<CloudKeyTile> {
 
   @override
   Widget build(BuildContext context) {
-    return SettingsTile(
-      icon: const Icon(Icons.cloud_outlined),
+    return ItemRow(
+      icon: Icons.cloud_outlined,
       title: 'Online transcription',
       subtitle: _hasKey
           ? 'Google Cloud key configured'

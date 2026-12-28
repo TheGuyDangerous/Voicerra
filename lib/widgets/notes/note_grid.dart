@@ -12,18 +12,16 @@ class NoteGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MasonryGridView.count(
-      padding: const EdgeInsets.fromLTRB(8, 0, 8, 24),
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      padding: EdgeInsets.zero,
       itemCount: notes.length,
       crossAxisCount: 2,
-      mainAxisSpacing: 4,
-      crossAxisSpacing: 4,
+      mainAxisSpacing: 12,
+      crossAxisSpacing: 12,
       itemBuilder: (context, index) {
         final note = notes[index];
-        return NoteCard(
-          note: note,
-          index: index,
-          onTap: () => onSelected(note),
-        );
+        return NoteCard(note: note, onTap: () => onSelected(note));
       },
     );
   }

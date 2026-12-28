@@ -1,7 +1,6 @@
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/models/note.dart';
-import 'package:voicerra/theme/app_colors.dart';
 
 class NoteBody extends StatelessWidget {
   final Note note;
@@ -18,7 +17,7 @@ class NoteBody extends StatelessWidget {
         Text(
           note.title,
           style: theme.textTheme.titleLarge?.copyWith(
-            color: mutedText,
+            color: theme.colorScheme.onSurfaceVariant,
             fontWeight: FontWeight.bold,
           ),
         ),

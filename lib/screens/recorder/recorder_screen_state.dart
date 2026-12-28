@@ -8,8 +8,10 @@ import 'package:voicerra/services/recordings_service.dart';
 import 'package:voicerra/utils/messages.dart';
 import 'package:voicerra/utils/permissions.dart';
 import 'package:voicerra/utils/recording_names.dart';
-import 'package:voicerra/widgets/common/sliding_panel.dart';
-import 'package:voicerra/widgets/recorder/recorder_body.dart';
+import 'package:voicerra/widgets/common/page_frame.dart';
+import 'package:voicerra/widgets/recorder/recorder_controls.dart';
+import 'package:voicerra/widgets/recorder/recorder_status.dart';
+import 'package:voicerra/widgets/recorder/recorder_timer.dart';
 import 'package:voicerra/widgets/recorder/recording_list.dart';
 import 'package:voicerra/widgets/recorder/title_sheet.dart';
 
@@ -66,10 +68,9 @@ class RecorderScreenState extends State<RecorderScreen> {
       label: 'Name the recording',
     );
     if (title == null || !mounted) return;
-    final name = recordingTitle(title, DateTime.now());
     await attempt(
       context,
-      () => _recorder.save(name),
+      () => _recorder.save(recordingTitle(title, DateTime.now())),
       onError: 'The recording could not be saved.',
     );
     await _recoverDraft('The recording was saved under its date.');
@@ -77,23 +78,23 @@ class RecorderScreenState extends State<RecorderScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      resizeToAvoidBottomInset: false,
-      body: SlidingPanel(
-        body: RecorderBody(
-          recorder: _recorder,
-          onRecord: _record,
-          onSave: _save,
-        ),
-        children: [
-          RecordingList(
-            recordings: _recordings,
-            player: _player,
-            recorder: _recorder,
-            onChanged: _loadRecordings,
-          ),
-        ],
+    return PageFrame(
+      title: 'Recorder',
+      button: RecorderStatus(
+        recorder: _recorder,
+        onRecord: _record,
+        onSave: _save,
       ),
+      children: [
+        RecorderTimer(stopWatch: _recorder.stopWatch),
+        RecorderControls(recorder: _recorder, onRecord: _record, onSave: _save),
+        RecordingList(
+          recordings: _recordings,
+          player: _player,
+          recorder: _recorder,
+          onChanged: _loadRecordings,
+        ),
+      ],
     );
   }
 }

@@ -7,11 +7,12 @@ class EmptyNotes extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final color = theme.colorScheme.secondaryContainer;
+    final color = theme.colorScheme.outline;
 
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
+        const SizedBox(width: double.infinity, height: 120),
         Icon(Iconsax.note_1_copy, color: color, size: 120),
         const SizedBox(height: 20),
         Text(

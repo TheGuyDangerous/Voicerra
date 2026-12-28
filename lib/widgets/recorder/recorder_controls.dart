@@ -55,7 +55,6 @@ class RecorderControls extends StatelessWidget {
             icon: recorder.isRecording
                 ? Icons.pause
                 : Icons.fiber_manual_record,
-            color: recorder.isRecording ? Colors.red : Colors.green,
             tooltip: recorder.isRecording ? 'Pause' : 'Record',
             onPressed: () => _pressMain(context),
           ),

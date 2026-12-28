@@ -24,11 +24,11 @@ class TranslateInput extends StatelessWidget {
           onChanged: onChanged,
           minLines: 5,
           maxLines: 5,
-          style: theme.textTheme.displayLarge,
+          style: theme.textTheme.titleLarge,
           decoration: InputDecoration(
             hintText: 'Enter text',
-            hintStyle: theme.textTheme.displayLarge?.copyWith(
-              color: theme.colorScheme.inversePrimary,
+            hintStyle: theme.textTheme.titleLarge?.copyWith(
+              color: theme.colorScheme.outline,
             ),
             border: InputBorder.none,
           ),

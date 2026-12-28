@@ -35,14 +35,14 @@ class RecordingTile extends StatelessWidget {
 
     return Card(
       elevation: 0,
-      color: theme.colorScheme.onTertiary,
-      margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      color: theme.colorScheme.surfaceContainerHigh,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      margin: const EdgeInsets.symmetric(vertical: 5),
       child: ListTile(
         contentPadding: const EdgeInsets.fromLTRB(12, 10, 4, 10),
         leading: RoundButton(
           size: 48,
           icon: isPlaying ? Icons.stop : Icons.play_arrow,
-          color: Colors.green,
           tooltip: isPlaying ? 'Stop' : 'Play',
           onPressed: canPlay
               ? () => attempt(

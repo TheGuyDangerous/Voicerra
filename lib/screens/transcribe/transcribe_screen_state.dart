@@ -8,9 +8,7 @@ import 'package:voicerra/services/cloud_key_service.dart';
 import 'package:voicerra/utils/clipboard.dart';
 import 'package:voicerra/utils/transcription_error.dart';
 import 'package:voicerra/widgets/common/header_button.dart';
-import 'package:voicerra/widgets/common/page_header.dart';
-import 'package:voicerra/widgets/common/sliding_panel.dart';
-import 'package:voicerra/widgets/common/transcript_header.dart';
+import 'package:voicerra/widgets/common/page_frame.dart';
 import 'package:voicerra/widgets/common/transcript_text.dart';
 import 'package:voicerra/widgets/transcribe/transcribe_actions.dart';
 
@@ -62,36 +60,24 @@ class TranscribeScreenState extends State<TranscribeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      resizeToAvoidBottomInset: false,
-      body: SlidingPanel(
-        body: Column(
-          children: [
-            PageHeader(
-              title: 'Online\nTranscriber',
-              trailing: HeaderButton(
-                icon: Iconsax.copy_copy,
-                tooltip: 'Copy text',
-                onTap: () => copyToClipboard(_text),
-              ),
-            ),
-            if (_isReady)
-              Expanded(
-                child: TranscribeActions(
-                  hasKey: _key != null,
-                  isTranscribing: _isTranscribing,
-                  onKeyChanged: _loadKey,
-                  onPickFile: _pickFile,
-                  onRecordingPicked: _transcribe,
-                ),
-              ),
-          ],
-        ),
-        children: [
-          TranscriptHeader(text: _text),
-          TranscriptText(text: _text),
-        ],
+    return PageFrame(
+      title: 'Audio file',
+      button: HeaderButton(
+        icon: Iconsax.copy_copy,
+        tooltip: 'Copy text',
+        onTap: () => copyToClipboard(_text),
       ),
+      children: [
+        if (_isReady)
+          TranscribeActions(
+            hasKey: _key != null,
+            isTranscribing: _isTranscribing,
+            onKeyChanged: _loadKey,
+            onPickFile: _pickFile,
+            onRecordingPicked: _transcribe,
+          ),
+        TranscriptText(text: _text),
+      ],
     );
   }
 }

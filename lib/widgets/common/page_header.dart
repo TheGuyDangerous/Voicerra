@@ -1,4 +1,7 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:voicerra/theme/look.dart';
+import 'package:voicerra/theme/look_scope.dart';
+import 'package:voicerra/widgets/common/back_arrow.dart';
 
 class PageHeader extends StatelessWidget {
   final String title;
@@ -9,17 +12,25 @@ class PageHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final isCalm = LookScope.of(context).look == Look.calm;
+    final canGoBack = ModalRoute.canPopOf(context) ?? false;
 
     return Padding(
-      padding: const EdgeInsets.all(25),
+      padding: isCalm
+          ? const EdgeInsets.fromLTRB(28, 20, 28, 24)
+          : const EdgeInsets.fromLTRB(33, 25, 25, 25),
       child: Row(
         children: [
+          if (canGoBack) const BackArrow(),
           Expanded(
-            child: Padding(
-              padding: const EdgeInsets.only(left: 8),
-              child: Text(title, style: theme.textTheme.headlineLarge),
+            child: Text(
+              title,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: theme.textTheme.headlineLarge,
             ),
           ),
+          const SizedBox(width: 16),
           trailing,
         ],
       ),

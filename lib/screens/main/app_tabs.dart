@@ -1,0 +1,23 @@
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
+import 'package:iconsax_flutter/iconsax_flutter.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:voicerra/models/app_tab.dart';
+import 'package:voicerra/screens/home/home_screen.dart';
+import 'package:voicerra/screens/notes/notes_screen.dart';
+import 'package:voicerra/screens/recorder/recorder_screen.dart';
+import 'package:voicerra/screens/settings/settings_screen.dart';
+
+const List<AppTab> appTabs = [
+  AppTab(label: 'Home', icon: Icons.home_outlined, page: HomeScreen()),
+  AppTab(
+    label: 'Recorder',
+    icon: FluentIcons.record_12_regular,
+    page: RecorderScreen(),
+  ),
+  AppTab(label: 'Notes', icon: Iconsax.note_copy, page: NotesScreen()),
+  AppTab(
+    label: 'Settings',
+    icon: Iconsax.setting_2_copy,
+    page: SettingsScreen(),
+  ),
+];

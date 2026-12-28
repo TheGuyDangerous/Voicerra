@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:voicerra/theme/app_colors.dart';
 
 class NoteForm extends StatelessWidget {
   final TextEditingController title;
@@ -24,7 +23,7 @@ class NoteForm extends StatelessWidget {
             controller: title,
             textInputAction: TextInputAction.next,
             style: theme.textTheme.titleLarge?.copyWith(
-              color: mutedText,
+              color: theme.colorScheme.onSurfaceVariant,
               fontWeight: FontWeight.bold,
             ),
             decoration: const InputDecoration(
