@@ -1,13 +1,14 @@
+import 'dart:math';
+
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/widgets/common/app_sheet.dart';
 import 'package:voicerra/widgets/recorder/title_sheet.dart';
 
 class TitleSheetState extends State<TitleSheet> {
-  static const int _mostLetters = 30;
-
+  late final int _mostLetters = max(30, widget.initial.characters.length);
   late final TextEditingController _controller = TextEditingController(
-    text: widget.initial.length > _mostLetters ? '' : widget.initial,
+    text: widget.initial,
   );
 
   @override
@@ -28,7 +29,7 @@ class TitleSheetState extends State<TitleSheet> {
           maxLength: _mostLetters,
           inputFormatters: [
             FilteringTextInputFormatter.allow(
-              RegExp(r'[\p{L}\p{M}\p{N} ]', unicode: true),
+              RegExp(r'[\p{L}\p{M}\p{N} _,()-]', unicode: true),
             ),
           ],
           textCapitalization: TextCapitalization.sentences,
