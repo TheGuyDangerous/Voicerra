@@ -1,8 +1,8 @@
 import 'dart:io';
 
-import 'package:audio_session/audio_session.dart';
 import 'package:flutter/foundation.dart';
 import 'package:just_audio/just_audio.dart';
+import 'package:voicerra/utils/prepare_playing.dart';
 
 class PlayerController with ChangeNotifier {
   AudioPlayer? _player;
@@ -13,8 +13,7 @@ class PlayerController with ChangeNotifier {
     final wasPlaying = playingPath == recording.path;
     await stop();
     if (wasPlaying) return;
-    final session = await AudioSession.instance;
-    await session.configure(const AudioSessionConfiguration.speech());
+    await preparePlaying();
     final player = AudioPlayer();
     _player = player;
     try {

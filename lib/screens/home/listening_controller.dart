@@ -4,6 +4,7 @@ import 'package:voicerra/models/saved_text.dart';
 import 'package:voicerra/screens/home/listening_talk.dart';
 import 'package:voicerra/screens/home/phone_listening.dart';
 import 'package:voicerra/services/speech/microphone.dart';
+import 'package:voicerra/services/speech/microphone_turn.dart';
 import 'package:voicerra/services/speech/speech_engine.dart';
 import 'package:voicerra/services/speech/speech_settings.dart';
 import 'package:voicerra/services/texts/text_library.dart';
@@ -34,6 +35,7 @@ class ListeningController with ChangeNotifier {
 
   Future<void> start([TextWriter? writer]) async {
     if (isOn) return;
+    MicrophoneTurn.instance.use(stop);
     final talk = _talk = ListeningTalk(writer ?? TextWriter(library));
     _show(ListeningStep.listening);
     final language = await SpeechSettings.instance.load();

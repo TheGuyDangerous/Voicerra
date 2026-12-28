@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:voicerra/services/speech/microphone_turn.dart';
 
 Future<void> attempt(
   BuildContext context,
@@ -7,6 +8,8 @@ Future<void> attempt(
 }) async {
   try {
     await action();
+  } on MicrophoneTaken {
+    if (context.mounted) showMessage(context, MicrophoneTaken.message);
   } catch (_) {
     if (context.mounted) showMessage(context, onError);
   }

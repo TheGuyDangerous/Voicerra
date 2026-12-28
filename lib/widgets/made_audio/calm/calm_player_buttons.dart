@@ -1,6 +1,7 @@
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/screens/voice/audio_player_controller.dart';
+import 'package:voicerra/utils/messages.dart';
 import 'package:voicerra/widgets/made_audio/calm/player_button.dart';
 import 'package:voicerra/widgets/made_audio/speed_label.dart';
 
@@ -36,7 +37,11 @@ class CalmPlayerButtons extends StatelessWidget {
         ),
         PlayerButton(
           tooltip: player.isPlaying ? 'Pause' : 'Play',
-          onTap: player.toggle,
+          onTap: () => attempt(
+            context,
+            player.toggle,
+            onError: 'This audio could not be played.',
+          ),
           child: Icon(
             player.isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,
             size: 48,
