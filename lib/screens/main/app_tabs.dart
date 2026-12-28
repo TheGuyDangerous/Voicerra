@@ -23,10 +23,16 @@ const List<AppTab> appTabs = [
     page: RecorderScreen(),
     isList: true,
   ),
-  AppTab(label: 'Notes', icon: Iconsax.note_copy, page: NotesScreen()),
+  AppTab(
+    label: 'Notes',
+    icon: Iconsax.note_copy,
+    page: NotesScreen(),
+    isList: true,
+  ),
   AppTab(
     label: 'Settings',
     icon: Iconsax.setting_2_copy,
     page: SettingsScreen(),
+    isList: true,
   ),
 ];

@@ -16,7 +16,9 @@ class LookSheet extends StatelessWidget {
 
     return AppSheet(
       title: 'Look',
-      subtitle: 'The page behind changes with every tap.',
+      subtitle: AppSheet.isPanel(context)
+          ? 'Every page changes with a tap.'
+          : 'The page behind changes with every tap.',
       children: [
         LookChoice(controller: controller),
         const SizedBox(height: 16),

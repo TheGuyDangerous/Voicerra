@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:voicerra/widgets/common/button_box.dart';
 
 class InstalledModel extends StatelessWidget {
   final VoidCallback onDelete;
@@ -7,9 +8,11 @@ class InstalledModel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return OutlinedButton(
-      onPressed: onDelete,
-      child: const Text('Delete from this phone'),
+    return ButtonBox(
+      child: OutlinedButton(
+        onPressed: onDelete,
+        child: const Text('Delete from this phone'),
+      ),
     );
   }
 }

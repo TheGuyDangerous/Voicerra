@@ -47,13 +47,13 @@ void main() {
   });
 
   testWidgets('a sheet stays narrow and in the middle', (tester) async {
-    await pumpApp(tester, size: sideways);
+    await pumpApp(tester, size: upright);
     await openTab(tester, 'Settings');
     await tester.tap(find.text('Dark, Green'));
     await tester.pumpAndSettle();
 
     final sheet = tester.getRect(find.byType(AppSheet));
     expect(sheet.width, lessThanOrEqualTo(560));
-    expect(sheet.center.dx, closeTo(sideways.width / 2, 1));
+    expect(sheet.center.dx, closeTo(upright.width / 2, 1));
   });
 }
