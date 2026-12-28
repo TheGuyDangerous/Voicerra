@@ -1,27 +1,39 @@
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/screens/texts/text_screen.dart';
-import 'package:voicerra/services/texts/text_library.dart';
+import 'package:voicerra/screens/translation/live_translation.dart';
 import 'package:voicerra/widgets/common/by_look.dart';
 import 'package:voicerra/widgets/common/header_button.dart';
 import 'package:voicerra/widgets/common/page_frame.dart';
 import 'package:voicerra/widgets/texts/calm/text_row.dart';
 import 'package:voicerra/widgets/texts/studio/recent_card.dart';
 
+Future<void> openAllTexts(
+  BuildContext context,
+  LiveTranslation live,
+  VoidCallback onOpenFile,
+) {
+  return Navigator.of(context).push(
+    MaterialPageRoute<void>(
+      builder: (_) => AllTextsScreen(live: live, onOpenFile: onOpenFile),
+    ),
+  );
+}
+
 class AllTextsScreen extends StatelessWidget {
-  final TextLibrary library;
+  final LiveTranslation live;
   final VoidCallback onOpenFile;
 
   const AllTextsScreen({
     super.key,
-    required this.library,
+    required this.live,
     required this.onOpenFile,
   });
 
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: library,
+      listenable: live.library,
       builder: (context, _) => PageFrame(
         title: 'Your texts',
         button: HeaderButton(
@@ -30,15 +42,15 @@ class AllTextsScreen extends StatelessWidget {
           onTap: onOpenFile,
         ),
         children: [
-          for (final text in library.texts)
+          for (final text in live.library.texts)
             ByLook(
               calm: TextRow(
                 text: text,
-                onTap: () => openText(context, text, library: library),
+                onTap: () => openText(context, text, live),
               ),
               studio: RecentCard(
                 text: text,
-                onTap: () => openText(context, text, library: library),
+                onTap: () => openText(context, text, live),
               ),
             ),
         ],

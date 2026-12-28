@@ -1,7 +1,7 @@
 import 'package:voicerra/services/models/large_model.dart';
 
 class ModelTurn {
-  static final ModelTurn instance = ModelTurn();
+  static ModelTurn instance = ModelTurn();
 
   LargeModel? _loaded;
   Future<void> _queue = Future.value();

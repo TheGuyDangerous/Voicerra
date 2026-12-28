@@ -19,11 +19,9 @@ void main() {
     first.show(isTranslated: false);
     expect(wordsOf(first), ['One.', 'Two.']);
 
-    final again = driver.open();
-    await again.load();
-    expect(again.started, [hindi]);
-    await again.choose(hindi);
-    expect(again.isComplete, isTrue);
+    final again = await driver.reopen();
+    expect((again.started.single, again.isShown), (hindi, true));
+    expect(wordsOf(again), ['Hindi: One.', 'Hindi: Two.']);
     expect(driver.model.asked, ['One.', 'Two.']);
   });
 

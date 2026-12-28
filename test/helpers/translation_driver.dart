@@ -1,5 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:voicerra/models/saved_text.dart';
 import 'package:voicerra/models/translation_languages.dart';
+import 'package:voicerra/screens/translation/live_translation.dart';
 import 'package:voicerra/screens/translation/text_translation.dart';
 import 'package:voicerra/services/texts/text_library.dart';
 import 'package:voicerra/services/texts/texts_database.dart';
@@ -23,6 +25,13 @@ class TranslationDriver {
     await saveText(driver.library, ['One.', 'Two.']);
     addTearDown(driver.engine.close);
     return driver;
+  }
+
+  Future<TextTranslation> reopen() async {
+    final live = LiveTranslation(library: library, engine: engine);
+    final translation = await live.open(const SavedText(id: 1));
+    addTearDown(translation.dispose);
+    return translation;
   }
 
   TextTranslation open() {

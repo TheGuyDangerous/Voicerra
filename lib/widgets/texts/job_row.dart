@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/screens/texts/file_transcriber.dart';
 import 'package:voicerra/widgets/common/by_look.dart';
+import 'package:voicerra/widgets/common/progress_line.dart';
 import 'package:voicerra/widgets/common/studio/studio_card.dart';
-import 'package:voicerra/widgets/texts/progress_line.dart';
 
 class JobRow extends StatelessWidget {
   final FileTranscriber job;

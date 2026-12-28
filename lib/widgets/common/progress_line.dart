@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 class ProgressLine extends StatelessWidget {
-  final double progress;
+  final double? progress;
 
   const ProgressLine({super.key, required this.progress});
 

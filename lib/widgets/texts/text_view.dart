@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/models/saved_text.dart';
 import 'package:voicerra/models/speech_piece.dart';
 import 'package:voicerra/screens/texts/file_transcriber.dart';
+import 'package:voicerra/screens/translation/text_translation.dart';
 import 'package:voicerra/services/speech/sound_file.dart';
 import 'package:voicerra/widgets/common/by_look.dart';
 import 'package:voicerra/widgets/common/header_button.dart';
@@ -14,6 +15,7 @@ class TextView extends StatelessWidget {
   final SavedText text;
   final List<SpeechPiece> pieces;
   final FileTranscriber? job;
+  final TextTranslation? translation;
   final TextActions actions;
 
   const TextView({
@@ -21,6 +23,7 @@ class TextView extends StatelessWidget {
     required this.text,
     required this.pieces,
     required this.job,
+    required this.translation,
     required this.actions,
   });
 
@@ -41,6 +44,7 @@ class TextView extends StatelessWidget {
         text: text,
         pieces: pieces,
         job: job,
+        translation: translation,
         actions: actions,
       ),
       studio: StudioText(
@@ -49,6 +53,7 @@ class TextView extends StatelessWidget {
         text: text,
         pieces: pieces,
         job: job,
+        translation: translation,
         actions: actions,
       ),
     );

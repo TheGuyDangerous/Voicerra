@@ -1,7 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:voicerra/models/speech_piece.dart';
 import 'package:voicerra/models/spoken_language.dart';
-import 'package:voicerra/models/translation_languages.dart';
 import 'package:voicerra/services/texts/translations.dart';
 import 'package:voicerra/services/translation/translated_pieces.dart';
 import 'package:voicerra/services/translation/translation_engine.dart';
@@ -14,38 +13,33 @@ class TextTranslation with ChangeNotifier {
   final List<SpeechPiece> original;
   final Translations store;
   final TranslationEngine engine;
-  final Map<int, String> _words = {};
-  List<SpokenLanguage> started = [];
+  final Map<int, String> _words;
+  final List<SpokenLanguage> started;
   SpokenLanguage? language;
-  bool isShown = false;
+  bool isShown;
   String? error;
   TranslationRun? _run;
-  bool _isDisposed = false;
 
   TextTranslation({
     required this.text,
     required this.original,
     required this.store,
     required this.engine,
-  });
+    List<SpokenLanguage>? started,
+    this.language,
+    Map<int, String>? words,
+  }) : started = started ?? [],
+       _words = words ?? {},
+       isShown = language != null;
 
   int get done => _words.length;
   int get total => original.length;
   bool get isWorking => _run != null;
   bool get isComplete => language != null && done == total;
+  bool get needsWork => !isComplete && (isShown || error != null);
   List<SpeechPiece> get pieces => isShown
       ? translatedPieces(original, _words, language: language!.code)
       : original;
-
-  Future<void> load() async {
-    final codes = await store.languagesOf(text);
-    if (_isDisposed) return;
-    started = [
-      for (final language in translationLanguages)
-        if (codes.contains(language.code)) language,
-    ];
-    notifyListeners();
-  }
 
   Future<void> choose(SpokenLanguage next) async {
     if (next.code == language?.code && (isWorking || isComplete)) {
@@ -60,6 +54,7 @@ class TextTranslation with ChangeNotifier {
       language: next,
       onWords: _add,
     );
+    if (!started.contains(next)) started.insert(0, next);
     _words.clear();
     language = next;
     error = null;
@@ -82,12 +77,12 @@ class TextTranslation with ChangeNotifier {
   void cancel() {
     _run?.stop();
     _run = null;
+    if (_words.isEmpty) isShown = false;
     notifyListeners();
   }
 
   @override
   void dispose() {
-    _isDisposed = true;
     _run?.stop();
     _run = null;
     super.dispose();

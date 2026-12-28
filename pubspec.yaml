@@ -37,7 +37,6 @@ dependencies:
   sherpa_onnx: 2.0.4
   sqflite: ^2.4.8
   stop_watch_timer: ^3.2.2
-  translator: ^1.0.4+1
   url_launcher: ^6.3.3
   wakelock_plus: ^1.8.2
 
