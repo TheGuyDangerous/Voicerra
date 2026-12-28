@@ -69,6 +69,7 @@ class MainScreenState extends State<MainScreen> {
                     navigatorKey: _navigators[index],
                     isSelected: index == _selectedIndex,
                     page: tab.page,
+                    isLockable: tab.isLockable,
                   ),
               ],
             ),

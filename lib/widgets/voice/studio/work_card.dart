@@ -1,12 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/models/voice_work.dart';
 import 'package:voicerra/widgets/common/studio/studio_card.dart';
+import 'package:voicerra/widgets/voice/voice_actions.dart';
 
 class WorkCard extends StatelessWidget {
   final VoiceWork work;
-  final VoidCallback onStop;
+  final VoiceActions actions;
 
-  const WorkCard({super.key, required this.work, required this.onStop});
+  const WorkCard({super.key, required this.work, required this.actions});
 
   @override
   Widget build(BuildContext context) {
@@ -21,10 +22,7 @@ class WorkCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               spacing: 10,
               children: [
-                Text(
-                  '${work.label}, ${work.percent}',
-                  style: theme.textTheme.titleMedium,
-                ),
+                Text(work.text, style: theme.textTheme.titleMedium),
                 LinearProgressIndicator(
                   minHeight: 8,
                   borderRadius: BorderRadius.circular(4),
@@ -34,8 +32,17 @@ class WorkCard extends StatelessWidget {
               ],
             ),
           ),
+          if (work.isReading)
+            IconButton(
+              onPressed: actions.onPause,
+              tooltip: work.isPaused ? 'Play' : 'Pause',
+              icon: Icon(
+                work.isPaused ? Icons.play_arrow_rounded : Icons.pause_rounded,
+                size: 28,
+              ),
+            ),
           IconButton(
-            onPressed: onStop,
+            onPressed: actions.onStop,
             tooltip: 'Stop',
             icon: const Icon(Icons.stop_rounded, size: 28),
           ),

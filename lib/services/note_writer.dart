@@ -5,5 +5,8 @@ class NoteWriter extends TextWriter {
   NoteWriter() : super(TextLibrary.instance);
 
   @override
+  bool get keepsText => false;
+
+  @override
   Future<void> save({int from = 0}) async {}
 }

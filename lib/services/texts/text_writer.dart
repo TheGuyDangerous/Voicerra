@@ -12,6 +12,8 @@ class TextWriter {
   TextWriter(this.library, {this.title = '', int? id})
     : id = id ?? DateTime.now().microsecondsSinceEpoch;
 
+  bool get keepsText => true;
+
   SavedText get text => SavedText.fromPieces(
     transcript.allPieces,
     id: id,

@@ -8,6 +8,7 @@ import 'package:voicerra/widgets/made_audio/share_button.dart';
 import 'package:voicerra/widgets/made_audio/studio/audio_stage.dart';
 import 'package:voicerra/widgets/made_audio/studio/export_card.dart';
 import 'package:voicerra/widgets/made_audio/studio/words_card.dart';
+import 'package:voicerra/widgets/made_audio/trim_row.dart';
 
 class StudioAudio extends StatelessWidget {
   final MadeAudio audio;
@@ -31,6 +32,7 @@ class StudioAudio extends StatelessWidget {
       children: [
         AudioStage(audio: audio, player: player, onDelete: actions.onDelete),
         WordsCard(audio: audio),
+        TrimRow(onTap: actions.onTrim),
         ExportCard(
           format: format,
           bytes: audio.sizeAs(format),

@@ -12,6 +12,7 @@ import '../../helpers/app_driver.dart';
 import '../../helpers/fake_notes.dart';
 import '../../helpers/fake_phone.dart';
 import '../../helpers/home_driver.dart';
+import '../../helpers/notes_tab.dart';
 
 void main() {
   late FakePhone phone;
@@ -23,7 +24,11 @@ void main() {
     testWidgets('${look.label} asks before it shows the notes', (tester) async {
       await phone.load();
       phone.answer = UnlockResult.failed;
-      await pumpScreen(tester, NotesScreen(library: library), look: look);
+      await pumpScreen(
+        tester,
+        notesTab(NotesScreen(library: library)),
+        look: look,
+      );
       expect(find.byTooltip('New note'), findsNothing);
 
       await tester.tap(find.text('Unlock'));
@@ -48,7 +53,7 @@ void main() {
       listening: home.controller,
       downloads: home.downloads,
     );
-    await pumpScreen(tester, screen);
+    await pumpScreen(tester, notesTab(screen));
     await tester.enterText(find.byType(TextField).last, 'Half a thou');
     phone.leave(tester);
     phone.comeBack(tester, after: 60);
@@ -66,7 +71,7 @@ void main() {
   ) async {
     await phone.load();
     await phone.lock.unlock();
-    await pumpScreen(tester, NotesScreen(library: library));
+    await pumpScreen(tester, notesTab(NotesScreen(library: library)));
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
     await tester.pump();
     expect(find.byTooltip('New note'), findsNothing);

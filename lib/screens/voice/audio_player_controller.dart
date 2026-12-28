@@ -24,11 +24,11 @@ class AudioPlayerController with ChangeNotifier {
       ? 0
       : (time.inMilliseconds / length.inMilliseconds).clamp(0, 1);
 
-  Future<void> load(String path) async {
+  Future<void> load(String path, {Duration start = Duration.zero}) async {
     _changes.add(_player.positionStream.listen(_showPosition));
     _changes.add(_player.playerStateStream.listen(_showState));
     levelsOfFile(path).then(_showLevels).ignore();
-    await _player.setFilePath(path);
+    await _player.setFilePath(path, initialPosition: start);
   }
 
   Future<void> toggle() async {

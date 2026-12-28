@@ -43,6 +43,31 @@ class MadeAudio {
     return text.length;
   }
 
+  MadeAudio trimmed(
+    Duration start,
+    Duration end, {
+    required String path,
+    required int bytes,
+  }) {
+    final first = pieces.indexWhere((piece) => piece.time > start);
+    final last = pieces.indexWhere((piece) => piece.time >= end);
+    final letters = first == 0 ? 0 : pieces[first - 1].end;
+    return MadeAudio(
+      path: path,
+      title: title,
+      text: text.substring(letters, pieces[last].end),
+      voiceId: voiceId,
+      voiceName: voiceName,
+      madeAt: madeAt,
+      bytes: bytes,
+      pieces: [
+        for (final piece in pieces.sublist(first, last))
+          ReadPiece(piece.end - letters, piece.time - start),
+        ReadPiece(pieces[last].end - letters, end - start),
+      ],
+    );
+  }
+
   factory MadeAudio.fromJson(String path, Map<String, Object?> json) {
     return MadeAudio(
       path: path,

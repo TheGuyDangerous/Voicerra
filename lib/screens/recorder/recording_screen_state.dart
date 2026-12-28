@@ -77,6 +77,7 @@ class RecordingScreenState extends State<RecordingScreen> {
         onReadingLanguage: _translate,
         onTranslate: () => _translate(_controller.translation?.language),
         onShare: () => shareRecording(context, _controller),
+        onRead: () => readRecording(context, _controller),
         onCopy: () => copyToClipboard(plainText(_controller.pieces)),
         onSaveAsNote: () => saveRecordingAsNote(
           context,

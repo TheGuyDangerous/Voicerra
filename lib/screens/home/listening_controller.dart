@@ -40,7 +40,7 @@ class ListeningController with ChangeNotifier {
     _show(ListeningStep.listening);
     final language = await SpeechSettings.instance.load();
     if (!isOn || _talk != talk) return;
-    final session = talk.follow(
+    talk.follow(
       engine.listen(language: language.code),
       onChanged: notifyListeners,
       onError: () => _fail(talk),
@@ -48,7 +48,7 @@ class ListeningController with ChangeNotifier {
     );
     try {
       await microphone.start(
-        onAudio: session.hear,
+        onAudio: talk.hear,
         onStep: _show,
         onEnded: () => _fail(talk),
       );
@@ -79,7 +79,7 @@ class ListeningController with ChangeNotifier {
 
   Future<void> _close(ListeningTalk talk) async {
     try {
-      await talk.writer.finish();
+      await talk.finish();
     } catch (_) {
       onFailed?.call(ListeningTalk.unsaved);
     }

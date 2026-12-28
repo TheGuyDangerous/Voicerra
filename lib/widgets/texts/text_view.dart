@@ -30,7 +30,6 @@ class TextView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final name = SoundFile.nameOf(text.title);
-    final title = name.isEmpty ? 'Transcript' : name;
     final button = HeaderButton(
       icon: Iconsax.export_1_copy,
       tooltip: 'Share text',
@@ -39,7 +38,7 @@ class TextView extends StatelessWidget {
 
     return ByLook(
       calm: CalmText(
-        title: title,
+        name: name,
         button: button,
         text: text,
         pieces: pieces,
@@ -48,7 +47,7 @@ class TextView extends StatelessWidget {
         actions: actions,
       ),
       studio: StudioText(
-        title: title,
+        name: name,
         button: button,
         text: text,
         pieces: pieces,

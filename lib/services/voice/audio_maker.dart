@@ -2,7 +2,6 @@ import 'package:flutter/foundation.dart';
 import 'package:voicerra/models/made_audio.dart';
 import 'package:voicerra/models/read_piece.dart';
 import 'package:voicerra/models/voice_kind.dart';
-import 'package:voicerra/models/voice_line.dart';
 import 'package:voicerra/models/voice_order.dart';
 import 'package:voicerra/services/voice/audio_tags.dart';
 import 'package:voicerra/services/voice/made_audio_store.dart';
@@ -27,12 +26,16 @@ class AudioMaker with ChangeNotifier {
     _show(null);
   }
 
-  Future<MadeAudio?> make(VoiceOrder order, VoiceKind kind) async {
+  Future<MadeAudio?> make(
+    VoiceOrder order,
+    VoiceKind kind, {
+    void Function(String path, Duration end)? onPart,
+  }) async {
     final run = _run = Object();
     _show(0);
     final writer = SoundWriter(await store.newPath());
     try {
-      final pieces = await _read(order, kind, writer, run);
+      final pieces = await _read(order, kind, writer, run, onPart);
       if (pieces.isEmpty) return null;
       return await _save(order, pieces, writer);
     } finally {
@@ -46,19 +49,17 @@ class AudioMaker with ChangeNotifier {
     VoiceKind kind,
     SoundWriter writer,
     Object run,
+    void Function(String path, Duration end)? onPart,
   ) async {
     final pieces = <ReadPiece>[];
-    for (final piece in sentencesOf(order.text)) {
-      final line = VoiceLine(
-        text: order.text.substring(piece.start, piece.end).trim(),
-        language: order.language,
-        voice: order.voice,
-      );
-      final sound = await engine.read(kind, line);
+    final sentences = sentencesOf(order.text);
+    for (final piece in sentences) {
+      final sound = await engine.read(kind, order.lineOf(piece));
+      if (_run == run) await writer.add(sound);
       if (_run != run) return [];
-      await writer.add(sound);
       pieces.add(ReadPiece(piece.end, writer.length));
       _show(piece.end / order.text.length);
+      if (piece != sentences.last) onPart?.call(writer.path, writer.length);
     }
     return pieces;
   }
