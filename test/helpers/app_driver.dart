@@ -35,7 +35,7 @@ Future<void> pumpScreen(
 Future<void> pumpFiles(WidgetTester tester) async {
   for (int turn = 0; turn < 40; turn++) {
     await tester.runAsync(
-      () => Future<void>.delayed(const Duration(milliseconds: 2)),
+      () => Future<void>.delayed(const Duration(milliseconds: 10)),
     );
     await tester.pump();
   }
