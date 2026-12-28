@@ -78,5 +78,9 @@ void main() {
     expect(await find(' LECT'), ['Lecture']);
     expect(await find('zebra'), isEmpty);
     expect(await find(''), hasLength(2));
+
+    await driver.library.texts.save(const SavedText(id: 6), []);
+    expect(await find('whale'), ['Talk']);
+    expect(driver.savedTexts.reads, 1);
   });
 }
