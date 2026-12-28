@@ -3,6 +3,7 @@ import 'package:voicerra/models/note.dart';
 import 'package:voicerra/widgets/common/nothing_found.dart';
 import 'package:voicerra/widgets/common/page_frame.dart';
 import 'package:voicerra/widgets/common/search_field.dart';
+import 'package:voicerra/widgets/common/split/chosen_row.dart';
 import 'package:voicerra/widgets/notes/calm/note_row.dart';
 
 class CalmNotes extends StatelessWidget {
@@ -31,7 +32,10 @@ class CalmNotes extends StatelessWidget {
         ),
         if (notes.isEmpty) const NothingFound(text: 'No note has these words.'),
         for (final note in notes)
-          NoteRow(note: note, onTap: () => onOpen(note)),
+          ChosenRow(
+            entry: note.id,
+            child: NoteRow(note: note, onTap: () => onOpen(note)),
+          ),
       ],
     );
   }

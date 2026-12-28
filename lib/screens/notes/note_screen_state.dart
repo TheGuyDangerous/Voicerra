@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/models/note.dart';
 import 'package:voicerra/screens/home/following_scroll.dart';
 import 'package:voicerra/screens/home/phone_listening.dart';
+import 'package:voicerra/screens/notes/delete_note.dart';
 import 'package:voicerra/screens/notes/note_controller.dart';
 import 'package:voicerra/screens/notes/note_screen.dart';
 import 'package:voicerra/services/notes_library.dart';
@@ -10,6 +11,7 @@ import 'package:voicerra/utils/clipboard.dart';
 import 'package:voicerra/utils/messages.dart';
 import 'package:voicerra/utils/permissions.dart';
 import 'package:voicerra/utils/share_text.dart';
+import 'package:voicerra/widgets/common/split/open_entry.dart';
 import 'package:voicerra/widgets/models/model_sheet.dart';
 import 'package:voicerra/widgets/notes/note_actions.dart';
 import 'package:voicerra/widgets/notes/note_view.dart';
@@ -30,8 +32,17 @@ class NoteScreenState extends State<NoteScreen> {
     super.initState();
     _controller.addListener(_followText);
     _lifecycle = AppLifecycleListener(onHide: _controller.leave);
-    if (!widget.startsListening) return;
-    WidgetsBinding.instance.addPostFrameCallback((_) => _toggleListening());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      renameOpenEntry(context, _controller.note.id);
+      if (widget.startsListening) _toggleListening();
+    });
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!Visibility.of(context)) Future.microtask(_controller.leave);
   }
 
   @override
@@ -60,22 +71,6 @@ class NoteScreenState extends State<NoteScreen> {
     await _controller.startListening();
   }
 
-  Future<void> _delete() async {
-    await attempt(context, () async {
-      await _controller.delete();
-      if (!mounted) return;
-      final (library, note) = (_library, _controller.note);
-      if (!note.isEmpty) {
-        showDeleted(
-          context,
-          'The note is deleted.',
-          onUndo: () => library.save(note).ignore(),
-        );
-      }
-      Navigator.pop(context);
-    }, onError: 'The note could not be deleted.');
-  }
-
   String get _text => _controller.fields.words.text;
 
   @override
@@ -90,7 +85,7 @@ class NoteScreenState extends State<NoteScreen> {
         onShare: () =>
             shareText(context, _text, title: _controller.fields.title.text),
         onStar: _controller.toggleImportant,
-        onDelete: _delete,
+        onDelete: () => deleteNote(context, _controller),
       ),
     );
   }
