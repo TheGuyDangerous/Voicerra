@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/theme/look.dart';
 import 'package:voicerra/theme/look_scope.dart';
+import 'package:voicerra/utils/liquid_glass.dart';
 
 class BottomBarItem extends StatelessWidget {
   final String label;
@@ -20,7 +21,7 @@ class BottomBarItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isCalm = LookScope.of(context).look == Look.calm;
-    final selectedColor = isCalm
+    final selectedColor = isCalm && !LiquidGlass.isAvailable
         ? theme.colorScheme.primary
         : theme.colorScheme.onSurface;
 
