@@ -1,8 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:voicerra/theme/split_page_transitions.dart';
 import 'package:voicerra/widgets/common/glass/glass_backstop.dart';
 
-class GlassPageTransitions extends PageTransitionsTheme {
+class GlassPageTransitions extends SplitPageTransitions {
   const GlassPageTransitions();
 
   @override

@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/theme/look.dart';
+import 'package:voicerra/widgets/main/listening_line.dart';
 import 'package:voicerra/widgets/main/listening_strip.dart';
 
 import '../helpers/app_driver.dart';
@@ -15,7 +16,7 @@ void main() {
   Widget tabs(int index) => Scaffold(
     bottomNavigationBar: ListeningStrip(
       controller: home.controller,
-      onTap: () => taps++,
+      child: ListeningLine(controller: home.controller, onTap: () => taps++),
     ),
     body: IndexedStack(
       index: index,

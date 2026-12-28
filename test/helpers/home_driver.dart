@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:voicerra/models/app_tab.dart';
 import 'package:voicerra/screens/home/home_screen.dart';
 import 'package:voicerra/screens/home/listening_controller.dart';
 import 'package:voicerra/services/models/model_downloads.dart';
@@ -41,8 +42,11 @@ class HomeDriver {
     );
   }
 
-  Widget get screen =>
-      TabNavigator(navigatorKey: GlobalKey(), isSelected: true, page: home);
+  Widget get screen => TabNavigator(
+    navigatorKey: GlobalKey(),
+    isSelected: true,
+    tab: AppTab(label: 'Home', icon: Icons.home, page: home),
+  );
 
   HomeScreen get home => HomeScreen(
     controller: controller,

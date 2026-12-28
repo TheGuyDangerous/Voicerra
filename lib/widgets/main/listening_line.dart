@@ -2,7 +2,7 @@ import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/models/listening_step.dart';
 import 'package:voicerra/screens/home/listening_controller.dart';
-import 'package:voicerra/utils/format.dart';
+import 'package:voicerra/widgets/main/listening_time.dart';
 
 class ListeningLine extends StatelessWidget {
   final ListeningController controller;
@@ -41,11 +41,7 @@ class ListeningLine extends StatelessWidget {
                     style: style,
                   ),
                 ),
-                ValueListenableBuilder(
-                  valueListenable: controller.microphone.meter,
-                  builder: (_, _, _) =>
-                      Text(formatTime(controller.time), style: style),
-                ),
+                ListeningTime(controller: controller, color: color),
                 IconButton(
                   onPressed: controller.stop,
                   tooltip: 'Stop listening',

@@ -1,11 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/models/app_tab.dart';
-import 'package:voicerra/theme/look.dart';
-import 'package:voicerra/theme/look_scope.dart';
 import 'package:voicerra/widgets/common/glass/glass_tabs.dart';
-import 'package:voicerra/widgets/main/bottom_bar_item.dart';
+import 'package:voicerra/widgets/main/bar_card.dart';
+import 'package:voicerra/widgets/main/bar_items.dart';
 
 class BottomBar extends StatelessWidget {
+  static const double mostWidth = 480;
+
   final List<AppTab> tabs;
   final int selectedIndex;
   final ValueChanged<int> onSelected;
@@ -19,9 +20,6 @@ class BottomBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    final isStudio = LookScope.of(context).look == Look.studio;
-
     return GlassTabs(
       tabs: tabs,
       selected: selectedIndex,
@@ -29,30 +27,18 @@ class BottomBar extends StatelessWidget {
       fallback: SafeArea(
         top: false,
         minimum: const EdgeInsets.fromLTRB(20, 0, 20, 20),
-        child: Material(
-          elevation: 6,
-          color: colors.surfaceContainer,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
-            side: isStudio
-                ? BorderSide(color: colors.outlineVariant)
-                : BorderSide.none,
-          ),
+        child: Center(
+          heightFactor: 1,
           child: SizedBox(
+            width: mostWidth,
             height: 70,
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                for (final (index, tab) in tabs.indexed)
-                  Expanded(
-                    child: BottomBarItem(
-                      label: tab.label,
-                      icon: tab.icon,
-                      isSelected: index == selectedIndex,
-                      onTap: () => onSelected(index),
-                    ),
-                  ),
-              ],
+            child: BarCard(
+              child: BarItems(
+                direction: Axis.horizontal,
+                tabs: tabs,
+                selectedIndex: selectedIndex,
+                onSelected: onSelected,
+              ),
             ),
           ),
         ),

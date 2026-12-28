@@ -21,6 +21,7 @@ const List<AppTab> appTabs = [
     icon: FluentIcons.record_12_regular,
     glassIcon: Iconsax.record_circle_copy,
     page: RecorderScreen(),
+    isList: true,
   ),
   AppTab(label: 'Notes', icon: Iconsax.note_copy, page: NotesScreen()),
   AppTab(

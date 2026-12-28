@@ -5,11 +5,13 @@ class AppTab {
   final IconData icon;
   final IconData? glassIcon;
   final Widget page;
+  final bool isList;
 
   const AppTab({
     required this.label,
     required this.icon,
     this.glassIcon,
     required this.page,
+    this.isList = false,
   });
 }

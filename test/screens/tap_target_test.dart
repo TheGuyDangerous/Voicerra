@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/theme/look.dart';
 
 import '../helpers/fake_app.dart';
@@ -12,7 +13,7 @@ void main() {
   for (final look in Look.values) {
     testWidgets('${look.label} is easy to tap and has names', (tester) async {
       final semantics = tester.ensureSemantics();
-      final controller = await pumpApp(tester);
+      final controller = await pumpApp(tester, size: const Size(800, 600));
       await controller.setLook(look);
       await tester.pumpAndSettle();
       await check(tester);
