@@ -28,27 +28,38 @@ class DownloadProgress extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     final fraction = state.receivedBytes / model.bytes;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        LinearProgressIndicator(value: state.isChecking ? null : fraction),
+        LinearProgressIndicator(
+          minHeight: 8,
+          borderRadius: BorderRadius.circular(4),
+          backgroundColor: theme.colorScheme.outlineVariant,
+          value: state.isChecking ? null : fraction,
+        ),
         const SizedBox(height: 12),
-        Text(_label),
+        Text(_label, style: theme.textTheme.titleSmall),
+        const SizedBox(height: 16),
         if (!state.isChecking)
           Row(
-            mainAxisAlignment: MainAxisAlignment.end,
+            spacing: 12,
             children: [
-              TextButton(
-                onPressed: () => downloads.delete(model),
-                child: const Text('Cancel'),
+              Expanded(
+                child: OutlinedButton(
+                  onPressed: () => downloads.delete(model),
+                  child: const Text('Cancel'),
+                ),
               ),
-              TextButton(
-                onPressed: () => state.isPaused
-                    ? downloads.resume(model)
-                    : downloads.pause(model),
-                child: Text(state.isPaused ? 'Continue' : 'Pause'),
+              Expanded(
+                child: FilledButton(
+                  onPressed: () => state.isPaused
+                      ? downloads.resume(model)
+                      : downloads.pause(model),
+                  child: Text(state.isPaused ? 'Continue' : 'Pause'),
+                ),
               ),
             ],
           ),

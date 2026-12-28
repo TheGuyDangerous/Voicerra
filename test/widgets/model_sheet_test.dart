@@ -32,7 +32,7 @@ void main() {
     );
     await tester.tap(find.text('listen'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Download'));
+    await tester.tap(find.text('Download 652.3 MB'));
     await pumpFiles(tester);
     expect(downloader.calls, ['enqueue on Wi-Fi']);
     expect(find.text('Waiting for Wi-Fi'), findsOneWidget);
@@ -51,7 +51,7 @@ void main() {
     downloads.end(speechModel);
     await tester.pumpAndSettle();
 
-    expect(find.text('Speech model'), findsNothing);
+    expect(find.text('One download first'), findsNothing);
     expect(isReady, isTrue);
   });
 }

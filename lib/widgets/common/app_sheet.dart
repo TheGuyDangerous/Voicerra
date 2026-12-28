@@ -1,0 +1,52 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:voicerra/theme/look_scope.dart';
+import 'package:voicerra/widgets/common/bar_indicator.dart';
+
+class AppSheet extends StatelessWidget {
+  final String title;
+  final String? subtitle;
+  final List<Widget> children;
+
+  const AppSheet({
+    super.key,
+    required this.title,
+    required this.children,
+    this.subtitle,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final look = LookScope.of(context).look;
+    final keyboardHeight = MediaQuery.viewInsetsOf(context).bottom;
+    final bottomInset = MediaQuery.paddingOf(context).bottom;
+    final edge = EdgeInsets.symmetric(horizontal: look.pageEdge);
+
+    return Padding(
+      padding: EdgeInsets.only(bottom: keyboardHeight),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const Center(child: BarIndicator()),
+          Padding(
+            padding: edge,
+            child: Text(title, style: theme.textTheme.headlineLarge),
+          ),
+          if (subtitle != null)
+            Padding(
+              padding: edge,
+              child: Text(subtitle!, style: theme.textTheme.titleSmall),
+            ),
+          Flexible(
+            child: ListView(
+              shrinkWrap: true,
+              padding: edge.copyWith(top: 16, bottom: 16 + bottomInset),
+              children: children,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

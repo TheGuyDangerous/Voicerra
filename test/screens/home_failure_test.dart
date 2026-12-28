@@ -20,8 +20,7 @@ void main() {
     await pumpScreen(tester, home.screen);
     await home.tapMic(tester);
 
-    expect(find.text('Download'), findsOneWidget);
-    expect(find.textContaining('652.3 MB'), findsOneWidget);
+    expect(find.text('Download 652.3 MB'), findsOneWidget);
     await tester.tap(find.text('Not now'));
     await tester.pumpAndSettle();
     expect(home.microphone.isOpen, isFalse);

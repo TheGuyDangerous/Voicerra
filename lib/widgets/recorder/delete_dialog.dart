@@ -16,7 +16,7 @@ class DeleteDialog extends StatelessWidget {
     final theme = Theme.of(context);
 
     return AlertDialog(
-      backgroundColor: theme.colorScheme.onSecondary,
+      backgroundColor: theme.colorScheme.surfaceContainerHigh,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
       title: const Text('Are you sure bro ?', textAlign: TextAlign.center),
       actions: [

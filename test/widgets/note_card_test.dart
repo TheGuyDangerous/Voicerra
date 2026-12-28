@@ -18,7 +18,7 @@ void main() {
     await pumpScreen(
       tester,
       Center(
-        child: NoteCard(note: note, index: 1, onTap: () => taps++),
+        child: NoteCard(note: note, onTap: () => taps++),
       ),
     );
 

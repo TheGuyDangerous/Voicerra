@@ -1,44 +1,46 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:sqflite/sqflite.dart';
-import 'package:voicerra/main.dart';
+import 'package:voicerra/screens/transcribe/transcribe_screen.dart';
 import 'package:voicerra/screens/translate/translate_screen.dart';
 
-import '../helpers/app_driver.dart';
+import '../helpers/fake_app.dart';
 
 void main() {
-  setUp(() {
-    databaseFactory = databaseFactorySqflitePlugin;
-    mockChannel('com.tekartik.sqflite', (call) {
-      return switch (call.method) {
-        'getDatabasesPath' => '/databases',
-        'openDatabase' => 1,
-        'query' => <String, Object?>{},
-        _ => null,
-      };
-    });
-  });
-
   Future<void> openTranslate(WidgetTester tester) async {
-    await tester.pumpWidget(const MyApp());
-    await tester.tap(find.text('Translate'));
+    await pumpApp(tester);
+    await tester.tap(find.text('Translate a text'));
     await tester.pumpAndSettle();
     expect(find.byType(TranslateScreen), findsOneWidget);
   }
 
   testWidgets('every tab opens', (tester) async {
-    await tester.pumpWidget(const MyApp());
+    await pumpApp(tester);
 
-    expect(find.text('Press the mic icon to start'), findsOneWidget);
-    await tester.tap(find.bySemanticsLabel('Transcribe'));
-    await tester.pumpAndSettle();
-    expect(find.text('Pick an audio file'), findsOneWidget);
-    await tester.tap(find.bySemanticsLabel('Recorder'));
-    await tester.pumpAndSettle();
+    expect(find.text('Write it down'), findsOneWidget);
+    await openTab(tester, 'Recorder');
     expect(find.text('High Quality'), findsOneWidget);
-    await tester.tap(find.bySemanticsLabel('Notes'));
-    await tester.pumpAndSettle();
+    await openTab(tester, 'Notes');
     expect(find.text('empty!'), findsOneWidget);
+    await openTab(tester, 'Settings');
+    expect(find.text('Dark, Green'), findsOneWidget);
+    expect(find.bySemanticsLabel('Voice'), findsNothing);
+  });
+
+  testWidgets('a page keeps the bar and the back button closes it', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    await tester.tap(find.text('Open an audio file'));
+    await tester.pumpAndSettle();
+    await openTab(tester, 'Notes');
+    await openTab(tester, 'Home');
+    expect(find.byType(TranscribeScreen), findsOneWidget);
+
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+
+    expect(find.byType(TranscribeScreen), findsNothing);
+    expect(find.text('Write it down'), findsOneWidget);
   });
 
   testWidgets('a swipe from the left edge goes back on iPhone', (tester) async {

@@ -45,10 +45,8 @@ class EditNoteScreenState extends State<EditNoteScreen> {
     final theme = Theme.of(context);
 
     return Scaffold(
-      backgroundColor: theme.colorScheme.shadow,
       appBar: AppBar(
         toolbarHeight: 75,
-        backgroundColor: theme.colorScheme.shadow,
         actionsPadding: const EdgeInsets.only(right: 12),
         actions: [
           IconButton.filled(
@@ -56,7 +54,7 @@ class EditNoteScreenState extends State<EditNoteScreen> {
             tooltip: 'Save note',
             iconSize: 36,
             style: IconButton.styleFrom(
-              backgroundColor: theme.colorScheme.onInverseSurface,
+              backgroundColor: theme.colorScheme.surfaceContainerHigh,
               foregroundColor: theme.colorScheme.onSurface,
             ),
             icon: const Icon(Iconsax.book_saved_copy),

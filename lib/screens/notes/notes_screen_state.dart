@@ -6,7 +6,7 @@ import 'package:voicerra/screens/notes/note_detail_screen.dart';
 import 'package:voicerra/screens/notes/notes_screen.dart';
 import 'package:voicerra/services/notes_database.dart';
 import 'package:voicerra/widgets/common/header_button.dart';
-import 'package:voicerra/widgets/common/page_header.dart';
+import 'package:voicerra/widgets/common/page_frame.dart';
 import 'package:voicerra/widgets/notes/empty_notes.dart';
 import 'package:voicerra/widgets/notes/note_grid.dart';
 
@@ -25,43 +25,32 @@ class NotesScreenState extends State<NotesScreen> {
   }
 
   Future<void> _open(Widget page) async {
-    await Navigator.of(context)
-        .push(MaterialPageRoute<void>(builder: (_) => page));
+    await Navigator.of(
+      context,
+      rootNavigator: true,
+    ).push(MaterialPageRoute<void>(builder: (_) => page));
     await _loadNotes();
   }
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final notes = _notes;
 
-    return Scaffold(
-      backgroundColor: theme.colorScheme.onSecondary,
-      body: SafeArea(
-        bottom: false,
-        child: Column(
-          children: [
-            PageHeader(
-              title: 'Notes',
-              trailing: HeaderButton(
-                icon: Iconsax.add_copy,
-                tooltip: 'New note',
-                onTap: () => _open(const EditNoteScreen()),
-              ),
-            ),
-            if (notes != null)
-              Expanded(
-                child: notes.isEmpty
-                    ? const EmptyNotes()
-                    : NoteGrid(
-                        notes: notes,
-                        onSelected: (note) =>
-                            _open(NoteDetailScreen(note: note)),
-                      ),
-              ),
-          ],
-        ),
+    return PageFrame(
+      title: 'Notes',
+      button: HeaderButton(
+        icon: Iconsax.add_copy,
+        tooltip: 'New note',
+        onTap: () => _open(const EditNoteScreen()),
       ),
+      children: [
+        if (notes != null && notes.isEmpty) const EmptyNotes(),
+        if (notes != null && notes.isNotEmpty)
+          NoteGrid(
+            notes: notes,
+            onSelected: (note) => _open(NoteDetailScreen(note: note)),
+          ),
+      ],
     );
   }
 }

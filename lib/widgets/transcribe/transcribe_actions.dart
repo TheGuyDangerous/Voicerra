@@ -2,7 +2,8 @@ import 'dart:io';
 
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:voicerra/widgets/transcribe/audio_source_card.dart';
+import 'package:voicerra/theme/look_scope.dart';
+import 'package:voicerra/widgets/common/item_row.dart';
 import 'package:voicerra/widgets/transcribe/recording_picker.dart';
 import 'package:voicerra/widgets/transcribe/transcribe_progress.dart';
 
@@ -32,22 +33,22 @@ class TranscribeActions extends StatelessWidget {
     if (progress != null) {
       return TranscribeProgress(progress: progress, onStop: onStop);
     }
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 24),
-      child: Column(
-        children: [
-          AudioSourceCard(
-            icon: Iconsax.folder_copy,
-            title: 'Pick an audio file',
-            onTap: onPickFile,
-          ),
-          AudioSourceCard(
-            icon: Iconsax.microphone_copy,
-            title: 'Pick a recording',
-            onTap: () => _pickRecording(context),
-          ),
-        ],
-      ),
+    return Column(
+      spacing: LookScope.of(context).look.gap,
+      children: [
+        ItemRow(
+          icon: Iconsax.folder_copy,
+          title: 'Pick an audio file',
+          subtitle: 'From this phone',
+          onTap: onPickFile,
+        ),
+        ItemRow(
+          icon: Iconsax.microphone_copy,
+          title: 'Pick a recording',
+          subtitle: 'From the Recorder',
+          onTap: () => _pickRecording(context),
+        ),
+      ],
     );
   }
 }

@@ -26,20 +26,18 @@ void main() {
       ),
     );
     await tester.tap(find.text('Pick an audio file'));
-    await tester.pump();
-    await tester.pump();
+    await tester.pumpAndSettle();
   }
 
   testWidgets('shows how far it is and then the text', (tester) async {
     await pick(tester, File('Lecture.wav'));
     engine.finishPiece('First.', second: 5);
-    await tester.pump();
+    await tester.pumpAndSettle();
     expect(find.text('50%'), findsOneWidget);
 
     engine.finishPiece('Second.', second: 10);
     engine.end();
-    await tester.pump();
-    await tester.pump();
+    await tester.pumpAndSettle();
 
     expect(find.text('First. Second.'), findsOneWidget);
     expect(find.text('Pick an audio file'), findsOneWidget);
@@ -48,10 +46,9 @@ void main() {
   testWidgets('keeps the text when it is stopped', (tester) async {
     await pick(tester, File('Lecture.wav'));
     engine.finishPiece('First.', second: 5);
-    await tester.pump();
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Stop'));
-    await tester.pump();
-    await tester.pump();
+    await tester.pumpAndSettle();
 
     expect(find.text('First.'), findsOneWidget);
     expect(find.textContaining('Stopped'), findsOneWidget);
@@ -60,8 +57,7 @@ void main() {
   testWidgets('says that only WAV files can be read', (tester) async {
     await pick(tester, File('Song.mp3'));
     engine.fail('FormatException: not a WAV file');
-    await tester.pump();
-    await tester.pump();
+    await tester.pumpAndSettle();
 
     expect(find.textContaining('Only WAV files can be read'), findsOneWidget);
   });
@@ -69,7 +65,7 @@ void main() {
   testWidgets('cancelling the file picker changes nothing', (tester) async {
     await pick(tester, null);
 
-    expect(find.text('Select any audio from Storage'), findsOneWidget);
+    expect(find.textContaining('Pick a WAV file'), findsOneWidget);
     expect(engine.actions, isEmpty);
   });
 }

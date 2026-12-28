@@ -11,24 +11,26 @@ class RecorderTimer extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        StreamBuilder<int>(
-          stream: stopWatch.rawTime,
-          initialData: 0,
-          builder: (context, time) => Text(
-            StopWatchTimer.getDisplayTime(time.data ?? 0),
-            style: theme.textTheme.displayLarge?.copyWith(
-              fontFeatures: const [FontFeature.tabularFigures()],
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: StreamBuilder<int>(
+            stream: stopWatch.rawTime,
+            initialData: 0,
+            builder: (context, time) => Text(
+              StopWatchTimer.getDisplayTime(time.data ?? 0),
+              style: theme.textTheme.displayLarge?.copyWith(
+                fontFeatures: const [
+                  FontFeature.liningFigures(),
+                  FontFeature.tabularFigures(),
+                ],
+              ),
             ),
           ),
         ),
-        Text(
-          'High Quality',
-          style: theme.textTheme.titleLarge?.copyWith(
-            fontWeight: FontWeight.w300,
-            color: theme.textTheme.titleSmall?.color,
-          ),
-        ),
+        Text('High Quality', style: theme.textTheme.titleSmall),
+        const SizedBox(height: 24),
       ],
     );
   }

@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:record/record.dart';
 import 'package:voicerra/models/listening_step.dart';
 import 'package:voicerra/services/speech/speech_audio.dart';
+import 'package:voicerra/utils/level_meter.dart';
 
 class Microphone {
   static const RecordConfig _config = RecordConfig(
@@ -13,6 +14,7 @@ class Microphone {
     audioInterruption: AudioInterruptionMode.pauseResume,
   );
 
+  final LevelMeter meter = LevelMeter();
   AudioRecorder? _recorder;
   Future<void> _closing = Future.value();
 
@@ -38,12 +40,16 @@ class Microphone {
     await closing;
     if (_recorder != recorder) return;
     final audio = await recorder.startStream(_config);
-    audio.listen(onAudio, onError: (_) => onEnded());
+    audio.listen((bytes) {
+      if (_recorder == recorder) meter.hear(bytes);
+      onAudio(bytes);
+    }, onError: (_) => onEnded());
   }
 
   Future<void> stop() {
     final recorder = _recorder;
     _recorder = null;
+    meter.reset();
     if (recorder != null) _closing = _close(recorder);
     return _closing;
   }

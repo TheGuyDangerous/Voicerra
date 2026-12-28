@@ -36,7 +36,7 @@ An all-in-one Open-Source Notes App that deals with your problems, so you don't 
  - Made for deaf students who are weak at ASL (sign language).
  - Can help in General meeting and group discussions.
  - Ability to directly save the transcriptions within the app in the notes section.
- - Material UI Theming.
+ - Two looks, Calm and Studio, in six colours, dark or light.
  - Impeller engine support for better performance.
  - No Ads
 

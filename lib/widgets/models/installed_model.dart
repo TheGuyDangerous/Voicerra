@@ -7,11 +7,9 @@ class InstalledModel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      children: [
-        const Expanded(child: Text('Ready to use')),
-        OutlinedButton(onPressed: onDelete, child: const Text('Delete')),
-      ],
+    return OutlinedButton(
+      onPressed: onDelete,
+      child: const Text('Delete from this phone'),
     );
   }
 }

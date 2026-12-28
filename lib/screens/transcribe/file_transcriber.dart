@@ -14,7 +14,7 @@ class FileTranscriber with ChangeNotifier {
   final SpeechEngine engine;
   final Transcript _transcript = Transcript();
   SpeechSession? _session;
-  String _message = 'Select any audio from Storage';
+  String _message = 'Pick a WAV file and read its words here.';
   double? progress;
 
   FileTranscriber(this.engine);
@@ -30,8 +30,8 @@ class FileTranscriber with ChangeNotifier {
     _transcript.clear();
     _message = '';
     _showProgress(0);
-    final language = await const SpeechSettings().loadLanguage();
-    final session = engine.transcribe(recording.path, language: language);
+    final language = await SpeechSettings.instance.load();
+    final session = engine.transcribe(recording.path, language: language.code);
     _session = session;
     try {
       await for (final update in session.updates) {

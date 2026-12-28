@@ -25,26 +25,26 @@ void main() {
     await pumpScreen(tester, const SettingsScreen());
     await pumpFiles(tester);
 
-    expect(find.text('5.0.0'), findsOneWidget);
-    expect(find.text('Not on this phone yet'), findsOneWidget);
+    expect(find.text('Version 5.0.0'), findsOneWidget);
+    expect(find.text('Not on this phone, 652.3 MB'), findsOneWidget);
+    expect(find.text('Download'), findsOneWidget);
   });
 
   testWidgets('keeps the chosen language', (tester) async {
     await pumpScreen(tester, const SettingsScreen());
     await pumpFiles(tester);
 
-    await tester.tap(find.text('Find it automatically'));
+    await tester.tap(find.text('Any language'));
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(
-      find.text('Hindi'),
-      200,
-      scrollable: find.byType(Scrollable).last,
-    );
+    await tester.enterText(find.byType(TextField), 'hin');
+    await tester.pump();
+    expect(find.text('French'), findsNothing);
     await tester.tap(find.text('Hindi'));
     await tester.pumpAndSettle();
     await pumpFiles(tester);
 
     expect(find.text('Hindi'), findsOneWidget);
-    expect(await const SpeechSettings().loadLanguage(), 'hi-IN');
+    await SpeechSettings.instance.load();
+    expect(SpeechSettings.instance.value.code, 'hi-IN');
   });
 }

@@ -8,6 +8,11 @@ class FakeMicrophone extends Microphone {
   late ValueChanged<ListeningStep> onStep;
   late VoidCallback onEnded;
 
+  void send(Uint8List audio) {
+    meter.hear(audio);
+    onAudio(audio);
+  }
+
   @override
   Future<void> start({
     required ValueChanged<Uint8List> onAudio,
@@ -21,5 +26,8 @@ class FakeMicrophone extends Microphone {
   }
 
   @override
-  Future<void> stop() async => isOpen = false;
+  Future<void> stop() async {
+    isOpen = false;
+    meter.reset();
+  }
 }

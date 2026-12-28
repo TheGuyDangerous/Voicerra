@@ -30,9 +30,9 @@ class ListeningController with ChangeNotifier {
   Future<void> start() async {
     if (isOn) return;
     _show(ListeningStep.listening);
-    final language = await const SpeechSettings().loadLanguage();
+    final language = await SpeechSettings.instance.load();
     if (!isOn) return;
-    final session = _session = engine.listen(language: language);
+    final session = _session = engine.listen(language: language.code);
     session.updates.listen(
       _add,
       onError: (_) => _fail(session),
@@ -65,6 +65,7 @@ class ListeningController with ChangeNotifier {
   }
 
   void _add(SpeechUpdate update) {
+    if (update.pieces.isEmpty && update.text == transcript.running) return;
     transcript.add(update);
     if (!_isDisposed) notifyListeners();
   }

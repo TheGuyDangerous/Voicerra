@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:background_downloader/background_downloader.dart';
 import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart' show Icons;
 import 'package:voicerra/models/model_file.dart';
 import 'package:voicerra/models/phone_model.dart';
 import 'package:voicerra/services/models/download_task.dart';
@@ -17,6 +18,9 @@ final List<int> modelBytes = [for (int i = 0; i < 2000; i++) i % 200];
 final PhoneModel tinyModel = PhoneModel(
   id: 'tiny',
   name: 'Tiny',
+  icon: Icons.mic,
+  use: 'Tests',
+  about: 'Small',
   purpose: 'For tests.',
   files: [
     for (final name in ['words.onnx', 'voice.onnx'])
@@ -79,7 +83,7 @@ class FakeStorage extends PhoneStorage {
   bool isLost = false;
 
   @override
-  Future<bool> hasRoomFor(int bytes) async => free >= bytes;
+  Future<int?> freeBytes() async => free;
 
   @override
   Future<bool> hasLostDownloads() async => isLost;

@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:voicerra/widgets/common/listening_wave.dart';
+import 'package:voicerra/widgets/common/section_title.dart';
 
 class TranscribeProgress extends StatelessWidget {
   final double progress;
@@ -13,17 +13,22 @@ class TranscribeProgress extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
     return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const SizedBox.square(dimension: 90, child: ListeningWave()),
-        Text(
-          '${(progress * 100).clamp(0, 100).round()}%',
-          style: theme.textTheme.titleLarge,
+        SectionTitle(
+          text: 'Writing the text',
+          detail: '${(progress * 100).clamp(0, 100).round()}%',
         ),
-        TextButton(onPressed: onStop, child: const Text('Stop')),
+        const SizedBox(height: 8),
+        LinearProgressIndicator(
+          minHeight: 8,
+          borderRadius: BorderRadius.circular(4),
+          backgroundColor: Theme.of(context).colorScheme.outlineVariant,
+          value: progress,
+        ),
+        const SizedBox(height: 16),
+        OutlinedButton(onPressed: onStop, child: const Text('Stop')),
       ],
     );
   }

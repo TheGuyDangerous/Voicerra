@@ -7,6 +7,7 @@ import 'package:voicerra/services/speech/speech_session.dart';
 
 class FakeEngine extends SpeechEngine {
   final List<(int, SpeechAction)> sent = [];
+  final List<String> languages = [];
   late SpeechSession session;
   Duration total = Duration.zero;
 
@@ -17,7 +18,10 @@ class FakeEngine extends SpeechEngine {
   FakeEngine() : super(folder: () async => '');
 
   @override
-  SpeechSession listen({String language = ''}) => _open(SpeechAction.listen);
+  SpeechSession listen({String language = ''}) {
+    languages.add(language);
+    return _open(SpeechAction.listen);
+  }
 
   @override
   SpeechSession transcribe(String path, {String language = ''}) =>

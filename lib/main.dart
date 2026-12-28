@@ -3,27 +3,41 @@ import 'package:voicerra/screens/main/main_screen.dart';
 import 'package:voicerra/services/models/download_updates.dart';
 import 'package:voicerra/services/models/model_downloads.dart';
 import 'package:voicerra/theme/app_theme.dart';
-import 'package:voicerra/theme/color_scheme.dart';
+import 'package:voicerra/theme/look_controller.dart';
+import 'package:voicerra/theme/look_scope.dart';
+import 'package:voicerra/widgets/common/fitted_page.dart';
 import 'package:voicerra/widgets/common/keyboard_dismisser.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   ModelDownloads.instance.restore().ignore();
-  runApp(const MyApp());
+  final look = LookController();
+  await look.load();
+  runApp(MyApp(look: look));
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  final LookController look;
+
+  const MyApp({super.key, required this.look});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Voicerra',
-      debugShowCheckedModeBanner: false,
-      theme: appTheme(lightColorScheme),
-      darkTheme: appTheme(darkColorScheme),
-      builder: (context, child) => KeyboardDismisser(child: child!),
-      home: const MainScreen(),
+    return LookScope(
+      controller: look,
+      child: ListenableBuilder(
+        listenable: look,
+        builder: (context, _) => MaterialApp(
+          title: 'Voicerra',
+          debugShowCheckedModeBanner: false,
+          theme: appTheme(look.look, look.colorTheme, Brightness.light),
+          darkTheme: appTheme(look.look, look.colorTheme, Brightness.dark),
+          themeMode: look.mode,
+          builder: (context, child) =>
+              FittedPage(child: KeyboardDismisser(child: child!)),
+          home: const MainScreen(),
+        ),
+      ),
     );
   }
 }

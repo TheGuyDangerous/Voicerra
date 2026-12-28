@@ -5,8 +5,10 @@ class PhoneStorage {
 
   const PhoneStorage();
 
+  Future<int?> freeBytes() => _ask<int>('freeBytes');
+
   Future<bool> hasRoomFor(int bytes) async {
-    final free = await _ask<int>('freeBytes');
+    final free = await freeBytes();
     return free == null || free >= bytes;
   }
 

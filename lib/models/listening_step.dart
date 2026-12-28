@@ -1,8 +1,12 @@
 enum ListeningStep {
-  off,
-  listening,
-  paused,
-  finishing;
+  off('Tap to listen'),
+  listening('Tap to stop'),
+  paused('Paused by the phone'),
+  finishing('Writing the last words');
+
+  final String label;
+
+  const ListeningStep(this.label);
 
   bool get isOn => this == listening || this == paused;
 }

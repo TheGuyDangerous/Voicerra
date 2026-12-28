@@ -1,0 +1,52 @@
+import 'package:iconsax_flutter/iconsax_flutter.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:voicerra/models/phone_model.dart';
+import 'package:voicerra/screens/settings/settings_controller.dart';
+import 'package:voicerra/services/speech/speech_settings.dart';
+import 'package:voicerra/utils/format.dart';
+import 'package:voicerra/widgets/common/calm/calm_row.dart';
+import 'package:voicerra/widgets/common/section_title.dart';
+import 'package:voicerra/widgets/settings/calm/model_state.dart';
+
+class CalmModels extends StatelessWidget {
+  final SettingsController controller;
+  final ValueChanged<PhoneModel> onModel;
+  final VoidCallback onLanguage;
+
+  const CalmModels({
+    super.key,
+    required this.controller,
+    required this.onModel,
+    required this.onLanguage,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final bytes = controller.readyBytes;
+
+    return Column(
+      children: [
+        SectionTitle(
+          text: 'Models',
+          detail: bytes == 0 ? null : '${formatFileSize(bytes)} on this phone',
+        ),
+        for (final model in controller.models)
+          CalmRow(
+            icon: model.icon,
+            title: model.use,
+            subtitle: controller.isReady(model)
+                ? model.about
+                : 'Not on this phone, ${controller.sizeOf(model)}',
+            trailing: ModelState(controller: controller, model: model),
+            onTap: () => onModel(model),
+          ),
+        CalmRow(
+          icon: Iconsax.global_copy,
+          title: 'You speak',
+          subtitle: SpeechSettings.instance.value.name,
+          onTap: onLanguage,
+        ),
+      ],
+    );
+  }
+}

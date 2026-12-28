@@ -1,3 +1,4 @@
+import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:voicerra/models/model_file.dart';
 import 'package:voicerra/models/phone_model.dart';
 
@@ -12,8 +13,12 @@ const String _silero =
 const PhoneModel speechModel = PhoneModel(
   id: 'nemotron-3.5-streaming',
   name: 'Nemotron 3.5',
+  icon: Iconsax.microphone_copy,
+  use: 'Speech to text',
+  about: 'Nemotron 3.5, 28 languages',
   purpose:
-      'Turns speech into text on this phone, without the internet. '
+      'To write what you say, this phone needs a speech model. '
+      'After that it works without internet. '
       'It runs best with more than 6 GB of memory.',
   files: [
     ModelFile(

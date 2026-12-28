@@ -1,0 +1,41 @@
+import 'package:material_ui/material_ui.dart';
+
+const ColorScheme darkGreenColors = ColorScheme(
+  brightness: Brightness.dark,
+  primary: Color(0xffd1ffeb),
+  onPrimary: Color(0xff006a53),
+  primaryContainer: Color(0xff006a53),
+  onPrimaryContainer: Color(0xffd1ffeb),
+  secondary: Color(0xffb1cbd0),
+  onSecondary: Color(0xff1c2628),
+  error: Color(0xffffb4ab),
+  onError: Color(0xff690005),
+  surface: Color(0xff191c1d),
+  onSurface: Color(0xffe1e3e3),
+  onSurfaceVariant: Color(0xffa3adaf),
+  surfaceContainer: Color(0xff1c2628),
+  surfaceContainerHigh: Color(0xff222d2f),
+  surfaceContainerHighest: Color(0xff2a3739),
+  outline: Color(0xff8b9698),
+  outlineVariant: Color(0xff3a4649),
+);
+
+const ColorScheme lightGreenColors = ColorScheme(
+  brightness: Brightness.light,
+  primary: Color(0xff006a53),
+  onPrimary: Color(0xffd1ffeb),
+  primaryContainer: Color(0xff006a53),
+  onPrimaryContainer: Color(0xffd1ffeb),
+  secondary: Color(0xff4a6267),
+  onSecondary: Color(0xfff5f8fd),
+  error: Color(0xffba1a1a),
+  onError: Color(0xffffffff),
+  surface: Color(0xffe6e2e3),
+  onSurface: Color(0xff191c1d),
+  onSurfaceVariant: Color(0xff4c5557),
+  surfaceContainer: Color(0xfff5f8fd),
+  surfaceContainerHigh: Color(0xfff5f8fd),
+  surfaceContainerHighest: Color(0xffe3eaec),
+  outline: Color(0xff5b6567),
+  outlineVariant: Color(0xffcbcccd),
+);
