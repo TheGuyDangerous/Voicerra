@@ -1,5 +1,5 @@
-import 'package:voicerra/models/source_text.dart';
 import 'package:voicerra/models/saved_text.dart';
+import 'package:voicerra/models/source_text.dart';
 import 'package:voicerra/services/notes_database.dart';
 import 'package:voicerra/services/texts/text_library.dart';
 
