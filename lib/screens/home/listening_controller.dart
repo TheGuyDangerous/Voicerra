@@ -2,8 +2,8 @@ import 'package:flutter/foundation.dart';
 import 'package:voicerra/models/listening_step.dart';
 import 'package:voicerra/models/saved_text.dart';
 import 'package:voicerra/screens/home/listening_talk.dart';
+import 'package:voicerra/screens/home/phone_listening.dart';
 import 'package:voicerra/services/speech/microphone.dart';
-import 'package:voicerra/services/speech/phone_speech.dart';
 import 'package:voicerra/services/speech/speech_engine.dart';
 import 'package:voicerra/services/speech/speech_settings.dart';
 import 'package:voicerra/services/texts/text_library.dart';
@@ -11,11 +11,7 @@ import 'package:voicerra/services/texts/text_writer.dart';
 import 'package:voicerra/utils/screen_awake.dart';
 
 class ListeningController with ChangeNotifier {
-  static final ListeningController instance = ListeningController(
-    engine: phoneSpeech,
-    microphone: Microphone(),
-    library: TextLibrary.instance,
-  );
+  static final ListeningController instance = phoneListening();
 
   final SpeechEngine engine;
   final Microphone microphone;

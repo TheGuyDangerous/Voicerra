@@ -55,13 +55,10 @@ class TextScreenState extends State<TextScreen> {
     await attempt(context, () async {
       await library.delete(text);
       if (!mounted) return;
-      showMessage(
+      showDeleted(
         context,
         'The text is deleted.',
-        action: SnackBarAction(
-          label: 'Undo',
-          onPressed: () => library.save(text, pieces).ignore(),
-        ),
+        onUndo: () => library.save(text, pieces).ignore(),
       );
       Navigator.pop(context);
     }, onError: 'The text could not be deleted.');

@@ -43,7 +43,7 @@ class CalmNote extends StatelessWidget {
       dock: dock,
       children: [
         NoteField(
-          controller: controller.title,
+          controller: controller.fields.title,
           hint: 'Title',
           style: theme.textTheme.displaySmall,
           hintColor: theme.colorScheme.outline,
@@ -52,7 +52,7 @@ class CalmNote extends StatelessWidget {
         Text(calmNoteDetail(note), style: theme.textTheme.bodySmall),
         const SizedBox(height: 12),
         NoteField(
-          controller: controller.words,
+          controller: controller.fields.words,
           hint: 'Write, or tap the microphone and talk',
           style: theme.textTheme.titleLarge,
           hintColor: theme.colorScheme.outline,

@@ -1,13 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/models/note.dart';
 import 'package:voicerra/screens/home/following_scroll.dart';
-import 'package:voicerra/screens/home/listening_controller.dart';
+import 'package:voicerra/screens/home/phone_listening.dart';
 import 'package:voicerra/screens/notes/note_controller.dart';
 import 'package:voicerra/screens/notes/note_screen.dart';
 import 'package:voicerra/services/notes_library.dart';
-import 'package:voicerra/services/speech/microphone.dart';
-import 'package:voicerra/services/speech/phone_speech.dart';
-import 'package:voicerra/services/texts/text_library.dart';
 import 'package:voicerra/utils/app_hidden.dart';
 import 'package:voicerra/utils/clipboard.dart';
 import 'package:voicerra/utils/messages.dart';
@@ -24,21 +21,15 @@ class NoteScreenState extends State<NoteScreen> {
   late final NoteController _controller = NoteController(
     widget.note ?? Note.now(),
     library: _library,
-    listening: widget.listening ?? _phoneListening(),
+    listening: widget.listening ?? phoneListening(),
     onFailed: _say,
-  );
-
-  static ListeningController _phoneListening() => ListeningController(
-    engine: phoneSpeech,
-    microphone: Microphone(),
-    library: TextLibrary.instance,
   );
 
   @override
   void initState() {
     super.initState();
     _controller.addListener(_followText);
-    _lifecycle = AppLifecycleListener(onHide: _leave);
+    _lifecycle = AppLifecycleListener(onHide: _controller.leave);
     if (!widget.startsListening) return;
     WidgetsBinding.instance.addPostFrameCallback((_) => _toggleListening());
   }
@@ -60,11 +51,6 @@ class NoteScreenState extends State<NoteScreen> {
     if (_controller.isListening) _scroll.follow();
   }
 
-  void _leave() {
-    _controller.listening.stop();
-    _controller.save();
-  }
-
   Future<void> _toggleListening() async {
     if (_controller.isListening) return _controller.listening.stop();
     FocusManager.instance.primaryFocus?.unfocus();
@@ -80,17 +66,17 @@ class NoteScreenState extends State<NoteScreen> {
       if (!mounted) return;
       final (library, note) = (_library, _controller.note);
       if (!note.isEmpty) {
-        final undo = SnackBarAction(
-          label: 'Undo',
-          onPressed: () => library.save(note).ignore(),
+        showDeleted(
+          context,
+          'The note is deleted.',
+          onUndo: () => library.save(note).ignore(),
         );
-        showMessage(context, 'The note is deleted.', action: undo);
       }
       Navigator.pop(context);
     }, onError: 'The note could not be deleted.');
   }
 
-  String get _text => _controller.words.text;
+  String get _text => _controller.fields.words.text;
 
   @override
   Widget build(BuildContext context) {
@@ -101,7 +87,8 @@ class NoteScreenState extends State<NoteScreen> {
       actions: NoteActions(
         onListen: _toggleListening,
         onCopy: () => copyToClipboard(_text),
-        onShare: () => shareText(context, _text, title: _controller.title.text),
+        onShare: () =>
+            shareText(context, _text, title: _controller.fields.title.text),
         onStar: _controller.toggleImportant,
         onDelete: _delete,
       ),

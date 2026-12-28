@@ -23,3 +23,12 @@ void showMessage(
     SnackBar(content: Text(message), action: action, persist: false),
   );
 }
+
+void showDeleted(
+  BuildContext context,
+  String message, {
+  required VoidCallback onUndo,
+}) {
+  final undo = SnackBarAction(label: 'Undo', onPressed: onUndo);
+  showMessage(context, message, action: undo);
+}

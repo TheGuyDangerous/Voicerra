@@ -43,7 +43,7 @@ class StudioNote extends StatelessWidget {
             : TitleStage(controller: controller),
         StudioCard(
           child: NoteField(
-            controller: controller.words,
+            controller: controller.fields.words,
             hint: 'Write, or tap the microphone and talk',
             style: theme.textTheme.bodyLarge?.copyWith(
               fontSize: 18,
