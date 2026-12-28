@@ -36,7 +36,7 @@ Calm puts one sentence at the top of each page. Studio puts everything on cards.
 **iPhone:** there is no version in the App Store. Build it from the source, see below.
 
 You need
-- Android 7 or later, or iOS 15 or later
+- Android 7 or later, or iOS 16.4 or later
 - About 1 GB of free storage for the speech model. It runs best with more than 6 GB of memory.
 - Internet once, to download a model
 
@@ -61,9 +61,14 @@ The Voice tab reads a text aloud. It asks for a model when you need it, and then
 
 You make your own voice by reading a shown text aloud in the app. The app checks that you said it, and it never takes a file. Every made file carries a tag that a machine made the voice.
 
-### Engine
+### Translation
 
-- [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx), Apache-2.0, runs both with ONNX Runtime, MIT.
+- [Hy-MT3 1.8B](https://huggingface.co/tencent/Hy-MT3-1.8B) by Tencent (578 MB), Apache-2.0. It knows 102 languages. On Android it needs a 64-bit phone with Android 9 or later.
+
+### Engines
+
+- [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx), Apache-2.0, runs the speech and voice models with ONNX Runtime, MIT.
+- [llama.cpp](https://github.com/ggml-org/llama.cpp), MIT, runs the translation model through [llamadart](https://github.com/leehack/llamadart), MIT.
 
 ## Build it yourself
 
@@ -76,7 +81,7 @@ flutter pub get
 flutter run
 ```
 
-`tool/speech_check.dart` tries the speech engine on a Mac without a phone. `python3 tool/generate_icons.py` makes the app icons from `assets/images/icon.png`.
+`tool/speech_check.dart` tries the speech engine on a Mac without a phone, `tool/translation_check.dart` the translation. `python3 tool/generate_icons.py` makes the app icons from `assets/images/icon.png`.
 
 ## Help
 

@@ -4,6 +4,7 @@ import 'package:voicerra/screens/main/main_screen.dart';
 import 'package:voicerra/services/app_licences.dart';
 import 'package:voicerra/services/models/download_updates.dart';
 import 'package:voicerra/services/models/model_downloads.dart';
+import 'package:voicerra/services/translation/translation_support.dart';
 import 'package:voicerra/theme/app_theme.dart';
 import 'package:voicerra/theme/look_controller.dart';
 import 'package:voicerra/theme/look_scope.dart';
@@ -14,6 +15,7 @@ import 'package:voicerra/widgets/common/keyboard_dismisser.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await LiquidGlass.load();
+  await TranslationSupport.load();
   ModelDownloads.instance.restore().ignore();
   LicenseRegistry.addLicense(appLicences);
   final look = LookController();

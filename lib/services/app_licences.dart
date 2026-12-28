@@ -5,6 +5,8 @@ const Map<String, String> _files = {
   'Speech model: Nemotron 3.5': 'nemotron-3.5',
   'Speech model: Silero VAD': 'silero-vad',
   'Voice model: Supertonic 3': 'supertonic-3',
+  'Translation model: Hy-MT3 1.8B': 'hy-mt3',
+  'Translation engine: llama.cpp': 'llama-cpp',
   'Fonts: Bebas Neue and Raleway': 'fonts',
 };
 const String _pocket =
