@@ -19,7 +19,7 @@ class TitleStage extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           NoteField(
-            controller: controller.title,
+            controller: controller.fields.title,
             hint: 'Title',
             style: theme.textTheme.headlineMedium?.copyWith(color: color),
             hintColor: color.withValues(alpha: 0.7),
