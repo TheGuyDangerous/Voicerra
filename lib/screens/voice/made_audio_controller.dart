@@ -11,8 +11,9 @@ class MadeAudioController with ChangeNotifier {
 
   MadeAudioController(this.audio);
 
-  Future<void> open({Duration start = Duration.zero}) =>
-      player.load(audio.path, start: start);
+  Future<void> open({Duration start = Duration.zero}) async {
+    if (!_isDisposed) await player.load(audio.path, start: start);
+  }
 
   Future<void> trim(Duration start, Duration end) async {
     final old = player;

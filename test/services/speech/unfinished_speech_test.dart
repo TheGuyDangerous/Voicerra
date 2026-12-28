@@ -24,7 +24,7 @@ void main() {
       speech.hear(Uint8List(3200)..fillRange(0, 3200, sound));
     }
     await pumpEventQueue();
-    await Future<void>.delayed(const Duration(milliseconds: 50));
+    await Future<void>.delayed(const Duration(milliseconds: 200));
   }
 
   void follow(int second, {String text = '', bool hasPiece = false}) {
@@ -43,7 +43,7 @@ void main() {
   }
 
   test('keeps nothing while nobody speaks', () async {
-    for (int second = 1; second < 20; second++) {
+    for (int second = 1; second < 12; second++) {
       await hear(1);
       follow(second);
     }

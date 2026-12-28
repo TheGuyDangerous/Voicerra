@@ -12,6 +12,7 @@ class ListeningTalk {
   final Duration offset;
   final UnfinishedSpeech _unfinished;
   SpeechSession? session;
+  bool _isOver = false;
 
   ListeningTalk(this.writer)
     : offset = writer.transcript.length,
@@ -21,11 +22,12 @@ class ListeningTalk {
       );
 
   void hear(Uint8List audio) {
-    if (writer.keepsText) _unfinished.hear(audio);
+    if (writer.keepsText && !_isOver) _unfinished.hear(audio);
     session?.hear(audio);
   }
 
   Future<void> finish() async {
+    _isOver = true;
     await writer.finish();
     _unfinished.drop().ignore();
   }

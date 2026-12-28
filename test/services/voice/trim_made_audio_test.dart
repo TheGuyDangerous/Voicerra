@@ -45,6 +45,7 @@ void main() {
     final kept = (await const MadeAudioStore().list()).single;
     expect(kept.length, next.length);
     expect(kept.text, second);
+    expect(File(made.path).existsSync(), isFalse);
   });
 
   test('a cut inside a sentence keeps its words', () async {

@@ -28,6 +28,9 @@ Future<void> _write(
   File file,
   UnfinishedSentence sentence,
 ) async {
+  final id = sentence.textId;
+  SavedText? find() => library.texts.where((text) => text.id == id).firstOrNull;
+  final wasSaved = find() != null;
   final language = await SpeechSettings.instance.load();
   final session = engine.transcribe(file.path, language: language.code);
   final found = <SpeechPiece>[
@@ -35,8 +38,8 @@ Future<void> _write(
       for (final piece in update.pieces) piece.moved(sentence.start),
   ];
   if (found.isEmpty) return;
-  final id = sentence.textId;
-  final saved = library.texts.where((text) => text.id == id).firstOrNull;
+  final saved = find();
+  if (wasSaved && saved == null) return;
   final before = saved == null
       ? const <SpeechPiece>[]
       : (await library.piecesOf(saved)).take(sentence.piecesBefore);

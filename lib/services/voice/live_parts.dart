@@ -8,6 +8,7 @@ class LiveParts {
   final List<Duration> _ends = [];
   String _path = '';
   int _index = 0;
+  File? _cut;
   bool isOpen = true;
 
   bool get isWaiting => isOpen && _ends.isNotEmpty;
@@ -21,11 +22,18 @@ class LiveParts {
 
   void moveOn() => _index++;
 
+  void close() {
+    isOpen = false;
+    _cut?.delete().ignore();
+    _cut = null;
+  }
+
   Future<File> cut() async {
     final from = start;
     final end = _ends[_index];
     final folder = await getTemporaryDirectory();
-    final file = File(p.join(folder.path, 'reading.wav'));
+    final name = 'reading-${p.basename(_path)}';
+    final file = _cut = File(p.join(folder.path, name));
     await writeTrimmedWav(_path, file.path, start: from, end: end);
     return file;
   }

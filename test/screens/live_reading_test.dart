@@ -37,7 +37,7 @@ void main() {
     await pieces.untilLoaded(1);
 
     expect(pieces.calls, contains('play'));
-    final piece = File('${folder.path}/reading.wav');
+    final piece = File('${folder.path}/reading-made.wav');
     expect(piece.lengthSync(), 44 + 30000 * 2);
   });
 

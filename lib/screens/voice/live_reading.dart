@@ -73,7 +73,7 @@ class LiveReading with ChangeNotifier {
   }
 
   void _close() {
-    _parts.isOpen = false;
+    _parts.close();
     _release();
   }
 

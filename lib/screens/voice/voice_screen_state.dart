@@ -84,7 +84,7 @@ class VoiceScreenState extends State<VoiceScreen> {
       actions: VoiceActions(
         onMake: _make,
         onStop: _controller.stop,
-        onPause: _controller.live.toggle,
+        onPause: () => pauseReading(context, _controller.live),
         onVoice: _chooseVoice,
         onLanguage: () => chooseTextLanguage(context, _controller.text),
         onPaste: _controller.text.paste,

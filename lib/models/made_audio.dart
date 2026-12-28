@@ -43,7 +43,12 @@ class MadeAudio {
     return text.length;
   }
 
-  MadeAudio trimmed(Duration start, Duration end, {required int bytes}) {
+  MadeAudio trimmed(
+    Duration start,
+    Duration end, {
+    required String path,
+    required int bytes,
+  }) {
     final first = pieces.indexWhere((piece) => piece.time > start);
     final last = pieces.indexWhere((piece) => piece.time >= end);
     final letters = first == 0 ? 0 : pieces[first - 1].end;

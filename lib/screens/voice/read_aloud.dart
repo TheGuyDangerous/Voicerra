@@ -1,9 +1,11 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:voicerra/screens/voice/live_reading.dart';
 import 'package:voicerra/screens/voice/make_audio.dart';
 import 'package:voicerra/screens/voice/voice_controller.dart';
 import 'package:voicerra/screens/voice/voice_pages.dart';
 import 'package:voicerra/services/models/model_downloads.dart';
 import 'package:voicerra/utils/messages.dart';
+import 'package:voicerra/utils/prepare_playing.dart';
 
 Future<void> readAloud(
   BuildContext context, {
@@ -27,3 +29,9 @@ Future<void> readAloud(
   await openAudio(context, audio, start: start, startsPlaying: startsPlaying);
   await controller.loadMade();
 }
+
+Future<void> pauseReading(BuildContext context, LiveReading live) =>
+    attempt(context, () async {
+      if (live.isPaused) await preparePlaying();
+      live.toggle();
+    }, onError: 'This audio could not be played.');

@@ -55,8 +55,8 @@ class AudioMaker with ChangeNotifier {
     final sentences = sentencesOf(order.text);
     for (final piece in sentences) {
       final sound = await engine.read(kind, order.lineOf(piece));
+      if (_run == run) await writer.add(sound);
       if (_run != run) return [];
-      await writer.add(sound);
       pieces.add(ReadPiece(piece.end, writer.length));
       _show(piece.end / order.text.length);
       if (piece != sentences.last) onPart?.call(writer.path, writer.length);

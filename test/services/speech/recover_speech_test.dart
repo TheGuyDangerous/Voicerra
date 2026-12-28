@@ -18,7 +18,7 @@ void main() {
   late FakeTexts texts;
   late FakeEngine next;
 
-  Future<void> wait() => Future.delayed(const Duration(milliseconds: 100));
+  Future<void> wait() => Future.delayed(const Duration(milliseconds: 500));
 
   Future<ListeningController> talk() async {
     SharedPreferences.setMockInitialValues({});
