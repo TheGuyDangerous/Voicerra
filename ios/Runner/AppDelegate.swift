@@ -8,6 +8,7 @@ import background_downloader
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
+    keepModelsOutOfBackup()
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 
@@ -29,6 +30,15 @@ import background_downloader
     super.application(
       application, handleEventsForBackgroundURLSession: identifier,
       completionHandler: completionHandler)
+  }
+
+  private func keepModelsOutOfBackup() {
+    let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+    var models = support.appendingPathComponent("models", isDirectory: true)
+    try? FileManager.default.createDirectory(at: models, withIntermediateDirectories: true)
+    var values = URLResourceValues()
+    values.isExcludedFromBackup = true
+    try? models.setResourceValues(values)
   }
 
   private func registerDeviceChannel(with messenger: FlutterBinaryMessenger) {
