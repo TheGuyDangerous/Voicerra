@@ -16,7 +16,7 @@ class SpeechDecoder {
   final VoiceDetector detector;
   final AudioWindows _windows = AudioWindows();
   final List<Float32List> _lead = [];
-  final List<SpeechPiece> _pieces = [];
+  List<SpeechPiece> _pieces = [];
   String _text = '';
   bool _isAsleep = false;
   int _heard = 0;
@@ -76,9 +76,7 @@ class SpeechDecoder {
     if (text == _text) return;
     _text = text;
     _lastVoice = _heard;
-    if (text.isNotEmpty) {
-      _start = min(_start ?? _heard, max(0, _heard - speechRate));
-    }
+    _start = min(_start ?? _heard, max(0, _heard - speechRate));
   }
 
   void _endPiece() {
@@ -94,12 +92,12 @@ class SpeechDecoder {
   }
 
   SpeechUpdate _update() {
-    final update = SpeechUpdate(
+    final pieces = _pieces;
+    _pieces = [];
+    return SpeechUpdate(
       position: speechTime(_heard),
       text: _text,
-      pieces: List.of(_pieces),
+      pieces: pieces,
     );
-    _pieces.clear();
-    return update;
   }
 }
