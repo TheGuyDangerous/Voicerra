@@ -6,7 +6,7 @@ import 'package:voicerra/services/speech/saved_transcript.dart';
 import 'package:voicerra/services/speech/speech_engine.dart';
 import 'package:voicerra/services/speech/speech_session.dart';
 import 'package:voicerra/services/speech/speech_settings.dart';
-import 'package:wakelock_plus/wakelock_plus.dart';
+import 'package:voicerra/utils/screen_awake.dart';
 
 class ListeningController with ChangeNotifier {
   final SpeechEngine engine;
@@ -86,7 +86,7 @@ class ListeningController with ChangeNotifier {
 
   void _show(ListeningStep next) {
     if (_isDisposed) return;
-    if (next.isOn != isOn) WakelockPlus.toggle(enable: next.isOn).ignore();
+    if (next.isOn != isOn) keepScreenOn(this, isNeeded: next.isOn);
     step = next;
     notifyListeners();
   }

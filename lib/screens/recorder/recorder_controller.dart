@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:record/record.dart';
 import 'package:stop_watch_timer/stop_watch_timer.dart';
 import 'package:voicerra/services/recordings_service.dart';
-import 'package:wakelock_plus/wakelock_plus.dart';
+import 'package:voicerra/utils/screen_awake.dart';
 
 class RecorderController with ChangeNotifier {
   static const RecordingsService _recordings = RecordingsService();
@@ -87,7 +87,7 @@ class RecorderController with ChangeNotifier {
     if (isPaused) stopWatch.onStopTimer();
     if (isIdle) stopWatch.onResetTimer();
     HapticFeedback.mediumImpact();
-    WakelockPlus.toggle(enable: isRecording);
+    keepScreenOn(this, isNeeded: isRecording);
     notifyListeners();
   }
 

@@ -7,8 +7,8 @@ import 'package:voicerra/models/transcript.dart';
 import 'package:voicerra/services/speech/speech_engine.dart';
 import 'package:voicerra/services/speech/speech_session.dart';
 import 'package:voicerra/services/speech/speech_settings.dart';
+import 'package:voicerra/utils/screen_awake.dart';
 import 'package:voicerra/utils/speech_error.dart';
-import 'package:wakelock_plus/wakelock_plus.dart';
 
 class FileTranscriber with ChangeNotifier {
   final SpeechEngine engine;
@@ -60,7 +60,7 @@ class FileTranscriber with ChangeNotifier {
 
   void _showProgress(double? next) {
     progress = next;
-    WakelockPlus.toggle(enable: next != null).ignore();
+    keepScreenOn(this, isNeeded: next != null);
     notifyListeners();
   }
 
@@ -68,7 +68,7 @@ class FileTranscriber with ChangeNotifier {
   void dispose() {
     _session?.cancel();
     _session = null;
-    WakelockPlus.disable().ignore();
+    keepScreenOn(this, isNeeded: false);
     super.dispose();
   }
 }
