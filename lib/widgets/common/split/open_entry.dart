@@ -18,6 +18,11 @@ Future<T?> openEntry<T>(
     return navigator.push(MaterialPageRoute<T>(builder: builder));
   }
 
+  final open = list.chosen.value;
+  if (from == list && open?.$2 == entry) {
+    navigator.popUntil((route) => route == open?.$1);
+    return Future.value();
+  }
   final route = EntryRoute<T>(
     list: list,
     isFirstEntry: from == list,

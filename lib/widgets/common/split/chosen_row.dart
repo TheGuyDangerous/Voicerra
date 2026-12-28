@@ -6,9 +6,17 @@ import 'package:voicerra/widgets/common/split/list_route.dart';
 
 class ChosenRow extends StatelessWidget {
   final Object entry;
+  final bool isFirst;
+  final double? cardInset;
   final Widget child;
 
-  const ChosenRow({super.key, required this.entry, required this.child});
+  const ChosenRow({
+    super.key,
+    required this.entry,
+    required this.child,
+    this.isFirst = false,
+    this.cardInset,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -20,22 +28,30 @@ class ChosenRow extends StatelessWidget {
     return ListenableBuilder(
       listenable: chosen ?? kAlwaysDismissedAnimation,
       builder: (context, row) {
-        final isChosen = isWide && chosen?.value?.$2 == entry;
+        final open = chosen?.value;
+        final isChosen = isWide && (open == null ? isFirst : open.$2 == entry);
+        final isInCard = cardInset != null;
+        final isRing = !isCalm && !isInCard;
+        final double side = cardInset ?? (isCalm ? -14 : -3);
+        final double edge = isRing ? -3 : 0;
         final mark = BoxDecoration(
-          color: isCalm ? colors.surfaceContainerHigh : null,
-          border: isCalm ? null : Border.all(color: colors.primary, width: 2),
-          borderRadius: BorderRadius.circular(isCalm ? 16 : 20),
+          color: isInCard
+              ? colors.onSurface.withValues(alpha: 0.12)
+              : (isCalm ? colors.surfaceContainerHigh : null),
+          border: isRing ? Border.all(color: colors.primary, width: 2) : null,
+          borderRadius: BorderRadius.circular(isRing ? 20 : 16),
         );
         return Semantics(
           selected: isChosen,
           child: Stack(
             clipBehavior: Clip.none,
+            fit: StackFit.passthrough,
             children: [
               Positioned.fill(
-                left: isCalm ? -14 : -3,
-                right: isCalm ? -14 : -3,
-                top: isCalm ? 0 : -3,
-                bottom: isCalm ? 0 : -3,
+                left: side,
+                right: side,
+                top: edge,
+                bottom: edge,
                 child: DecoratedBox(
                   decoration: isChosen ? mark : const BoxDecoration(),
                 ),

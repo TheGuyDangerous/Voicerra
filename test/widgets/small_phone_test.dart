@@ -9,13 +9,9 @@ void main() {
     testWidgets('${look.label} fits a small phone with large text', (
       tester,
     ) async {
-      tester.view
-        ..physicalSize = const Size(360, 640)
-        ..devicePixelRatio = 1;
       tester.platformDispatcher.textScaleFactorTestValue = 1.3;
-      addTearDown(tester.view.reset);
       addTearDown(tester.platformDispatcher.clearAllTestValues);
-      final controller = await pumpApp(tester);
+      final controller = await pumpApp(tester, size: const Size(360, 640));
       await controller.setLook(look);
       await tester.pumpAndSettle();
 
