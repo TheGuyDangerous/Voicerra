@@ -5,11 +5,12 @@ import 'package:voicerra/services/texts/text_library.dart';
 
 class TextWriter {
   final TextLibrary library;
-  final String title;
-  final int id = DateTime.now().microsecondsSinceEpoch;
+  final int id;
+  String title;
   final Transcript transcript = Transcript();
 
-  TextWriter(this.library, {this.title = ''});
+  TextWriter(this.library, {this.title = '', int? id})
+    : id = id ?? DateTime.now().microsecondsSinceEpoch;
 
   SavedText get text => SavedText.fromPieces(
     transcript.allPieces,

@@ -65,6 +65,16 @@ class SavedText {
     return letters.entries.reduce((a, b) => b.value > a.value ? b : a).key;
   }
 
+  SavedText renamed(String title) {
+    return SavedText(
+      id: id,
+      title: title,
+      opening: opening,
+      language: language,
+      length: length,
+    );
+  }
+
   Map<String, Object?> toRow() {
     return {
       'id': id,

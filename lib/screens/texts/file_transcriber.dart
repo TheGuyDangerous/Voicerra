@@ -13,10 +13,13 @@ class FileTranscriber with ChangeNotifier {
       'This file could not be read. MP3, M4A and WAV files work best.';
   static const String failed =
       'The text could not be written. Please try again.';
+  static const String silent = 'No words were found in it.';
+  static const String stopped = 'Stopped before the end.';
 
   final SpeechEngine engine;
   final TextWriter writer;
   final SoundFile sound;
+  final bool keepsScreenOn;
   SpeechSession? _session;
   bool _isStopped = false;
   double? progress = 0;
@@ -27,21 +30,22 @@ class FileTranscriber with ChangeNotifier {
     required this.engine,
     required this.writer,
     required this.sound,
+    this.keepsScreenOn = true,
   });
 
   bool get isRunning => progress != null;
   String get percent => '${((progress ?? 1) * 100).clamp(0, 100).round()}%';
 
   Future<void> run() async {
-    keepScreenOn(this, isNeeded: true);
+    keepScreenOn(this, isNeeded: keepsScreenOn);
     try {
       final path = await sound.open(_showProgress);
       if (!_isStopped) await _write(path);
-      if (writer.transcript.isEmpty) message = 'No words were found in it.';
+      if (writer.transcript.isEmpty) message = silent;
     } catch (_) {
       message = _session == null ? unreadable : failed;
     }
-    if (_isStopped) message = 'Stopped before the end.';
+    if (_isStopped) message = stopped;
     await _finish();
   }
 
