@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/utils/format.dart';
 import 'package:voicerra/utils/messages.dart';
 import 'package:voicerra/widgets/common/app_sheet.dart';
+import 'package:voicerra/widgets/common/button_box.dart';
 import 'package:voicerra/widgets/recording/trim_range.dart';
 import 'package:voicerra/widgets/recording/trim_sheet.dart';
 
@@ -65,17 +66,21 @@ class TrimSheetState extends State<TrimSheet> {
         const SizedBox(height: 16),
         ListenableBuilder(
           listenable: widget.player,
-          builder: (context, _) => OutlinedButton(
-            onPressed: _listen,
-            child: Text(widget.player.isPlaying ? 'Pause' : 'Listen to it'),
+          builder: (context, _) => ButtonBox(
+            child: OutlinedButton(
+              onPressed: _listen,
+              child: Text(widget.player.isPlaying ? 'Pause' : 'Listen to it'),
+            ),
           ),
         ),
         const SizedBox(height: 12),
-        FilledButton(
-          onPressed: _canCut
-              ? () => Navigator.pop(context, (_start, _end))
-              : null,
-          child: const Text('Keep this part'),
+        ButtonBox(
+          child: FilledButton(
+            onPressed: _canCut
+                ? () => Navigator.pop(context, (_start, _end))
+                : null,
+            child: const Text('Keep this part'),
+          ),
         ),
       ],
     );

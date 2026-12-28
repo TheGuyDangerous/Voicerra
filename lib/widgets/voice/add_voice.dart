@@ -1,5 +1,6 @@
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:voicerra/widgets/common/button_box.dart';
 import 'package:voicerra/widgets/common/by_look.dart';
 import 'package:voicerra/widgets/common/calm/calm_row.dart';
 
@@ -24,8 +25,7 @@ class AddVoice extends StatelessWidget {
       ),
       studio: Padding(
         padding: const EdgeInsets.only(top: 8),
-        child: SizedBox(
-          width: double.infinity,
+        child: ButtonBox(
           child: FilledButton.icon(
             onPressed: onTap,
             icon: const Icon(Iconsax.user_add_copy, size: 22),
