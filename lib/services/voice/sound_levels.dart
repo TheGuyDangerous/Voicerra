@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:isolate';
 import 'dart:math';
 
 import 'package:voicerra/models/wav_header.dart';
@@ -8,7 +9,10 @@ import 'package:voicerra/utils/voice/loudness.dart';
 const int _count = 90;
 const int _mostFrames = 4096;
 
-Future<List<double>> levelsOfFile(String path) async {
+Future<List<double>> levelsOfFile(String path) =>
+    Isolate.run(() => _levels(path));
+
+Future<List<double>> _levels(String path) async {
   final file = await File(path).open();
   try {
     final header = await WavHeader.read(file);

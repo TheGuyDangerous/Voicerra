@@ -7,6 +7,7 @@ import 'package:voicerra/models/audio_tag.dart';
 import 'package:voicerra/services/voice/m4a_box.dart';
 import 'package:voicerra/services/voice/m4a_tags.dart';
 import 'package:voicerra/services/voice/sound_file.dart';
+import 'package:voicerra/services/voice/sound_levels.dart';
 import 'package:voicerra/services/voice/wav_writer.dart';
 
 const List<AudioTag> tags = [
@@ -51,6 +52,7 @@ void main() {
     expect(sound.samples, [
       for (final sample in [0.5, -0.5, 0.25]) closeTo(sample, 0.001),
     ]);
+    expect(await levelsOfFile(path), [1, 1, 0.5].map((e) => closeTo(e, 0.01)));
     final bytes = File(path).readAsBytesSync();
     expect(latin1.decode(bytes), contains('Made by a machine'));
     final size = ByteData.sublistView(bytes).getUint32(4, Endian.little);
