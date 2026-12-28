@@ -37,7 +37,7 @@ class CalmAbout extends StatelessWidget {
         ItemRow(
           icon: Iconsax.book_1_copy,
           title: 'Licences',
-          subtitle: 'GPL-3.0, and all packages',
+          subtitle: 'GPL-3.0, models and packages',
           onTap: onLicences,
         ),
         ItemRow(

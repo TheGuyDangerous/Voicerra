@@ -10,6 +10,7 @@ import background_downloader
   ) -> Bool {
     keepOutOfBackup("models")
     keepOutOfBackup("voices")
+    forgetOldCloudKey()
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 
@@ -40,6 +41,15 @@ import background_downloader
     var values = URLResourceValues()
     values.isExcludedFromBackup = true
     try? folder.setResourceValues(values)
+  }
+
+  private func forgetOldCloudKey() {
+    let query: [CFString: Any] = [
+      kSecClass: kSecClassGenericPassword,
+      kSecAttrService: "flutter_secure_storage_service",
+      kSecAttrSynchronizable: kSecAttrSynchronizableAny,
+    ]
+    SecItemDelete(query as CFDictionary)
   }
 
   private func registerDeviceChannel(with messenger: FlutterBinaryMessenger) {
