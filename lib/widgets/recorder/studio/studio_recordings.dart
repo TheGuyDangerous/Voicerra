@@ -17,12 +17,14 @@ class StudioRecordings extends StatelessWidget {
   final RecordingFinder finder;
   final RecordingTexts texts;
   final RecorderActions actions;
+  final bool isRecording;
 
   const StudioRecordings({
     super.key,
     required this.finder,
     required this.texts,
     required this.actions,
+    required this.isRecording,
   });
 
   @override
@@ -32,7 +34,7 @@ class StudioRecordings extends StatelessWidget {
 
     return PageFrame(
       title: 'Recorder',
-      button: RecordButton(onTap: actions.onRecord),
+      button: RecordButton(onTap: actions.onRecord, isRecording: isRecording),
       children: [
         NewRecordingStage(texts: texts, onTap: actions.onRecord),
         if (finder.isEmpty)

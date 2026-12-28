@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/screens/recorder/recorder_controller.dart';
 import 'package:voicerra/screens/recorder/recording_texts.dart';
+import 'package:voicerra/utils/recorder_title.dart';
+import 'package:voicerra/utils/window_layout.dart';
 import 'package:voicerra/widgets/common/page_frame.dart';
 import 'package:voicerra/widgets/common/section_title.dart';
 import 'package:voicerra/widgets/recorder/recorder_actions.dart';
@@ -26,10 +28,11 @@ class StudioRecorder extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final last = texts.library.recordings.firstOrNull;
+    final isWide = WindowLayout.of(context) == WindowLayout.wide;
+    final last = isWide ? null : texts.library.recordings.firstOrNull;
 
     return PageFrame(
-      title: 'Recorder',
+      title: recorderTitle(context),
       button: StopButton(onTap: actions.onSave),
       children: [
         RecorderStage(recorder: recorder),

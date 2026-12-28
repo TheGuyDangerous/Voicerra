@@ -4,6 +4,7 @@ import 'package:voicerra/models/spoken_languages.dart';
 import 'package:voicerra/screens/recorder/recording_texts.dart';
 import 'package:voicerra/utils/format.dart';
 import 'package:voicerra/utils/recording_text_label.dart';
+import 'package:voicerra/widgets/common/split/chosen_row.dart';
 import 'package:voicerra/widgets/common/studio/line_card.dart';
 import 'package:voicerra/widgets/languages/language_disc.dart';
 import 'package:voicerra/widgets/recorder/studio/small_wave.dart';
@@ -36,16 +37,19 @@ class RecordingCard extends StatelessWidget {
         ? texts.job!.writer.transcript.language
         : texts.library.textOf(recording)?.language;
 
-    return LineCard(
-      leading: LanguageDisc(language: languageOf(code ?? '')),
-      title: recording.title,
-      subtitle: _subtitle,
-      trailing: SmallWave(
-        key: ValueKey('${recording.name} ${recording.bytes}'),
-        path: recording.file.path,
-        progress: isWriting ? texts.job!.progress ?? 1 : 1,
+    return ChosenRow(
+      entry: recording.name,
+      child: LineCard(
+        leading: LanguageDisc(language: languageOf(code ?? '')),
+        title: recording.title,
+        subtitle: _subtitle,
+        trailing: SmallWave(
+          key: ValueKey('${recording.name} ${recording.bytes}'),
+          path: recording.file.path,
+          progress: isWriting ? texts.job!.progress ?? 1 : 1,
+        ),
+        onTap: onTap,
       ),
-      onTap: onTap,
     );
   }
 }

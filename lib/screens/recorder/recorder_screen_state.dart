@@ -8,6 +8,7 @@ import 'package:voicerra/screens/recorder/recording_texts.dart';
 import 'package:voicerra/services/recordings/recording_drafts.dart';
 import 'package:voicerra/utils/messages.dart';
 import 'package:voicerra/utils/permissions.dart';
+import 'package:voicerra/widgets/common/split/open_entry.dart';
 import 'package:voicerra/widgets/recorder/recorder_actions.dart';
 import 'package:voicerra/widgets/recorder/recorder_view.dart';
 
@@ -51,7 +52,9 @@ class RecorderScreenState extends State<RecorderScreen> {
   }
 
   Future<void> _record() async {
+    if (!_recorder.isIdle) return closeEntries(context);
     if (!await askForMicrophone(context) || !mounted) return;
+    closeEntries(context);
     await attempt(context, () async {
       await _recorder.start();
       _finder.clear();

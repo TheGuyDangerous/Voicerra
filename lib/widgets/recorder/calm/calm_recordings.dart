@@ -16,12 +16,14 @@ class CalmRecordings extends StatelessWidget {
   final RecordingFinder finder;
   final RecordingTexts texts;
   final RecorderActions actions;
+  final bool isRecording;
 
   const CalmRecordings({
     super.key,
     required this.finder,
     required this.texts,
     required this.actions,
+    required this.isRecording,
   });
 
   @override
@@ -31,7 +33,7 @@ class CalmRecordings extends StatelessWidget {
 
     return PageFrame(
       title: 'Recorder',
-      button: RecordButton(onTap: actions.onRecord),
+      button: RecordButton(onTap: actions.onRecord, isRecording: isRecording),
       dock: SoundLine(
         icon: Icons.radio_button_checked,
         tooltip: 'Record',

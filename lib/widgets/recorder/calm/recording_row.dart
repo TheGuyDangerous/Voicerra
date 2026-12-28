@@ -4,6 +4,7 @@ import 'package:voicerra/screens/recorder/recording_texts.dart';
 import 'package:voicerra/utils/format.dart';
 import 'package:voicerra/utils/recording_text_label.dart';
 import 'package:voicerra/widgets/common/calm/entry_row.dart';
+import 'package:voicerra/widgets/common/split/chosen_row.dart';
 import 'package:voicerra/widgets/texts/progress_line.dart';
 
 class RecordingRow extends StatelessWidget {
@@ -28,13 +29,16 @@ class RecordingRow extends StatelessWidget {
       onTap: onTap,
     );
 
-    if (!texts.isWriting(recording)) return row;
-    return Column(
-      children: [
-        row,
-        ProgressLine(progress: texts.job!.progress ?? 1),
-        const SizedBox(height: 10),
-      ],
+    return ChosenRow(
+      entry: recording.name,
+      child: Column(
+        children: [
+          row,
+          if (texts.isWriting(recording))
+            ProgressLine(progress: texts.job!.progress ?? 1),
+          if (texts.isWriting(recording)) const SizedBox(height: 10),
+        ],
+      ),
     );
   }
 }

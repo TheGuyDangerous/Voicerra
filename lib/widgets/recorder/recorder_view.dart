@@ -1,12 +1,14 @@
+import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/screens/recorder/recorder_controller.dart';
 import 'package:voicerra/screens/recorder/recording_finder.dart';
 import 'package:voicerra/screens/recorder/recording_texts.dart';
 import 'package:voicerra/widgets/common/by_look.dart';
-import 'package:voicerra/widgets/recorder/calm/calm_recorder.dart';
+import 'package:voicerra/widgets/common/split/entry_hint.dart';
+import 'package:voicerra/widgets/common/split/split_page.dart';
 import 'package:voicerra/widgets/recorder/calm/calm_recordings.dart';
 import 'package:voicerra/widgets/recorder/recorder_actions.dart';
-import 'package:voicerra/widgets/recorder/studio/studio_recorder.dart';
+import 'package:voicerra/widgets/recorder/running_recording.dart';
 import 'package:voicerra/widgets/recorder/studio/studio_recordings.dart';
 
 class RecorderView extends StatelessWidget {
@@ -28,31 +30,33 @@ class RecorderView extends StatelessWidget {
     return ListenableBuilder(
       listenable: Listenable.merge([recorder, finder, texts]),
       builder: (context, _) {
-        if (recorder.isIdle) {
-          return ByLook(
+        final isRecording = !recorder.isIdle;
+        return SplitPage(
+          hint: const EntryHint(
+            icon: Iconsax.sound_copy,
+            text: 'Choose a recording to open it here.',
+          ),
+          list: ByLook(
             calm: CalmRecordings(
               finder: finder,
               texts: texts,
               actions: actions,
+              isRecording: isRecording,
             ),
             studio: StudioRecordings(
               finder: finder,
               texts: texts,
               actions: actions,
+              isRecording: isRecording,
             ),
-          );
-        }
-        return ByLook(
-          calm: CalmRecorder(
-            recorder: recorder,
-            texts: texts,
-            actions: actions,
           ),
-          studio: StudioRecorder(
-            recorder: recorder,
-            texts: texts,
-            actions: actions,
-          ),
+          main: isRecording
+              ? RunningRecording(
+                  recorder: recorder,
+                  texts: texts,
+                  actions: actions,
+                )
+              : null,
         );
       },
     );

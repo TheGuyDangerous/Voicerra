@@ -8,6 +8,7 @@ import 'package:voicerra/services/notes_library.dart';
 import 'package:voicerra/utils/clipboard.dart';
 import 'package:voicerra/utils/messages.dart';
 import 'package:voicerra/utils/plain_text.dart';
+import 'package:voicerra/widgets/common/split/open_entry.dart';
 import 'package:voicerra/widgets/models/model_sheet.dart';
 import 'package:voicerra/widgets/recording/recording_actions.dart';
 import 'package:voicerra/widgets/recording/recording_view.dart';
@@ -49,7 +50,9 @@ class RecordingScreenState extends State<RecordingScreen> {
   );
 
   Future<void> _change(Future<bool> Function() change) async {
-    if (await change() && mounted) await _load();
+    if (!await change() || !mounted) return;
+    renameOpenEntry(context, _controller.recording.name);
+    await _load();
   }
 
   Future<void> _writeText() async {
