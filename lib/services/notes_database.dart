@@ -4,17 +4,15 @@ import 'package:voicerra/models/note.dart';
 
 class NotesDatabase {
   static const String _table = 'notes';
-  static final NotesDatabase instance = NotesDatabase._();
-
-  NotesDatabase._();
 
   late final Future<Database> _database = _open();
 
   Future<Database> _open() async {
     return openDatabase(
       p.join(await getDatabasesPath(), 'notes.db'),
-      version: 1,
+      version: 2,
       onCreate: _createTable,
+      onUpgrade: _upgrade,
     );
   }
 
@@ -26,35 +24,31 @@ CREATE TABLE $_table (
   number INTEGER NOT NULL,
   title TEXT NOT NULL,
   description TEXT NOT NULL,
-  time TEXT NOT NULL
+  time TEXT NOT NULL,
+  source TEXT NOT NULL DEFAULT ''
 )
 ''');
   }
 
-  Future<void> create(Note note) async {
-    final db = await _database;
-    await db.insert(_table, note.toJson());
+  Future<void> _upgrade(Database db, int oldVersion, int newVersion) async {
+    await db.execute(
+      "ALTER TABLE $_table ADD COLUMN source TEXT NOT NULL DEFAULT ''",
+    );
+    await db.update(_table, {'isImportant': 0});
   }
 
-  Future<Note> readNote(int id) async {
+  Future<List<Note>> readNotes() async {
     final db = await _database;
-    final rows = await db.query(_table, where: '_id = ?', whereArgs: [id]);
-    return Note.fromJson(rows.first);
-  }
-
-  Future<List<Note>> readAllNotes() async {
-    final db = await _database;
-    final rows = await db.query(_table, orderBy: 'time ASC');
+    final rows = await db.query(_table);
     return rows.map(Note.fromJson).toList();
   }
 
-  Future<void> update(Note note) async {
+  Future<void> save(Note note) async {
     final db = await _database;
-    await db.update(
+    await db.insert(
       _table,
       note.toJson(),
-      where: '_id = ?',
-      whereArgs: [note.id],
+      conflictAlgorithm: ConflictAlgorithm.replace,
     );
   }
 

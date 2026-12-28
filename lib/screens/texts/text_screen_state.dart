@@ -1,13 +1,14 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:share_plus/share_plus.dart';
 import 'package:voicerra/models/note.dart';
+import 'package:voicerra/models/note_source.dart';
 import 'package:voicerra/models/saved_text.dart';
 import 'package:voicerra/models/speech_piece.dart';
 import 'package:voicerra/screens/texts/text_screen.dart';
-import 'package:voicerra/services/notes_database.dart';
+import 'package:voicerra/services/notes_library.dart';
 import 'package:voicerra/utils/clipboard.dart';
 import 'package:voicerra/utils/messages.dart';
 import 'package:voicerra/utils/plain_text.dart';
+import 'package:voicerra/utils/share_text.dart';
 import 'package:voicerra/widgets/texts/text_actions.dart';
 import 'package:voicerra/widgets/texts/text_view.dart';
 
@@ -31,24 +32,18 @@ class TextScreenState extends State<TextScreen> {
     }, onError: 'The text could not be opened.');
   }
 
-  Future<void> _share() async {
-    final box = context.findRenderObject()! as RenderBox;
-    await SharePlus.instance.share(
-      ShareParams(
-        text: plainText(_pieces),
-        subject: _text.heading,
-        sharePositionOrigin: box.localToGlobal(Offset.zero) & box.size,
-      ),
-    );
-  }
+  Future<void> _share() =>
+      shareText(context, plainText(_pieces), title: _text.heading);
 
   Future<void> _saveAsNote() async {
     await attempt(context, () async {
-      await NotesDatabase.instance.create(
-        Note(
+      await NotesLibrary.instance.save(
+        Note.now(
           title: _text.heading,
           description: plainText(_pieces),
-          createdTime: DateTime.now(),
+          source: _text.title.isEmpty
+              ? NoteSource.spoken
+              : NoteSource.recording,
         ),
       );
       if (mounted) showMessage(context, 'The text is saved in Notes.');

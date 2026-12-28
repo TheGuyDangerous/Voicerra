@@ -32,6 +32,10 @@ class TranslateScreenState extends State<TranslateScreen> {
     setState(() => _translated = translated);
   }
 
+  void _copy() {
+    if (_translated != _placeholder) copyToClipboard(_translated);
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -45,7 +49,7 @@ class TranslateScreenState extends State<TranslateScreen> {
               trailing: HeaderButton(
                 icon: Iconsax.copy_copy,
                 tooltip: 'Copy translation',
-                onTap: () => copyToClipboard(_translated),
+                onTap: _copy,
               ),
             ),
             Expanded(

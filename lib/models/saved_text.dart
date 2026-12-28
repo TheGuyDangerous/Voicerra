@@ -1,9 +1,9 @@
 import 'package:characters/characters.dart';
 import 'package:voicerra/models/speech_piece.dart';
+import 'package:voicerra/utils/first_words.dart';
 
 class SavedText {
   static const int _openingLength = 240;
-  static const int _headingLength = 32;
 
   final int id;
   final String title;
@@ -52,12 +52,7 @@ class SavedText {
   String get rest =>
       title.isEmpty ? opening.substring(_firstWords.length).trim() : opening;
 
-  String get _firstWords {
-    if (opening.characters.length <= _headingLength) return opening;
-    final start = '${opening.characters.take(_headingLength)}';
-    final end = start.lastIndexOf(' ');
-    return end < 1 ? start : start.substring(0, end);
-  }
+  String get _firstWords => firstWords(opening);
 
   static String _mainLanguage(List<SpeechPiece> pieces) {
     final letters = <String, int>{};
