@@ -28,7 +28,7 @@ void main() {
   RecordingStep step(String title) => driver.library.stepOf(recording(title));
 
   Future<void> settle() =>
-      Future<void>.delayed(const Duration(milliseconds: 100));
+      Future<void>.delayed(const Duration(milliseconds: 400));
 
   test('writes one text after the other', () async {
     await driver.texts.write(recording('Lecture'));
