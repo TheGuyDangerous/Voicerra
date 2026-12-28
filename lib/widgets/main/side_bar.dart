@@ -3,6 +3,7 @@ import 'package:voicerra/models/app_tab.dart';
 import 'package:voicerra/screens/home/listening_controller.dart';
 import 'package:voicerra/widgets/main/listening_pill.dart';
 import 'package:voicerra/widgets/main/listening_strip.dart';
+import 'package:voicerra/widgets/main/side_bar_layout.dart';
 import 'package:voicerra/widgets/main/side_tabs.dart';
 
 class SideBar extends StatelessWidget {
@@ -30,23 +31,24 @@ class SideBar extends StatelessWidget {
         padding: const EdgeInsets.only(left: 16),
         child: SizedBox(
           width: 70,
-          child: Column(
+          child: CustomMultiChildLayout(
+            delegate: SideBarLayout(),
             children: [
-              const Spacer(),
-              SideTabs(
-                tabs: tabs,
-                selectedIndex: selectedIndex,
-                onSelected: onSelected,
+              LayoutId(
+                id: SideBarPart.tabs,
+                child: SideTabs(
+                  tabs: tabs,
+                  selectedIndex: selectedIndex,
+                  onSelected: onSelected,
+                ),
               ),
-              Expanded(
-                child: Align(
-                  alignment: Alignment.bottomCenter,
-                  child: ListeningStrip(
+              LayoutId(
+                id: SideBarPart.pill,
+                child: ListeningStrip(
+                  controller: listening,
+                  child: ListeningPill(
                     controller: listening,
-                    child: ListeningPill(
-                      controller: listening,
-                      onTap: onOpenHome,
-                    ),
+                    onTap: onOpenHome,
                   ),
                 ),
               ),
