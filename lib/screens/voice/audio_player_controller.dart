@@ -18,9 +18,11 @@ class AudioPlayerController with ChangeNotifier {
 
   AudioPlayerController(this.length);
 
-  double get progress => length == Duration.zero
+  double get progress => placeOf(position);
+
+  double placeOf(Duration time) => length == Duration.zero
       ? 0
-      : (position.inMilliseconds / length.inMilliseconds).clamp(0, 1);
+      : (time.inMilliseconds / length.inMilliseconds).clamp(0, 1);
 
   Future<void> load(String path) async {
     _changes.add(_player.positionStream.listen(_showPosition));

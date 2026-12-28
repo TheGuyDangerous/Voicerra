@@ -1,21 +1,27 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:voicerra/models/saved_text.dart';
-import 'package:voicerra/models/spoken_languages.dart';
+import 'package:voicerra/models/spoken_language.dart';
 import 'package:voicerra/utils/format.dart';
 import 'package:voicerra/widgets/common/studio/label_line.dart';
 import 'package:voicerra/widgets/common/studio/studio_card.dart';
 import 'package:voicerra/widgets/languages/language_disc.dart';
 
 class SpokenCard extends StatelessWidget {
-  final SavedText text;
+  final String name;
+  final SpokenLanguage language;
+  final DateTime time;
+  final String detail;
 
-  const SpokenCard({super.key, required this.text});
+  const SpokenCard({
+    super.key,
+    required this.name,
+    required this.language,
+    required this.time,
+    required this.detail,
+  });
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final language = languageOf(text.language);
-    final isFound = text.language.isNotEmpty;
 
     return StudioCard(
       child: Row(
@@ -23,23 +29,17 @@ class SpokenCard extends StatelessWidget {
         children: [
           LanguageDisc(language: language),
           Expanded(
-            child: LabelLine(
-              label: 'Spoken',
-              name: isFound ? language.name : 'Language not found',
-            ),
+            child: LabelLine(label: 'Spoken', name: name),
           ),
           Column(
             crossAxisAlignment: CrossAxisAlignment.end,
             spacing: 2,
             children: [
               Text(
-                formatSpokenAt(text.createdTime, DateTime.now()),
+                formatSpokenAt(time, DateTime.now()),
                 style: theme.textTheme.titleSmall,
               ),
-              Text(
-                formatLength(text.length),
-                style: theme.textTheme.titleSmall,
-              ),
+              Text(detail, style: theme.textTheme.titleSmall),
             ],
           ),
         ],

@@ -7,12 +7,12 @@ import 'package:voicerra/widgets/made_audio/studio/play_button.dart';
 
 class StudioPlayerButtons extends StatelessWidget {
   final AudioPlayerController player;
-  final VoidCallback onDelete;
+  final Widget last;
 
   const StudioPlayerButtons({
     super.key,
     required this.player,
-    required this.onDelete,
+    required this.last,
   });
 
   @override
@@ -52,11 +52,7 @@ class StudioPlayerButtons extends StatelessWidget {
             tooltip: 'Forward 10 seconds',
             icon: const Icon(Iconsax.forward_10_seconds_copy),
           ),
-          IconButton(
-            onPressed: onDelete,
-            tooltip: 'Delete',
-            icon: const Icon(Iconsax.trash_copy),
-          ),
+          last,
         ],
       ),
     );

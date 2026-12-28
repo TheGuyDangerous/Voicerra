@@ -6,18 +6,25 @@ Future<String?> showTitleSheet(
   BuildContext context, {
   required String heading,
   required String label,
+  String initial = '',
 }) {
   return showAppSheet<String>(
     context,
-    TitleSheet(heading: heading, label: label),
+    TitleSheet(heading: heading, label: label, initial: initial),
   );
 }
 
 class TitleSheet extends StatefulWidget {
   final String heading;
   final String label;
+  final String initial;
 
-  const TitleSheet({super.key, required this.heading, required this.label});
+  const TitleSheet({
+    super.key,
+    required this.heading,
+    required this.label,
+    this.initial = '',
+  });
 
   @override
   State<TitleSheet> createState() => TitleSheetState();

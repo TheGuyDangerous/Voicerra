@@ -1,9 +1,9 @@
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/widgets/common/studio/desk_card.dart';
+import 'package:voicerra/widgets/common/studio/empty_card.dart';
 import 'package:voicerra/widgets/common/studio/icon_disc.dart';
 import 'package:voicerra/widgets/common/studio/twin_row.dart';
-import 'package:voicerra/widgets/notes/studio/no_notes_card.dart';
 
 class StudioNoNotes extends StatelessWidget {
   final VoidCallback onWrite;
@@ -20,7 +20,11 @@ class StudioNoNotes extends StatelessWidget {
     return Column(
       spacing: 12,
       children: [
-        const NoNotesCard(),
+        const EmptyCard(
+          icon: Iconsax.note_copy,
+          title: 'No notes yet',
+          text: 'Say something and keep it.\nTwo ways to make the first one:',
+        ),
         TwinRow(
           left: DeskCard(
             leading: const IconDisc(icon: Iconsax.microphone_copy),

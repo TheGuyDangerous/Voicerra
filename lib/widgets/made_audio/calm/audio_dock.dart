@@ -6,9 +6,15 @@ import 'package:voicerra/widgets/made_audio/seek_wave.dart';
 
 class AudioDock extends StatelessWidget {
   final AudioPlayerController player;
-  final VoidCallback onDelete;
+  final List<Duration> marks;
+  final Widget last;
 
-  const AudioDock({super.key, required this.player, required this.onDelete});
+  const AudioDock({
+    super.key,
+    required this.player,
+    required this.last,
+    this.marks = const [],
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -26,9 +32,11 @@ class AudioDock extends StatelessWidget {
             SeekWave(
               player: player,
               height: 52,
+              marks: marks,
+              hasMarksBelow: true,
               style: theme.textTheme.bodySmall,
             ),
-            CalmPlayerButtons(player: player, onDelete: onDelete),
+            CalmPlayerButtons(player: player, last: last),
           ],
         ),
       ),

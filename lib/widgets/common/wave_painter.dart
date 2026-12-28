@@ -7,6 +7,8 @@ class WavePainter extends CustomPainter {
 
   final List<double> levels;
   final List<double> marks;
+  final bool hasMarksBelow;
+  final double start;
   final double progress;
   final double step;
   final Color color;
@@ -15,6 +17,8 @@ class WavePainter extends CustomPainter {
   const WavePainter({
     required this.levels,
     required this.marks,
+    required this.hasMarksBelow,
+    required this.start,
     required this.progress,
     required this.step,
     required this.color,
@@ -26,26 +30,28 @@ class WavePainter extends CustomPainter {
     if (levels.isEmpty) return;
     final count = max(size.width ~/ step, 2);
     final distance = (size.width - _barWidth) / (count - 1);
-    final top = marks.isEmpty ? 0.0 : 12.0;
-    final middle = (top + size.height) / 2;
+    final space = marks.isEmpty ? 0.0 : 12.0;
+    final middle = (size.height + (hasMarksBelow ? -space : space)) / 2;
     final paint = Paint()
       ..strokeWidth = _barWidth
       ..strokeCap = StrokeCap.round;
 
     for (int bar = 0; bar < count; bar++) {
       final level = levels[bar * levels.length ~/ count];
-      final reach = max(level * (size.height - top - _barWidth) / 2, 0.01);
+      final reach = max(level * (size.height - space - _barWidth) / 2, 0.01);
       final x = _barWidth / 2 + bar * distance;
-      paint.color = bar / count < progress ? color : restColor;
+      final place = bar / count;
+      paint.color = place >= start && place < progress ? color : restColor;
       canvas.drawLine(
         Offset(x, middle - reach),
         Offset(x, middle + reach),
         paint,
       );
     }
+    final height = hasMarksBelow ? size.height - 4 : 4.0;
     paint.color = color;
     for (final mark in marks) {
-      canvas.drawCircle(Offset(mark * size.width, 4), 4, paint);
+      canvas.drawCircle(Offset(mark * size.width, height), 4, paint);
     }
   }
 
@@ -53,6 +59,7 @@ class WavePainter extends CustomPainter {
   bool shouldRepaint(WavePainter oldDelegate) {
     return levels != oldDelegate.levels ||
         marks != oldDelegate.marks ||
+        start != oldDelegate.start ||
         progress != oldDelegate.progress ||
         color != oldDelegate.color ||
         restColor != oldDelegate.restColor;

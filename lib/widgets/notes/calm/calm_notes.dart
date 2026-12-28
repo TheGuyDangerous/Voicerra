@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/models/note.dart';
+import 'package:voicerra/widgets/common/nothing_found.dart';
 import 'package:voicerra/widgets/common/page_frame.dart';
 import 'package:voicerra/widgets/common/search_field.dart';
 import 'package:voicerra/widgets/notes/calm/note_row.dart';
-import 'package:voicerra/widgets/notes/nothing_found.dart';
 
 class CalmNotes extends StatelessWidget {
   final Widget button;
@@ -29,7 +29,7 @@ class CalmNotes extends StatelessWidget {
           padding: const EdgeInsets.only(bottom: 12),
           child: SearchField(hint: 'Search in your notes', onChanged: onSearch),
         ),
-        if (notes.isEmpty) const NothingFound(),
+        if (notes.isEmpty) const NothingFound(text: 'No note has these words.'),
         for (final note in notes)
           NoteRow(note: note, onTap: () => onOpen(note)),
       ],

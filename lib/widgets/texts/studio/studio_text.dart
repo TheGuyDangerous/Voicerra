@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/models/saved_text.dart';
 import 'package:voicerra/models/speech_piece.dart';
+import 'package:voicerra/models/spoken_languages.dart';
 import 'package:voicerra/screens/texts/file_transcriber.dart';
+import 'package:voicerra/utils/format.dart';
 import 'package:voicerra/widgets/common/page_frame.dart';
 import 'package:voicerra/widgets/texts/job_progress.dart';
 import 'package:voicerra/widgets/texts/studio/spoken_card.dart';
@@ -32,12 +34,19 @@ class StudioText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final job = this.job;
+    final language = languageOf(text.language);
+    final isFound = text.language.isNotEmpty;
 
     return PageFrame(
       title: title,
       button: button,
       children: [
-        SpokenCard(text: text),
+        SpokenCard(
+          name: isFound ? language.name : 'Language not found',
+          language: language,
+          time: text.createdTime,
+          detail: formatLength(text.length),
+        ),
         if (job != null) JobProgress(job: job),
         for (int start = 0; start < pieces.length; start += _piecesPerCard)
           TextCard(

@@ -1,8 +1,16 @@
-import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
-class NoNotesCard extends StatelessWidget {
-  const NoNotesCard({super.key});
+class EmptyCard extends StatelessWidget {
+  final IconData icon;
+  final String title;
+  final String text;
+
+  const EmptyCard({
+    super.key,
+    required this.icon,
+    required this.title,
+    required this.text,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -18,12 +26,16 @@ class NoNotesCard extends StatelessWidget {
       ),
       child: Column(
         children: [
-          Icon(Iconsax.note_copy, size: 76, color: colors.primary),
+          Icon(icon, size: 76, color: colors.primary),
           const SizedBox(height: 20),
-          Text('No notes yet', style: theme.textTheme.headlineMedium),
+          Text(
+            title,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.headlineMedium,
+          ),
           const SizedBox(height: 4),
           Text(
-            'Say something and keep it.\nTwo ways to make the first one:',
+            text,
             textAlign: TextAlign.center,
             style: theme.textTheme.bodyLarge?.copyWith(
               color: colors.onSurfaceVariant,

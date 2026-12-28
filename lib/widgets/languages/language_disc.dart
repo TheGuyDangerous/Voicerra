@@ -5,25 +5,37 @@ import 'package:voicerra/widgets/common/studio/icon_disc.dart';
 
 class LanguageDisc extends StatelessWidget {
   final SpokenLanguage language;
+  final bool isBright;
 
-  const LanguageDisc({super.key, required this.language});
+  const LanguageDisc({
+    super.key,
+    required this.language,
+    this.isBright = false,
+  });
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    if (language.code.isEmpty) return const IconDisc(icon: Iconsax.global_copy);
+    final colors = theme.colorScheme;
+    if (language.code.isEmpty) {
+      return IconDisc(icon: Iconsax.global_copy, isBright: isBright);
+    }
 
     return ExcludeSemantics(
       child: CircleAvatar(
         radius: 20,
-        backgroundColor: theme.colorScheme.primaryContainer,
+        backgroundColor: isBright
+            ? colors.onPrimaryContainer
+            : colors.primaryContainer,
         child: Text(
           language.shortCode,
           textScaler: TextScaler.noScaling,
           style: theme.textTheme.headlineSmall?.copyWith(
             fontSize: 19,
             height: 1.1,
-            color: theme.colorScheme.onPrimaryContainer,
+            color: isBright
+                ? colors.primaryContainer
+                : colors.onPrimaryContainer,
           ),
         ),
       ),

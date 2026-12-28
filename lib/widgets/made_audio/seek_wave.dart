@@ -6,6 +6,8 @@ import 'package:voicerra/widgets/common/wave.dart';
 class SeekWave extends StatelessWidget {
   final AudioPlayerController player;
   final double height;
+  final List<Duration> marks;
+  final bool hasMarksBelow;
   final Color? color;
   final Color? restColor;
   final TextStyle? style;
@@ -15,6 +17,8 @@ class SeekWave extends StatelessWidget {
     required this.player,
     required this.height,
     required this.style,
+    this.marks = const [],
+    this.hasMarksBelow = false,
     this.color,
     this.restColor,
   });
@@ -33,6 +37,8 @@ class SeekWave extends StatelessWidget {
                 player.moveTo(drag.localPosition.dx / size.maxWidth),
             child: Wave(
               levels: player.levels,
+              marks: marks.map(player.placeOf).toList(),
+              hasMarksBelow: hasMarksBelow,
               progress: player.progress,
               height: height,
               color: color,

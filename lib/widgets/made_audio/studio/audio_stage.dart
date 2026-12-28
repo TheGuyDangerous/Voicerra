@@ -1,3 +1,4 @@
+import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/models/made_audio.dart';
 import 'package:voicerra/screens/voice/audio_player_controller.dart';
@@ -52,7 +53,14 @@ class AudioStage extends StatelessWidget {
                   restColor: color.withValues(alpha: 0.4),
                   style: theme.textTheme.titleSmall?.copyWith(color: color),
                 ),
-                StudioPlayerButtons(player: player, onDelete: onDelete),
+                StudioPlayerButtons(
+                  player: player,
+                  last: IconButton(
+                    onPressed: onDelete,
+                    tooltip: 'Delete',
+                    icon: const Icon(Iconsax.trash_copy),
+                  ),
+                ),
               ],
             ),
           ),

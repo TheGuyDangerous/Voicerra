@@ -4,6 +4,8 @@ import 'package:voicerra/widgets/common/wave_painter.dart';
 class Wave extends StatelessWidget {
   final List<double> levels;
   final List<double> marks;
+  final bool hasMarksBelow;
+  final double start;
   final double progress;
   final double height;
   final double step;
@@ -14,6 +16,8 @@ class Wave extends StatelessWidget {
     super.key,
     required this.levels,
     this.marks = const [],
+    this.hasMarksBelow = false,
+    this.start = 0,
     this.progress = 1,
     this.height = 40,
     this.step = 6,
@@ -31,6 +35,8 @@ class Wave extends StatelessWidget {
         painter: WavePainter(
           levels: levels,
           marks: marks,
+          hasMarksBelow: hasMarksBelow,
+          start: start,
           progress: progress,
           step: step,
           color: color ?? colors.primary,

@@ -4,7 +4,11 @@ import 'package:voicerra/widgets/common/app_sheet.dart';
 import 'package:voicerra/widgets/recorder/title_sheet.dart';
 
 class TitleSheetState extends State<TitleSheet> {
-  final TextEditingController _controller = TextEditingController();
+  static const int _mostLetters = 30;
+
+  late final TextEditingController _controller = TextEditingController(
+    text: widget.initial.length > _mostLetters ? '' : widget.initial,
+  );
 
   @override
   void dispose() {
@@ -21,7 +25,7 @@ class TitleSheetState extends State<TitleSheet> {
       children: [
         TextField(
           controller: _controller,
-          maxLength: 30,
+          maxLength: _mostLetters,
           inputFormatters: [
             FilteringTextInputFormatter.allow(
               RegExp(r'[\p{L}\p{M}\p{N} ]', unicode: true),
