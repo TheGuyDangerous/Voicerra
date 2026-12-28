@@ -9,7 +9,6 @@ import 'package:voicerra/utils/screen_awake.dart';
 
 class OwnVoiceController with ChangeNotifier {
   static const String _interrupted = 'Interrupted. Please start again.';
-  static const Duration _longest = Duration(seconds: 30);
 
   final SpeechEngine engine;
   final Microphone microphone;
@@ -27,7 +26,6 @@ class OwnVoiceController with ChangeNotifier {
     required this.onFailed,
   });
 
-  int get lettersRead => reading?.lettersRead ?? sentence.length;
   bool get isReading => reading != null && !isChecking;
 
   void choose(ConsentText next) {
@@ -59,7 +57,7 @@ class OwnVoiceController with ChangeNotifier {
     if (!isReading) return;
     _show(isChecking: true);
     microphone.stop();
-    reading?.session.finish();
+    reading!.session.finish();
   }
 
   void stop() {
@@ -79,15 +77,14 @@ class OwnVoiceController with ChangeNotifier {
   void _hear(SampleReading reading, Uint8List audio) {
     if (this.reading != reading || isChecking) return;
     reading.hear(audio);
-    if (microphone.meter.time > _longest) finish();
+    if (microphone.meter.time > SampleReading.longest) finish();
   }
 
   void _end() {
     final done = reading!;
     final problem = isChecking ? done.problem : _interrupted;
-    if (problem != null) return _fail(problem);
     stop();
-    onMade(done.sample);
+    problem == null ? onMade(done.sample) : onFailed(problem);
   }
 
   void _fail([String problem = _interrupted]) {

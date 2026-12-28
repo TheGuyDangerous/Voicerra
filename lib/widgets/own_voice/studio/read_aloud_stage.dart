@@ -25,7 +25,8 @@ class ReadAloudStage extends StatelessWidget {
           const SizedBox(height: 8),
           ReadText(
             text: controller.sentence,
-            letters: controller.lettersRead,
+            letters:
+                controller.reading?.lettersRead ?? controller.sentence.length,
             restColor: color.withValues(alpha: 0.62),
             style: theme.textTheme.titleLarge?.copyWith(
               height: 1.4,

@@ -40,7 +40,8 @@ class CalmOwnVoice extends StatelessWidget {
         const SizedBox(height: 16),
         ReadText(
           text: controller.sentence,
-          letters: controller.lettersRead,
+          letters:
+              controller.reading?.lettersRead ?? controller.sentence.length,
           style: theme.textTheme.headlineMedium,
           restColor: theme.colorScheme.outline,
         ),

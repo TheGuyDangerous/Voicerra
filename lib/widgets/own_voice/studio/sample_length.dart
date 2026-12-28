@@ -30,7 +30,7 @@ class SampleLength extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  '${formatTime(meter.time)} of about ${formatTime(_wanted)}',
+                  '${formatTime(meter.time)} of ${formatTime(_wanted)}',
                   style: theme.textTheme.titleSmall,
                 ),
               ],

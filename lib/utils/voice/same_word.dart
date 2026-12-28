@@ -16,9 +16,7 @@ List<String> plainWords(String text) {
 bool isSameWord(String wanted, String heard) {
   if (wanted == heard) return true;
   final longer = max(wanted.length, heard.length);
-  if (longer < 4 || (wanted.length - heard.length).abs() > longer ~/ 3) {
-    return false;
-  }
+  if (longer < 3) return false;
   return _changes(wanted, heard) <= longer ~/ 3;
 }
 

@@ -14,6 +14,7 @@ import 'package:voicerra/utils/voice/sample_quality.dart';
 
 class SampleReading {
   static const int rate = 24000;
+  static const Duration longest = Duration(seconds: 30);
   static const Duration _shortest = Duration(seconds: 6);
 
   final String sentence;
