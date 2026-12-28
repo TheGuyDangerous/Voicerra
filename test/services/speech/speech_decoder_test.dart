@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:voicerra/services/speech/audio_windows.dart';
 import 'package:voicerra/services/speech/speech_decoder.dart';
 
 import '../../helpers/fake_recognizer.dart';
@@ -34,7 +35,7 @@ void main() {
     decoder.hear(sound(60, 0));
     decoder.hear(sound(1, 1));
 
-    expect(recognizer.windows * SpeechDecoder.window / 16000, closeTo(5, 0.1));
+    expect(recognizer.windows * AudioWindows.size / 16000, closeTo(5, 0.1));
     final piece = decoder.finish().pieces.single;
     expect(piece.start.inMilliseconds, closeTo(60000, 100));
     expect(piece.end.inMilliseconds, closeTo(61000, 100));
@@ -66,6 +67,6 @@ void main() {
     }
     final windows = recognizer.windows;
 
-    expect(windows, 16000 ~/ SpeechDecoder.window);
+    expect(windows, 16000 ~/ AudioWindows.size);
   });
 }

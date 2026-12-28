@@ -3,20 +3,20 @@ import 'dart:typed_data';
 
 import 'package:voicerra/models/speech_piece.dart';
 import 'package:voicerra/models/speech_update.dart';
+import 'package:voicerra/services/speech/audio_windows.dart';
 import 'package:voicerra/services/speech/live_recognizer.dart';
 import 'package:voicerra/services/speech/speech_audio.dart';
 import 'package:voicerra/services/speech/voice_detector.dart';
 
 class SpeechDecoder {
-  static const int window = 512;
   static const int _sleepAfter = speechRate * 8;
-  static const int _leadWindows = speechRate * 4 ~/ window;
+  static const int _leadWindows = speechRate * 4 ~/ AudioWindows.size;
 
   final LiveRecognizer recognizer;
   final VoiceDetector detector;
+  final AudioWindows _windows = AudioWindows();
   final List<Float32List> _lead = [];
   final List<SpeechPiece> _pieces = [];
-  Float32List _rest = Float32List(0);
   String _text = '';
   bool _isAsleep = false;
   int _heard = 0;
@@ -26,21 +26,14 @@ class SpeechDecoder {
   SpeechDecoder({required this.recognizer, required this.detector});
 
   SpeechUpdate hear(Float32List samples) {
-    final audio = Float32List(_rest.length + samples.length)
-      ..setAll(0, _rest)
-      ..setAll(_rest.length, samples);
-    int done = 0;
-    for (; done + window <= audio.length; done += window) {
-      _hearWindow(audio.sublist(done, done + window));
-    }
-    _rest = audio.sublist(done);
+    _windows.cut(samples).forEach(_hearWindow);
     if (!_isAsleep) _readText();
     return _update();
   }
 
   SpeechUpdate finish() {
     if (!_isAsleep) {
-      recognizer.hear(_rest);
+      recognizer.hear(_windows.rest);
       recognizer.finish();
       _endPiece();
     }
@@ -54,10 +47,10 @@ class SpeechDecoder {
 
   void _hearWindow(Float32List samples) {
     final hasVoice = detector.hearsVoice(samples);
-    _heard += window;
+    _heard += samples.length;
     if (hasVoice) {
       _lastVoice = _heard;
-      _start ??= _heard - window;
+      _start ??= _heard - samples.length;
     }
     if (_isAsleep) {
       _lead.add(samples);
