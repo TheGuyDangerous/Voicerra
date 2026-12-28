@@ -4,8 +4,8 @@ import 'package:voicerra/services/models/download_error.dart';
 import 'package:voicerra/services/models/download_state.dart';
 import 'package:voicerra/services/models/model_downloader.dart';
 import 'package:voicerra/services/models/model_store.dart';
+import 'package:voicerra/services/models/phone_models.dart';
 import 'package:voicerra/services/models/phone_storage.dart';
-import 'package:voicerra/services/models/speech_model.dart';
 import 'package:voicerra/utils/format.dart';
 
 class ModelDownloads with ChangeNotifier {
@@ -19,11 +19,12 @@ class ModelDownloads with ChangeNotifier {
   final Map<String, String> _errors = {};
 
   ModelDownloads({
-    this.models = const [speechModel],
+    List<PhoneModel>? models,
     ModelDownloader? downloader,
     this.store = const ModelStore(),
     this.storage = const PhoneStorage(),
-  }) : downloader = downloader ?? ModelDownloader();
+  }) : models = models ?? phoneModels,
+       downloader = downloader ?? ModelDownloader();
 
   DownloadState? stateOf(PhoneModel model) => _states[model.id];
   String? errorOf(PhoneModel model) => _errors[model.id];

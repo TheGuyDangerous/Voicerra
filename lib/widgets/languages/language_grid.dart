@@ -4,7 +4,7 @@ import 'package:voicerra/widgets/languages/language_tile.dart';
 
 class LanguageGrid extends StatelessWidget {
   final List<SpokenLanguage> languages;
-  final SpokenLanguage selected;
+  final SpokenLanguage? selected;
   final ValueChanged<SpokenLanguage> onSelected;
 
   const LanguageGrid({

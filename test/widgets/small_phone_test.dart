@@ -19,7 +19,7 @@ void main() {
       await controller.setLook(look);
       await tester.pumpAndSettle();
 
-      for (final tab in ['Recorder', 'Notes', 'Settings']) {
+      for (final tab in ['Voice', 'Recorder', 'Notes', 'Settings']) {
         await openTab(tester, tab);
       }
       final lookName = find.text('Dark, Green');

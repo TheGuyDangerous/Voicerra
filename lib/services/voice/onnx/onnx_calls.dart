@@ -1,0 +1,30 @@
+class OnnxCalls {
+  static const int apiVersion = 17;
+  static const int errorMessage = 2;
+  static const int createEnvironment = 3;
+  static const int createSession = 7;
+  static const int run = 9;
+  static const int createOptions = 10;
+  static const int setThreads = 24;
+  static const int inputCount = 30;
+  static const int outputCount = 31;
+  static const int inputType = 33;
+  static const int inputName = 36;
+  static const int outputName = 37;
+  static const int createTensor = 48;
+  static const int tensorData = 51;
+  static const int tensorTypeOf = 55;
+  static const int elementType = 60;
+  static const int dimensionCount = 61;
+  static const int dimensions = 62;
+  static const int elementCount = 64;
+  static const int tensorInfo = 65;
+  static const int allocator = 78;
+  static const int releaseEnvironment = 92;
+  static const int releaseStatus = 93;
+  static const int releaseSession = 95;
+  static const int releaseTensor = 96;
+  static const int releaseType = 98;
+  static const int releaseTensorInfo = 99;
+  static const int releaseOptions = 100;
+}

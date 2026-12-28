@@ -2,5 +2,9 @@
 <data-extraction-rules>
     <cloud-backup>
         <exclude domain="file" path="models/" />
+        <exclude domain="file" path="voices/" />
     </cloud-backup>
+    <device-transfer>
+        <exclude domain="file" path="voices/" />
+    </device-transfer>
 </data-extraction-rules>

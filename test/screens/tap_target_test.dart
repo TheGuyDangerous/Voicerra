@@ -17,7 +17,7 @@ void main() {
       await tester.pumpAndSettle();
       await check(tester);
 
-      for (final tab in ['Recorder', 'Notes', 'Settings']) {
+      for (final tab in ['Voice', 'Recorder', 'Notes', 'Settings']) {
         await openTab(tester, tab);
         await check(tester);
       }
