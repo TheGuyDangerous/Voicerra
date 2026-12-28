@@ -35,7 +35,10 @@ class GlassTabs extends StatelessWidget {
           look: {
             'tabs': [
               for (final tab in tabs)
-                {'title': tab.label, 'icon': iconLook(tab.icon)},
+                {
+                  'title': tab.label,
+                  'icon': iconLook(tab.glassIcon ?? tab.icon),
+                },
             ],
             'selected': selected,
           },

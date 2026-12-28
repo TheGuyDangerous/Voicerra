@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/theme/look.dart';
 import 'package:voicerra/theme/look_scope.dart';
+import 'package:voicerra/utils/liquid_glass.dart';
 import 'package:voicerra/widgets/common/back_arrow.dart';
 
 class PageHeader extends StatelessWidget {
@@ -14,7 +15,8 @@ class PageHeader extends StatelessWidget {
     final theme = Theme.of(context);
     final isCalm = LookScope.of(context).look == Look.calm;
     final canGoBack = ModalRoute.canPopOf(context) ?? false;
-    final double arrowSpace = canGoBack ? 16 : 0;
+    final isGlass = LiquidGlass.isAvailable;
+    final double arrowSpace = canGoBack && !isGlass ? 16 : 0;
 
     return Padding(
       padding: isCalm
@@ -23,6 +25,7 @@ class PageHeader extends StatelessWidget {
       child: Row(
         children: [
           if (canGoBack) const BackArrow(),
+          if (canGoBack && isGlass) const SizedBox(width: 14),
           Expanded(
             child: Text(
               title,

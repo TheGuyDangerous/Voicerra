@@ -30,9 +30,9 @@ final class GlassButton: UIButton, GlassPart {
 
   private func configuration(for look: GlassLook) -> UIButton.Configuration {
     var shown: UIButton.Configuration = look.flag("isProminent") ? .prominentGlass() : .glass()
-    shown.image = image(for: look)
+    let color = look.color("color") ?? .label
+    shown.image = image(for: look)?.withTintColor(color, renderingMode: .alwaysOriginal)
     shown.preferredSymbolConfigurationForImage = .init(pointSize: 17, weight: .medium)
-    shown.baseForegroundColor = look.color("color")
     shown.cornerStyle = .capsule
     shown.contentInsets = .zero
     return shown
