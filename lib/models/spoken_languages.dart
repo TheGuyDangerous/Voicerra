@@ -1,10 +1,17 @@
 import 'package:voicerra/models/spoken_language.dart';
 
-const SpokenLanguage anyLanguage = SpokenLanguage(
+final SpokenLanguage anyLanguage = SpokenLanguage(
   '',
-  'Any language',
+  '${spokenLanguages.length} languages',
   'Found by itself',
 );
+
+SpokenLanguage languageOf(String code) {
+  return spokenLanguages.firstWhere(
+    (language) => language.code == code,
+    orElse: () => anyLanguage,
+  );
+}
 
 const List<SpokenLanguage> spokenLanguages = [
   SpokenLanguage('ar-AR', 'Arabic', 'العربية'),

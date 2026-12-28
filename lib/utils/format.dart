@@ -27,3 +27,29 @@ String formatRecordedAt(DateTime time, DateTime now) {
   final isToday = DateUtils.isSameDay(time, now);
   return isToday ? DateFormat.Hm().format(time) : DateFormat.yMd().format(time);
 }
+
+String formatDay(DateTime time, DateTime now) {
+  if (DateUtils.isSameDay(time, now)) return 'Today';
+  final yesterday = DateUtils.addDaysToDate(now, -1);
+  if (DateUtils.isSameDay(time, yesterday)) return 'Yesterday';
+  final isThisYear = time.year == now.year;
+  return DateFormat(isThisYear ? 'd MMMM' : 'd MMMM y').format(time);
+}
+
+String formatWhen(DateTime time, DateTime now) {
+  final isToday = DateUtils.isSameDay(time, now);
+  return isToday ? DateFormat.Hm().format(time) : formatDay(time, now);
+}
+
+String formatLength(Duration length) {
+  if (length.inMinutes == 0) return _count(length.inSeconds, 'second');
+  if (length.inHours == 0) return _count(length.inMinutes, 'minute');
+  final minutes = length.inMinutes % 60;
+  final hours = _count(length.inHours, 'hour');
+  return minutes == 0 ? hours : '$hours ${_count(minutes, 'minute')}';
+}
+
+String _count(int count, String unit) => '$count $unit${count == 1 ? '' : 's'}';
+
+String formatSpokenAt(DateTime time, DateTime now) =>
+    '${formatDay(time, now)} ${DateFormat.Hm().format(time)}';

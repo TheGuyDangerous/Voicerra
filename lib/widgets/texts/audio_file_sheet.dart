@@ -8,31 +8,55 @@ import 'package:voicerra/theme/look_scope.dart';
 import 'package:voicerra/utils/format.dart';
 import 'package:voicerra/widgets/common/app_sheet.dart';
 import 'package:voicerra/widgets/common/item_row.dart';
+import 'package:voicerra/widgets/common/section_title.dart';
 import 'package:voicerra/widgets/common/show_app_sheet.dart';
 
-Future<File?> showRecordingPicker(BuildContext context) async {
+Future<File?> chooseAudioFile(
+  BuildContext context,
+  Future<File?> Function() pickAudio,
+) async {
   final recordings = await const RecordingsService().list();
   if (!context.mounted) return null;
-  return showAppSheet<File>(context, RecordingPicker(recordings: recordings));
+  return showAppSheet<File>(
+    context,
+    AudioFileSheet(recordings: recordings, pickAudio: pickAudio),
+  );
 }
 
-class RecordingPicker extends StatelessWidget {
+class AudioFileSheet extends StatelessWidget {
   final List<File> recordings;
+  final Future<File?> Function() pickAudio;
 
-  const RecordingPicker({super.key, required this.recordings});
+  const AudioFileSheet({
+    super.key,
+    required this.recordings,
+    required this.pickAudio,
+  });
+
+  Future<void> _pick(BuildContext context) async {
+    final file = await pickAudio();
+    if (context.mounted) Navigator.pop(context, file);
+  }
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final gap = LookScope.of(context).look.gap;
 
     return AppSheet(
-      title: 'Recordings',
+      title: 'Open an audio file',
+      subtitle: 'Its text is written on this phone.',
       children: [
-        if (recordings.isEmpty)
-          Text('No recordings', style: theme.textTheme.titleMedium),
+        ItemRow(
+          icon: Iconsax.folder_open_copy,
+          title: 'From this phone',
+          subtitle: 'MP3, M4A, WAV and others',
+          isOnSheet: true,
+          onTap: () => _pick(context),
+        ),
+        if (recordings.isNotEmpty) const SectionTitle(text: 'Your recordings'),
         for (final recording in recordings)
           Padding(
-            padding: EdgeInsets.only(bottom: LookScope.of(context).look.gap),
+            padding: EdgeInsets.only(bottom: gap),
             child: ItemRow(
               icon: Iconsax.microphone_copy,
               title: p.basenameWithoutExtension(recording.path),

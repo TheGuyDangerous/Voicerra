@@ -36,7 +36,7 @@ class ListeningStage extends StatelessWidget {
                   child: StageText(title: 'Listening', subtitle: subtitle),
                 ),
                 Text(
-                  formatTime(meter.time),
+                  formatTime(controller.time),
                   style: theme.textTheme.headlineMedium?.copyWith(
                     color: color,
                     height: 1,

@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:record/record.dart';
 import 'package:stop_watch_timer/stop_watch_timer.dart';
+import 'package:voicerra/screens/home/listening_controller.dart';
 import 'package:voicerra/services/recordings_service.dart';
 import 'package:voicerra/utils/screen_awake.dart';
 
@@ -29,6 +30,7 @@ class RecorderController with ChangeNotifier {
 
   Future<void> start() async {
     if (_recorder != null) return;
+    ListeningController.instance.stop().ignore();
     final recorder = AudioRecorder();
     _recorder = recorder;
     recorder.onStateChanged().listen(_showState, onError: (_) {});

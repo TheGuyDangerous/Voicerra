@@ -1,0 +1,43 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:voicerra/models/saved_text.dart';
+import 'package:voicerra/screens/texts/file_transcriber.dart';
+import 'package:voicerra/widgets/common/section_title.dart';
+import 'package:voicerra/widgets/home/home_actions.dart';
+import 'package:voicerra/widgets/texts/calm/text_row.dart';
+import 'package:voicerra/widgets/texts/job_row.dart';
+
+class LatestTexts extends StatelessWidget {
+  static const int _shown = 3;
+
+  final List<SavedText> texts;
+  final FileTranscriber? job;
+  final HomeActions actions;
+
+  const LatestTexts({
+    super.key,
+    required this.texts,
+    required this.job,
+    required this.actions,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final job = this.job;
+    final hasMore = texts.length > _shown;
+    if (texts.isEmpty && job == null) return const SizedBox.shrink();
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SectionTitle(
+          text: 'Latest',
+          detail: hasMore ? 'See all' : null,
+          onDetail: hasMore ? actions.onAllTexts : null,
+        ),
+        if (job != null) JobRow(job: job, onTap: () => actions.onJob(job)),
+        for (final text in texts.take(_shown))
+          TextRow(text: text, onTap: () => actions.onText(text)),
+      ],
+    );
+  }
+}

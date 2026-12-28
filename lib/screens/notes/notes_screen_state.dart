@@ -14,9 +14,9 @@ class NotesScreenState extends State<NotesScreen> {
   List<Note>? _notes;
 
   @override
-  void initState() {
-    super.initState();
-    _loadNotes();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (Visibility.of(context)) _loadNotes();
   }
 
   Future<void> _loadNotes() async {
