@@ -38,12 +38,13 @@ class CalmSettings extends StatelessWidget {
       title: 'Settings',
       button: const BrightnessButton(),
       children: [
-        const SentenceLine(text: 'Look'),
         ChosenRow(
           entry: 'look',
           isFirst: true,
           child: Column(
             children: [
+              if (isWide) const SizedBox(height: 8),
+              const SentenceLine(text: 'Look'),
               SentenceLine(text: look.label, onTap: onLook),
               SentenceLine(text: lookName(context), onTap: onLook),
               if (isWide) const SizedBox(height: 8),
