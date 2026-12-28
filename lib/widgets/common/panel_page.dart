@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:voicerra/theme/look.dart';
-import 'package:voicerra/theme/look_scope.dart';
 import 'package:voicerra/widgets/common/header_button.dart';
+import 'package:voicerra/widgets/common/keyboard_space.dart';
 import 'package:voicerra/widgets/common/page_frame.dart';
+import 'package:voicerra/widgets/common/panel_subtitle.dart';
 
 class PanelPage extends StatelessWidget {
   final String title;
@@ -18,8 +18,6 @@ class PanelPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isCalm = LookScope.of(context).look == Look.calm;
     final subtitle = this.subtitle;
 
     return PageFrame(
@@ -30,17 +28,9 @@ class PanelPage extends StatelessWidget {
         Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (subtitle != null)
-              Padding(
-                padding: EdgeInsets.only(left: isCalm ? 0 : 13, bottom: 20),
-                child: Text(
-                  subtitle,
-                  style: theme.textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-              ),
+            if (subtitle != null) PanelSubtitle(text: subtitle),
             ...children,
+            const KeyboardSpace(),
           ],
         ),
       ],
