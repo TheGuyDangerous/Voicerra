@@ -12,6 +12,7 @@ import '../helpers/fake_engine.dart';
 import '../helpers/fake_pieces.dart';
 import '../helpers/fake_voice.dart';
 import '../helpers/installed_model.dart';
+import '../helpers/pump_until_playing.dart';
 
 void main() {
   late FakePieces pieces;
@@ -42,9 +43,7 @@ void main() {
         ? find.byTooltip('Read it aloud').first
         : find.text('Make the audio');
     await tester.tap(action);
-    await pumpFiles(tester);
-    await tester.pump(const Duration(milliseconds: 600));
-    await pumpFiles(tester);
+    await pumpUntilPlaying(tester, pieces);
   }
 
   for (final look in Look.values) {

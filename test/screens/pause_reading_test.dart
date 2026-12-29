@@ -12,6 +12,7 @@ import '../helpers/fake_engine.dart';
 import '../helpers/fake_pieces.dart';
 import '../helpers/fake_voice.dart';
 import '../helpers/installed_model.dart';
+import '../helpers/pump_until_playing.dart';
 
 void main() {
   testWidgets('does not play into a running recording', (tester) async {
@@ -33,9 +34,7 @@ void main() {
     await tester.enterText(find.byType(TextField), '$text$text');
     await tester.pump();
     await tester.tap(find.text('Make the audio'));
-    await pumpFiles(tester);
-    await tester.pump(const Duration(milliseconds: 600));
-    await pumpFiles(tester);
+    await pumpUntilPlaying(tester, pieces);
     expect(pieces.calls, contains('play'));
     await tester.tap(find.byTooltip('Pause'));
     await tester.pump();
