@@ -9,7 +9,10 @@ class FakeVoice extends VoiceEngine {
   final List<(VoiceKind, VoiceLine)> lines = [];
   Future<void> Function()? onRead;
 
-  FakeVoice() : super(folderOf: (_) async => '');
+  @override
+  bool isLoaded;
+
+  FakeVoice({this.isLoaded = true}) : super(folderOf: (_) async => '');
 
   @override
   Future<Sound> read(VoiceKind kind, VoiceLine line) async {

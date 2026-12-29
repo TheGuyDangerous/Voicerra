@@ -11,9 +11,22 @@ double loudnessOf(Iterable<double> samples) {
 }
 
 Float32List evenLoudness(Float32List samples) {
-  final loud = samples.where((sample) => sample.abs() > 0.01);
-  if (loud.isEmpty) return samples;
-  final peak = samples.fold(0.0, (most, sample) => max(most, sample.abs()));
-  final factor = min(_wanted / loudnessOf(loud), _loudest / peak);
-  return Float32List.fromList([for (final s in samples) s * factor]);
+  double power = 0;
+  double peak = 0;
+  int loud = 0;
+  for (final sample in samples) {
+    final level = sample.abs();
+    if (level > 0.01) {
+      power += sample * sample;
+      loud++;
+    }
+    if (level > peak) peak = level;
+  }
+  if (loud == 0) return samples;
+  final factor = min(_wanted / sqrt(power / loud), _loudest / peak);
+  final even = Float32List(samples.length);
+  for (int index = 0; index < samples.length; index++) {
+    even[index] = samples[index] * factor;
+  }
+  return even;
 }

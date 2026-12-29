@@ -8,7 +8,7 @@ import 'package:voicerra/services/voice/made_audio_store.dart';
 import 'package:voicerra/services/voice/sound_writer.dart';
 import 'package:voicerra/services/voice/voice_engine.dart';
 import 'package:voicerra/utils/screen_awake.dart';
-import 'package:voicerra/utils/voice/sentences.dart';
+import 'package:voicerra/utils/voice/reading_pieces.dart';
 
 class AudioMaker with ChangeNotifier {
   final VoiceEngine engine;
@@ -52,14 +52,14 @@ class AudioMaker with ChangeNotifier {
     void Function(String path, Duration end)? onPart,
   ) async {
     final pieces = <ReadPiece>[];
-    final sentences = sentencesOf(order.text);
-    for (final piece in sentences) {
+    final parts = readingPiecesOf(order.text);
+    for (final piece in parts) {
       final sound = await engine.read(kind, order.lineOf(piece));
       if (_run == run) await writer.add(sound);
       if (_run != run) return [];
       pieces.add(ReadPiece(piece.end, writer.length));
       _show(piece.end / order.text.length);
-      if (piece != sentences.last) onPart?.call(writer.path, writer.length);
+      if (piece != parts.last) onPart?.call(writer.path, writer.length);
     }
     return pieces;
   }

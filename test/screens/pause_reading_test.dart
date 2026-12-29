@@ -34,6 +34,8 @@ void main() {
     await tester.pump();
     await tester.tap(find.text('Make the audio'));
     await pumpFiles(tester);
+    await tester.pump(const Duration(milliseconds: 600));
+    await pumpFiles(tester);
     expect(pieces.calls, contains('play'));
     await tester.tap(find.byTooltip('Pause'));
     await tester.pump();

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:voicerra/models/made_audio.dart';
 import 'package:voicerra/screens/voice/live_reading.dart';
 import 'package:voicerra/screens/voice/make_audio.dart';
 import 'package:voicerra/screens/voice/voice_controller.dart';
@@ -27,6 +28,15 @@ Future<void> readAloud(
   final isOnTop = ModalRoute.of(context)?.isCurrent ?? true;
   if (!isOnTop) return showMessage(context, 'Your audio is ready.');
   await openAudio(context, audio, start: start, startsPlaying: startsPlaying);
+  await controller.loadMade();
+}
+
+Future<void> openMade(
+  BuildContext context,
+  VoiceController controller,
+  MadeAudio audio,
+) async {
+  await openAudio(context, audio);
   await controller.loadMade();
 }
 

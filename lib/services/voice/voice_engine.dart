@@ -11,8 +11,6 @@ import 'package:voicerra/services/voice/voice_setup.dart';
 import 'package:voicerra/services/voice/voice_worker.dart';
 
 class VoiceEngine extends LargeModel {
-  static const Duration _idleTime = Duration(minutes: 1);
-
   final Future<String> Function(VoiceKind kind) folderOf;
   final String? library;
   final String onnxLibrary;
@@ -37,6 +35,8 @@ class VoiceEngine extends LargeModel {
     _queue = sound.then((_) {}, onError: (_) {});
     return sound;
   }
+
+  bool get isLoaded => _worker != null;
 
   @override
   Future<void>? get work => _work.over;
@@ -72,7 +72,7 @@ class VoiceEngine extends LargeModel {
       _busy = null;
       busy.complete();
       _work.end();
-      _idle = Timer(_idleTime, close);
+      _idle = Timer(const Duration(minutes: 1), close);
     }
   }
 

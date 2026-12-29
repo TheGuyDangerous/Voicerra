@@ -7,6 +7,7 @@ import 'package:voicerra/screens/voice/voice_controller.dart';
 import 'package:voicerra/screens/voice/voice_pages.dart';
 import 'package:voicerra/screens/voice/voice_screen.dart';
 import 'package:voicerra/screens/voice/voice_sheets.dart';
+import 'package:voicerra/screens/voice/warm_voice.dart';
 import 'package:voicerra/services/speech/phone_speech.dart';
 import 'package:voicerra/services/voice/phone_voice.dart';
 import 'package:voicerra/widgets/voice/voice_actions.dart';
@@ -23,6 +24,7 @@ class VoiceScreenState extends State<VoiceScreen> {
   @override
   void initState() {
     super.initState();
+    WarmVoice(_controller, widget.downloads).start();
     if (widget.source != null) _controller.text.take(widget.source!);
     _controller.load();
   }
@@ -72,10 +74,7 @@ class VoiceScreenState extends State<VoiceScreen> {
     if (audio != null) await _open(audio);
   }
 
-  Future<void> _open(MadeAudio audio) async {
-    await openAudio(context, audio);
-    await _controller.loadMade();
-  }
+  Future<void> _open(MadeAudio audio) => openMade(context, _controller, audio);
 
   @override
   Widget build(BuildContext context) {
