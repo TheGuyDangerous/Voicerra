@@ -31,14 +31,14 @@ class VoiceSheetState extends State<VoiceSheet> {
   }
 
   Future<void> _hear(Voice voice) async {
-    final kind = voice.isOwn ? VoiceKind.english : VoiceKind.ready;
-    if (!await askForModel(context, voiceModels[kind]!, widget.downloads)) {
+    final model = voiceModels[VoiceKind.english]!;
+    if (voice.isOwn && !await askForModel(context, model, widget.downloads)) {
       return;
     }
     if (!mounted) return;
     await attempt(
       context,
-      () => _hello.toggle(voice, kind),
+      () => _hello.toggle(voice),
       onError: 'This voice could not be played.',
     );
   }

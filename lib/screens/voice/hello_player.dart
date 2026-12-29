@@ -2,7 +2,6 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:voicerra/models/voice.dart';
-import 'package:voicerra/models/voice_kind.dart';
 import 'package:voicerra/screens/voice/player_controller.dart';
 import 'package:voicerra/services/speech/microphone_turn.dart';
 import 'package:voicerra/services/voice/voice_engine.dart';
@@ -22,21 +21,21 @@ class HelloPlayer with ChangeNotifier {
   bool isPlaying(Voice voice) =>
       _player.playingPath != null && _playingId == voice.id;
 
-  Future<void> toggle(Voice voice, VoiceKind kind) async {
+  Future<void> toggle(Voice voice) async {
     if (loadingId != null) return;
     if (isPlaying(voice)) return _player.stop();
     await _player.stop();
     await MicrophoneTurn.instance.stopListening();
-    final file = await _make(voice, kind);
+    final file = voice.isOwn ? await _make(voice) : await readyHello(voice);
     if (_isDisposed) return;
     _playingId = voice.id;
     await _player.toggle(file);
   }
 
-  Future<File> _make(Voice voice, VoiceKind kind) async {
+  Future<File> _make(Voice voice) async {
     _show(voice.id);
     try {
-      return await voiceHello(engine, voice, kind);
+      return await ownHello(engine, voice);
     } finally {
       _show(null);
     }
