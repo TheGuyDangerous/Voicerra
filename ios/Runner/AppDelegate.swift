@@ -60,9 +60,20 @@ import background_downloader
     channel.setMethodCallHandler { [weak self] call, result in
       switch call.method {
       case "freeBytes": result(self?.freeBytes)
+      case "appIcon": result(UIApplication.shared.alternateIconName)
+      case "setAppIcon": self?.setAppIcon(call.arguments as? String, result: result)
       case "encodeM4a": self?.encodeM4a(call, result: result)
       default: result(FlutterMethodNotImplemented)
       }
+    }
+  }
+
+  private func setAppIcon(_ name: String?, result: @escaping FlutterResult) {
+    UIApplication.shared.setAlternateIconName(name) { error in
+      let failure = error.map {
+        FlutterError(code: "icon", message: $0.localizedDescription, details: nil)
+      }
+      DispatchQueue.main.async { result(failure) }
     }
   }
 

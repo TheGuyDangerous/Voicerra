@@ -32,7 +32,7 @@
         </scene>
     </scenes>
     <resources>
-        <image name="LaunchImage" width="69" height="133"/>
+        <image name="LaunchImage" width="190" height="190"/>
         <namedColor name="LaunchSurface">
             <color red="0.90196078431372551" green="0.88627450980392153" blue="0.8901960784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>

@@ -91,7 +91,7 @@ flutter pub get
 flutter run
 ```
 
-`tool/speech_check.dart` tries the speech engine on a Mac without a phone, `tool/translation_check.dart` the translation. `python3 tool/generate_icons.py` makes the app icons from `assets/images/icon.png`.
+`tool/speech_check.dart` tries the speech engine on a Mac without a phone, `tool/translation_check.dart` the translation. `python3 tool/generate_icons.py` makes the app icons from the drawings in `tool/icons` (it needs `rsvg-convert` and Pillow).
 
 ## Help
 
