@@ -18,6 +18,7 @@ class RecordingTexts with ChangeNotifier {
   final RecordingLibrary library;
   final SpeechEngine engine;
   final ModelStore models;
+  final Set<int> _finished = {};
   RecordingJob? job;
   Future<void> _starting = Future.value();
   Future<void> _running = Future.value();
@@ -28,6 +29,9 @@ class RecordingTexts with ChangeNotifier {
       job != null && job!.writer.id == _now(recording).details.textId;
 
   Future<void> write(Recording recording, {String? language}) async {
+    final now = _now(recording);
+    final isFinished = library.stepOf(now) == RecordingStep.written;
+    if (isFinished) _finished.add(now.details.textId!);
     await library.update(recording, (details) => details.waiting(language));
     await goOn();
   }
@@ -64,12 +68,8 @@ class RecordingTexts with ChangeNotifier {
   }
 
   Future<void> _write(Recording recording) async {
-    final job = RecordingJob(recording, library.texts, engine: engine);
-    await library.update(
-      recording,
-      (details) =>
-          details.copy(textId: job.writer.id, tries: details.tries + 1),
-    );
+    final job = RecordingJob.of(recording, library.texts, engine);
+    await library.update(recording, (details) => details.tried(job.writer.id));
     this.job = job..addListener(notifyListeners);
     _running = job.run().then((_) => _finish(job));
     notifyListeners();
@@ -91,6 +91,9 @@ class RecordingTexts with ChangeNotifier {
   Recording _now(Recording recording) =>
       library.at(recording.file) ?? recording;
 
-  Future<void> _setStep(Recording recording, RecordingStep step) =>
-      library.update(recording, (details) => details.copy(step: step));
+  Future<void> _setStep(Recording recording, RecordingStep step) {
+    final hasOldText = _finished.remove(recording.details.textId);
+    final next = hasOldText ? RecordingStep.written : step;
+    return library.update(recording, (details) => details.copy(step: next));
+  }
 }

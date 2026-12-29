@@ -5,6 +5,7 @@ import 'package:voicerra/screens/home/phone_listening.dart';
 import 'package:voicerra/screens/notes/delete_note.dart';
 import 'package:voicerra/screens/notes/note_controller.dart';
 import 'package:voicerra/screens/notes/note_screen.dart';
+import 'package:voicerra/screens/notes/offer_to_save.dart';
 import 'package:voicerra/screens/voice/voice_pages.dart';
 import 'package:voicerra/services/notes_library.dart';
 import 'package:voicerra/utils/app_hidden.dart';
@@ -21,11 +22,13 @@ class NoteScreenState extends State<NoteScreen> {
   final FollowingScroll _scroll = FollowingScroll();
   late final NotesLibrary _library = widget.library ?? NotesLibrary.instance;
   late final AppLifecycleListener _lifecycle;
+  late OverlayState _overlay;
   late final NoteController _controller = NoteController(
     widget.note ?? Note.now(),
     library: _library,
     listening: widget.listening ?? phoneListening(),
     onFailed: _say,
+    onLost: (note) => offerToSave(_overlay, _library, note),
   );
 
   @override
@@ -41,6 +44,7 @@ class NoteScreenState extends State<NoteScreen> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    _overlay = Overlay.of(context, rootOverlay: true);
     if (!Visibility.of(context)) Future.microtask(_controller.leave);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) renameOpenEntry(context, _controller.note.id);

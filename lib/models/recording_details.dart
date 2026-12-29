@@ -58,6 +58,8 @@ class RecordingDetails {
   RecordingDetails waiting(String? language) =>
       copy(step: RecordingStep.waiting, tries: 0, language: language);
 
+  RecordingDetails tried(int textId) => copy(textId: textId, tries: tries + 1);
+
   Map<String, Object?> toRow() {
     return {
       'name': name,

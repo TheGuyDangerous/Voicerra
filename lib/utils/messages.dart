@@ -23,6 +23,16 @@ void showMessage(
   BuildContext context,
   String message, {
   MessageAction? action,
+}) => showMessageOn(
+  Overlay.of(context, rootOverlay: true),
+  message,
+  action: action,
+);
+
+void showMessageOn(
+  OverlayState overlay,
+  String message, {
+  MessageAction? action,
 }) {
   _shown?.remove();
   late final OverlayEntry entry;
@@ -34,7 +44,7 @@ void showMessage(
     ),
   );
   _shown = entry;
-  Overlay.of(context, rootOverlay: true).insert(entry);
+  overlay.insert(entry);
 }
 
 void _hide(OverlayEntry entry) {

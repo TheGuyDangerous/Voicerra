@@ -5,7 +5,9 @@ import 'package:voicerra/screens/home/home_screen.dart';
 import 'package:voicerra/screens/home/home_visibility.dart';
 import 'package:voicerra/screens/home/listening_controller.dart';
 import 'package:voicerra/screens/texts/file_controller.dart';
+import 'package:voicerra/screens/texts/open_audio_file.dart';
 import 'package:voicerra/screens/texts/text_screen.dart';
+import 'package:voicerra/services/models/model_downloads.dart';
 import 'package:voicerra/services/speech/recover_speech.dart';
 import 'package:voicerra/services/speech/speech_settings.dart';
 import 'package:voicerra/utils/app_hidden.dart';
@@ -13,7 +15,6 @@ import 'package:voicerra/utils/messages.dart';
 import 'package:voicerra/utils/permissions.dart';
 import 'package:voicerra/widgets/home/home_view.dart';
 import 'package:voicerra/widgets/models/model_sheet.dart';
-import 'package:voicerra/widgets/texts/audio_file_sheet.dart';
 
 class HomeScreenState extends State<HomeScreen> {
   late final ListeningController _controller = widget.listening;
@@ -31,7 +32,8 @@ class HomeScreenState extends State<HomeScreen> {
     _controller.onFailed = _say;
     _controller.onFinished = _showFinished;
     _controller.addListener(_followText);
-    recoverSpeech(_controller.engine, _controller.library).ignore();
+    final models = (widget.downloads ?? ModelDownloads.instance).store;
+    recoverSpeech(_controller.engine, _controller.library, models).ignore();
     SpeechSettings.instance.load();
     widget.live.load().ignore();
   }
@@ -76,16 +78,6 @@ class HomeScreenState extends State<HomeScreen> {
     await _controller.start();
   }
 
-  Future<void> _openFile(BuildContext page) async {
-    if (_files.isBusy) return _say('One file is still being written.');
-    final file = await chooseAudioFile(page, widget.pickAudio);
-    if (file == null || !page.mounted) return;
-    if (!await askForSpeechModel(page, widget.downloads)) return;
-    if (!mounted || !page.mounted || _files.isBusy) return;
-    final job = _files.start(file);
-    await openText(page, job.writer.text, widget.live, job: job);
-  }
-
   @override
   Widget build(BuildContext context) {
     return HomeView(
@@ -94,7 +86,7 @@ class HomeScreenState extends State<HomeScreen> {
       translation: widget.live,
       scroll: _scroll,
       onListen: _toggleListening,
-      onOpenFile: _openFile,
+      onOpenFile: (page) => openAudioFile(page, widget, _files),
     );
   }
 }
