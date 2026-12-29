@@ -11,6 +11,7 @@ class Wave extends StatelessWidget {
   final double step;
   final Color? color;
   final Color? restColor;
+  final bool isFading;
 
   const Wave({
     super.key,
@@ -23,6 +24,7 @@ class Wave extends StatelessWidget {
     this.step = 6,
     this.color,
     this.restColor,
+    this.isFading = false,
   });
 
   @override
@@ -41,6 +43,7 @@ class Wave extends StatelessWidget {
           step: step,
           color: color ?? colors.primary,
           restColor: restColor ?? colors.outline,
+          isFading: isFading,
         ),
       ),
     );

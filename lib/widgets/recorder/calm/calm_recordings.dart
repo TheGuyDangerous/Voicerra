@@ -50,10 +50,13 @@ class CalmRecordings extends StatelessWidget {
         for (final MapEntry(key: day, value: recordings) in days.entries) ...[
           SectionTitle(text: day),
           for (final recording in recordings)
-            RecordingRow(
-              recording: recording,
-              texts: texts,
-              onTap: () => actions.onOpen(recording),
+            ListenableBuilder(
+              listenable: texts,
+              builder: (_, _) => RecordingRow(
+                recording: recording,
+                texts: texts,
+                onTap: () => actions.onOpen(recording),
+              ),
             ),
         ],
       ],

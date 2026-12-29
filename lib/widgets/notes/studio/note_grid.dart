@@ -19,11 +19,8 @@ class NoteGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MasonryGridView.count(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      padding: EdgeInsets.zero,
-      itemCount: notes.length,
+    return SliverMasonryGrid.count(
+      childCount: notes.length,
       crossAxisCount: _columnsIn(context),
       mainAxisSpacing: 12,
       crossAxisSpacing: 12,

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/models/recording.dart';
 import 'package:voicerra/services/voice/sound_levels.dart';
@@ -19,6 +21,7 @@ class RecordingTexture extends StatefulWidget {
 
 class _RecordingTextureState extends State<RecordingTexture> {
   static final Map<String, List<double>> _known = {};
+  static Future<void> _last = Future.value();
 
   String get _key => '${widget.recording.file.path} ${widget.recording.bytes}';
 
@@ -30,7 +33,17 @@ class _RecordingTextureState extends State<RecordingTexture> {
 
   Future<void> _load() async {
     final key = _key;
-    _known[key] = await levelsOfFile(widget.recording.file.path);
+    final before = _last;
+    final done = Completer<void>();
+    _last = done.future;
+    await before;
+    try {
+      if (mounted) {
+        _known[key] = await levelsOfFile(widget.recording.file.path);
+      }
+    } finally {
+      done.complete();
+    }
     if (mounted) setState(() {});
   }
 
@@ -38,18 +51,14 @@ class _RecordingTextureState extends State<RecordingTexture> {
   Widget build(BuildContext context) {
     final color = Theme.of(context).colorScheme.primary;
 
-    return ShaderMask(
-      blendMode: BlendMode.dstIn,
-      shaderCallback: const LinearGradient(
-        colors: [Color(0x26000000), Color(0xff000000), Color(0x40000000)],
-        stops: [0.2, 0.7, 0.9],
-      ).createShader,
+    return RepaintBoundary(
       child: Wave(
         levels: _known[_key] ?? const [],
         height: double.infinity,
         progress: widget.progress,
         color: color.withValues(alpha: 0.5),
         restColor: color.withValues(alpha: 0.2),
+        isFading: true,
       ),
     );
   }

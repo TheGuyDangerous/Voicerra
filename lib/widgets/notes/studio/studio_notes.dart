@@ -28,6 +28,7 @@ class StudioNotes extends StatelessWidget {
     return PageFrame(
       title: 'Notes',
       button: button,
+      sliver: NoteGrid(notes: notes.skip(1).toList(), onOpen: onOpen),
       children: [
         Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -46,7 +47,6 @@ class StudioNotes extends StatelessWidget {
           ],
         ),
         if (first == null) const NothingFound(text: 'No note has these words.'),
-        NoteGrid(notes: notes.skip(1).toList(), onOpen: onOpen),
       ],
     );
   }
