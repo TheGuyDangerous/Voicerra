@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:voicerra/services/speech/microphone_turn.dart';
 import 'package:voicerra/utils/messages.dart';
+import 'package:voicerra/widgets/common/message/message_action.dart';
 
 const String microphoneDenied =
     'Voicerra cannot hear you. Allow the microphone in Settings.';
@@ -21,6 +22,6 @@ void showPermissionMessage(BuildContext context, String message) {
   showMessage(
     context,
     message,
-    action: const SnackBarAction(label: 'Settings', onPressed: openAppSettings),
+    action: const MessageAction(label: 'Settings', onPressed: openAppSettings),
   );
 }
