@@ -24,7 +24,7 @@ Future<File> readyHello(Voice voice) async {
 Future<File> ownHello(VoiceEngine engine, Voice voice) async {
   const kind = VoiceKind.english;
   final folder = await getTemporaryDirectory();
-  final file = File(p.join(folder.path, 'hello-${voice.id}-${kind.name}.wav'));
+  final file = File(p.join(folder.path, 'hello-${voice.id}-whole-sample.wav'));
   if (file.existsSync()) return file;
   final line = VoiceLine(text: _hello, language: 'en', voice: voice);
   final writer = SoundWriter('${file.path}.part');

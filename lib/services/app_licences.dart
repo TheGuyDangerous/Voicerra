@@ -13,6 +13,8 @@ const String _pocket =
     'Pocket TTS by Kyutai, https://huggingface.co/kyutai/pocket-tts\n\n'
     'Pocket TTS Hindi by Saryps Labs, '
     'https://huggingface.co/saryps-labs/pocket-tts-hindi\n\n'
+    'English encoder exported by KevinAHM, '
+    'https://huggingface.co/KevinAHM/pocket-tts-onnx\n\n'
     'Both models are used in ONNX format with smaller numbers (int8). '
     'Licence: Creative Commons Attribution 4.0 International (CC BY 4.0), '
     'https://creativecommons.org/licenses/by/4.0/\n\n'

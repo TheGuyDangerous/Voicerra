@@ -28,7 +28,7 @@ class EnglishReader implements VoiceReader {
 
   @override
   Future<Sound> read(VoiceLine line) async {
-    final sample = await readVoiceSample(line.voice.samplePath);
+    final sample = await readVoiceSample(line.voice.samplePath, seconds: 6);
     final audio = _model.generateWithConfig(
       text: line.text,
       config: OfflineTtsGenerationConfig(

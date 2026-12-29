@@ -6,6 +6,9 @@ const String _folder =
     'https://huggingface.co/csukuangfj2/'
     'sherpa-onnx-pocket-tts-int8-2026-01-26/'
     'resolve/4145e1e8ec6c81dc73a28641c6ab031ab57ea5b3';
+const String _wholeSampleEncoder =
+    'https://huggingface.co/KevinAHM/pocket-tts-onnx/'
+    'resolve/58a6d00cf13d239b6748cb0769f35c580a8f606c/onnx/mimi_encoder.onnx';
 
 const PhoneModel englishVoiceModel = PhoneModel(
   id: 'pocket-tts-english',
@@ -33,10 +36,10 @@ const PhoneModel englishVoiceModel = PhoneModel(
     ),
     ModelFile(
       name: 'encoder.onnx',
-      url: '$_folder/encoder.onnx',
-      bytes: 72713165,
+      url: _wholeSampleEncoder,
+      bytes: 73165554,
       sha256:
-          'e8f2f6d301ffb96e398b138a7dc6d3038622d236044636b73d920bab85890260',
+          '360f050cd0b1e1c9e92e25584391a2214cb7574ba16c67ac5f471f9dce8588e4',
     ),
     ModelFile(
       name: 'decoder.int8.onnx',

@@ -26,7 +26,7 @@ class HindiReader implements VoiceReader {
   Future<Sound> read(VoiceLine line) async {
     final sample = line.voice.samplePath;
     if (sample != _sample) {
-      _model.hearVoice((await readVoiceSample(sample)).samples);
+      _model.hearVoice((await readVoiceSample(sample, seconds: 10)).samples);
       _sample = sample;
     }
     _model.takeText(plainHindi(line.text));
