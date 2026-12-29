@@ -15,11 +15,19 @@ Tap and talk. It writes 28 languages, finds the language by itself and listens u
 ## Voice and notes
 
 - **Voice** reads any text in 31 languages and saves it as an audio file. You can also make a voice of your own, by reading a short text aloud.
-- **Notes** can be typed or spoken. They save by themselves, and you can search and star them.
-- **Recorder** records in high quality.
+- **Notes** can be typed or spoken. They save by themselves, and you can search, star and lock them.
+- **Recorder** records in high quality, also with the screen locked, and writes the text by itself. You can set marks, trim, search every word and read a recording in another language.
 - **Translation** turns a spoken text or the text of an audio file into the language you choose, on the device. It starts when you stop talking, and the original is one tap away.
 
 ![Voice, notes and one note](docs/pictures/voice-and-notes.png)
+
+![The Recorder: empty, the recordings and one recording](docs/pictures/recorder.png)
+
+## On a tablet
+
+The list stays on the left and what you open stands beside it. The bar moves to the side. [More pictures](docs/TABLET.md)
+
+![Recorder and Home on an iPad, in both looks](docs/pictures/tablet.png)
 
 ## Two looks, six colours
 
@@ -31,9 +39,9 @@ Calm puts one sentence at the top of each page. Studio puts everything on cards.
 
 ## Install
 
-**Android:** take the APK from the [releases](https://github.com/TheGuyDangerous/Voicerra/releases) and open it on the device. The pictures show the newest code. It comes with the next release.
+**Android:** take the APK from the [releases](https://github.com/TheGuyDangerous/Voicerra/releases) and open it on the device.
 
-**iPhone:** there is no version in the App Store. Build it from the source, see below.
+**iPhone and iPad:** there is no version in the App Store. Build it from the source, see below, or sign the unsigned IPA of a release yourself.
 
 You need
 - Android 7 or later, or iOS 16.4 or later
