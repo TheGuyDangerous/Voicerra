@@ -18,6 +18,7 @@ class ModelDownloads with ChangeNotifier {
   final ModelDownloader downloader;
   final PhoneStorage storage;
   final Map<String, Completer<void>> stopping = {};
+  bool requiresWifi = true;
   final Map<String, DownloadState> _states = {};
   final Map<String, String> _errors = {};
 
@@ -46,8 +47,9 @@ class ModelDownloads with ChangeNotifier {
   }
 
   Future<void> start(PhoneModel model, {required bool requiresWifi}) async {
+    this.requiresWifi = requiresWifi;
     final parts = await store.partsOf(model);
-    final received = parts.fold(0, (sum, file) => sum + file.receivedBytes);
+    final received = await receivedOf(model);
     final needed = model.bytes - received + parts.first.partBytes;
     if (!await storage.hasRoomFor(needed)) {
       final size = formatFileSize(needed);
@@ -61,6 +63,11 @@ class ModelDownloads with ChangeNotifier {
       return end(model, error: downloadError(null));
     }
     await downloader.askForNotifications();
+  }
+
+  Future<int> receivedOf(PhoneModel model) async {
+    final parts = await store.partsOf(model);
+    return parts.fold<int>(0, (sum, file) => sum + file.receivedBytes);
   }
 
   Future<void> pause(PhoneModel model) => downloader.pause(model);
