@@ -31,7 +31,7 @@ class HeaderButton extends StatelessWidget {
     return GlassIconButton(
       icon: icon,
       label: tooltip,
-      isProminent: isFilled,
+      isProminent: isActive,
       size: size,
       onPressed: onTap,
       fallback: Tooltip(
