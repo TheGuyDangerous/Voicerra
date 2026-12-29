@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import 'package:voicerra/utils/liquid_glass.dart';
 import 'package:voicerra/widgets/common/glass/native_part.dart';
+import 'package:voicerra/widgets/common/split/entry_route.dart';
 
 class GlassBackstop extends StatelessWidget {
   final Widget child;
@@ -11,6 +12,7 @@ class GlassBackstop extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final route = ModalRoute.of(context);
+    if (route is EntryRoute && route.isBeside) return child;
     if (!LiquidGlass.isAvailable || route == null) return child;
 
     return Stack(

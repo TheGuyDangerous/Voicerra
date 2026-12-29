@@ -2,9 +2,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/models/phone_model.dart';
 import 'package:voicerra/screens/settings/settings_controller.dart';
 import 'package:voicerra/theme/look_scope.dart';
+import 'package:voicerra/utils/window_layout.dart';
 import 'package:voicerra/widgets/common/calm/sentence_line.dart';
 import 'package:voicerra/widgets/common/page_frame.dart';
 import 'package:voicerra/widgets/common/section_title.dart';
+import 'package:voicerra/widgets/common/split/chosen_row.dart';
 import 'package:voicerra/widgets/settings/brightness_button.dart';
 import 'package:voicerra/widgets/settings/calm/calm_about.dart';
 import 'package:voicerra/widgets/settings/calm/calm_models.dart';
@@ -31,13 +33,26 @@ class CalmSettings extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isWide = WindowLayout.of(context) == WindowLayout.wide;
+    final look = LookScope.of(context).look;
+
     return PageFrame(
       title: 'Settings',
       button: const BrightnessButton(),
       children: [
-        const SentenceLine(text: 'Look'),
-        SentenceLine(text: LookScope.of(context).look.label, onTap: onLook),
-        SentenceLine(text: lookName(context), onTap: onLook),
+        ChosenRow(
+          entry: 'look',
+          isFirst: true,
+          child: Column(
+            children: [
+              if (isWide) const SizedBox(height: 8),
+              const SentenceLine(text: 'Look'),
+              SentenceLine(text: look.label, onTap: onLook),
+              SentenceLine(text: lookName(context), onTap: onLook),
+              if (isWide) const SizedBox(height: 8),
+            ],
+          ),
+        ),
         CalmModels(
           controller: controller,
           onModel: onModel,

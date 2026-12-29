@@ -8,7 +8,7 @@ class BrightnessSwitch extends StatelessWidget {
   static const Map<String, ThemeMode> _modes = {
     'Dark': ThemeMode.dark,
     'Light': ThemeMode.light,
-    'Like the phone': ThemeMode.system,
+    'Like the device': ThemeMode.system,
   };
 
   final LookController controller;

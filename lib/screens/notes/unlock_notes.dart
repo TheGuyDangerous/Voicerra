@@ -12,7 +12,7 @@ Future<void> unlockNotes(BuildContext context) async {
   if (result == UnlockResult.noPhoneLock) {
     showMessage(
       context,
-      'This phone has no screen lock any more, so the notes lock is off.',
+      'This device has no screen lock any more, so the notes lock is off.',
     );
   }
 }
@@ -26,7 +26,7 @@ Future<void> turnNotesLock(BuildContext context, bool isOn) async {
   if (result == UnlockResult.noPhoneLock && isOn) {
     showMessage(
       context,
-      'This phone has no screen lock. Set one in the phone settings first.',
+      'This device has no screen lock. Set one in its settings first.',
     );
   }
 }

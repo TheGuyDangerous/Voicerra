@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/theme/look_scope.dart';
 import 'package:voicerra/widgets/common/bar_indicator.dart';
+import 'package:voicerra/widgets/common/panel_page.dart';
 
 class AppSheet extends StatelessWidget {
   final String title;
@@ -14,8 +15,14 @@ class AppSheet extends StatelessWidget {
     this.subtitle,
   });
 
+  static bool isPanel(BuildContext context) =>
+      ModalRoute.of(context) is PageRoute;
+
   @override
   Widget build(BuildContext context) {
+    if (isPanel(context)) {
+      return PanelPage(title: title, subtitle: subtitle, children: children);
+    }
     final theme = Theme.of(context);
     final look = LookScope.of(context).look;
     final keyboardHeight = MediaQuery.viewInsetsOf(context).bottom;

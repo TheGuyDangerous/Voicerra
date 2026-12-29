@@ -1,6 +1,10 @@
+import 'dart:math';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/theme/look_scope.dart';
+import 'package:voicerra/utils/window_layout.dart';
 import 'package:voicerra/widgets/welcome/page_dots.dart';
+import 'package:voicerra/widgets/welcome/welcome_columns.dart';
 
 class WelcomeDock extends StatelessWidget {
   final int index;
@@ -18,12 +22,18 @@ class WelcomeDock extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final layout = WindowLayout.of(context);
     final edge = LookScope.of(context).look.pageEdge;
+    final space = MediaQuery.sizeOf(context).width;
+    final side = layout == WindowLayout.phone
+        ? edge
+        : max(24.0, (space - WelcomeColumns.widthOf(context)) / 2);
+    final below = layout == WindowLayout.phone ? 16.0 : 40.0;
 
     return SafeArea(
       top: false,
       child: Padding(
-        padding: EdgeInsets.fromLTRB(edge, 8, edge, 16),
+        padding: EdgeInsets.fromLTRB(side, 8, side, below),
         child: Row(
           children: [
             Expanded(

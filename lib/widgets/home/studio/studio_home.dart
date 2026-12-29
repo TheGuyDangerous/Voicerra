@@ -5,6 +5,7 @@ import 'package:voicerra/models/spoken_language.dart';
 import 'package:voicerra/screens/home/listening_controller.dart';
 import 'package:voicerra/screens/texts/file_transcriber.dart';
 import 'package:voicerra/screens/translation/live_translation.dart';
+import 'package:voicerra/utils/window_layout.dart';
 import 'package:voicerra/widgets/common/page_frame.dart';
 import 'package:voicerra/widgets/home/home_actions.dart';
 import 'package:voicerra/widgets/home/listen_button.dart';
@@ -37,6 +38,7 @@ class StudioHome extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isWide = WindowLayout.of(context) == WindowLayout.wide;
     final transcript = controller.writer?.transcript;
     final isLive = controller.step != ListeningStep.off && transcript != null;
 
@@ -65,7 +67,7 @@ class StudioHome extends StatelessWidget {
             translation: translation,
             actions: actions,
           ),
-          LastDone(texts: texts, job: job, actions: actions),
+          if (!isWide) LastDone(texts: texts, job: job, actions: actions),
         ],
       ],
     );

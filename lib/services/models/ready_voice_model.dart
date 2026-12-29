@@ -14,7 +14,7 @@ const PhoneModel readyVoiceModel = PhoneModel(
   use: 'Text to voice',
   about: 'Supertonic 3, 10 voices, 31 languages',
   purpose:
-      'To read a text aloud, this phone needs a voice model. '
+      'To read a text aloud, this device needs a voice model. '
       'After that it works without internet.',
   files: [
     ModelFile(

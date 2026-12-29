@@ -1,7 +1,7 @@
 enum ListeningStep {
   off('Tap to listen'),
   listening('Tap to stop'),
-  paused('Paused by the phone'),
+  paused('Paused by the device'),
   finishing('Writing the last words');
 
   final String label;

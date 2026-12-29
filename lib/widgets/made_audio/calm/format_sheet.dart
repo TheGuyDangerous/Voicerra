@@ -4,6 +4,7 @@ import 'package:voicerra/models/audio_format.dart';
 import 'package:voicerra/models/made_audio.dart';
 import 'package:voicerra/utils/format.dart';
 import 'package:voicerra/widgets/common/app_sheet.dart';
+import 'package:voicerra/widgets/common/button_box.dart';
 import 'package:voicerra/widgets/made_audio/audio_actions.dart';
 import 'package:voicerra/widgets/made_audio/calm/format_row.dart';
 
@@ -50,10 +51,12 @@ class _FormatSheetState extends State<FormatSheet> {
             onTap: () => _choose(format),
           ),
         const SizedBox(height: 16),
-        FilledButton.icon(
-          onPressed: _save,
-          icon: const Icon(Iconsax.document_download_copy, size: 22),
-          label: const Text('Save to this phone'),
+        ButtonBox(
+          child: FilledButton.icon(
+            onPressed: _save,
+            icon: const Icon(Iconsax.document_download_copy, size: 22),
+            label: const Text('Save to this device'),
+          ),
         ),
       ],
     );

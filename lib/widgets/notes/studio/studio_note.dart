@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/screens/notes/note_controller.dart';
+import 'package:voicerra/widgets/common/keyboard_space.dart';
 import 'package:voicerra/widgets/common/page_frame.dart';
 import 'package:voicerra/widgets/common/read_to_me_row.dart';
 import 'package:voicerra/widgets/common/studio/studio_card.dart';
 import 'package:voicerra/widgets/home/studio/listening_stage.dart';
-import 'package:voicerra/widgets/notes/keyboard_space.dart';
 import 'package:voicerra/widgets/notes/note_actions.dart';
 import 'package:voicerra/widgets/notes/note_field.dart';
 import 'package:voicerra/widgets/notes/studio/note_desk.dart';

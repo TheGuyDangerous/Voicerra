@@ -17,7 +17,7 @@ const PhoneModel speechModel = PhoneModel(
   use: 'Speech to text',
   about: 'Nemotron 3.5, 28 languages',
   purpose:
-      'To write what you say, this phone needs a speech model. '
+      'To write what you say, this device needs a speech model. '
       'After that it works without internet. '
       'It runs best with more than 6 GB of memory.',
   files: [

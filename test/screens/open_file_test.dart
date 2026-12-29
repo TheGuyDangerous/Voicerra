@@ -20,7 +20,7 @@ void main() {
     await tester.tap(find.textContaining(RegExp('^Open (an audio )?file')));
     await pumpFiles(tester);
     await tester.pumpAndSettle();
-    await tester.tap(find.text('From this phone'));
+    await tester.tap(find.text('From this device'));
     await tester.pumpAndSettle();
     return home;
   }

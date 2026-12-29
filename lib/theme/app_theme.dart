@@ -5,6 +5,7 @@ import 'package:voicerra/theme/calm_text_theme.dart';
 import 'package:voicerra/theme/color_theme.dart';
 import 'package:voicerra/theme/glass_page_transitions.dart';
 import 'package:voicerra/theme/look.dart';
+import 'package:voicerra/theme/split_page_transitions.dart';
 import 'package:voicerra/theme/studio_text_theme.dart';
 import 'package:voicerra/utils/liquid_glass.dart';
 
@@ -19,7 +20,7 @@ ThemeData appTheme(Look look, ColorTheme colorTheme, Brightness brightness) {
     fontFamily: 'Raleway',
     pageTransitionsTheme: LiquidGlass.isAvailable
         ? const GlassPageTransitions()
-        : null,
+        : const SplitPageTransitions(),
     textTheme: text,
     scaffoldBackgroundColor: colors.surface,
     listTileTheme: const ListTileThemeData(dense: true),
@@ -34,6 +35,9 @@ ThemeData appTheme(Look look, ColorTheme colorTheme, Brightness brightness) {
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
+    ),
+    dialogTheme: const DialogThemeData(
+      constraints: BoxConstraints(minWidth: 280, maxWidth: 560),
     ),
     filledButtonTheme: filledButtons(colors, text),
     outlinedButtonTheme: outlinedButtons(colors, text),

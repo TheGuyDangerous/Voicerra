@@ -13,7 +13,7 @@ const PhoneModel hindiVoiceModel = PhoneModel(
   use: 'Your voice in Hindi',
   about: 'Pocket TTS Hindi, similar to your voice',
   purpose:
-      'To read Hindi in your own voice, this phone needs one more model. '
+      'To read Hindi in your own voice, this device needs one more model. '
       'After that it works without internet. '
       'It runs best with more than 6 GB of memory.',
   files: [

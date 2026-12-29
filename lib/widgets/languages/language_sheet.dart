@@ -1,20 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/models/spoken_language.dart';
-import 'package:voicerra/models/spoken_languages.dart';
 import 'package:voicerra/services/speech/speech_settings.dart';
 import 'package:voicerra/widgets/common/show_app_sheet.dart';
 import 'package:voicerra/widgets/languages/language_sheet_state.dart';
+import 'package:voicerra/widgets/languages/spoken_language_sheet.dart';
 
 Future<bool> chooseSpokenLanguage(BuildContext context) async {
   final settings = SpeechSettings.instance;
   final language = await showAppSheet<SpokenLanguage>(
     context,
-    LanguageSheet(
-      title: 'You speak',
-      subtitle: 'It finds the language by itself, or you choose one.',
-      languages: [anyLanguage, ...spokenLanguages],
-      selected: settings.value,
-    ),
+    const SpokenLanguageSheet(),
   );
   if (language == null || language == settings.value) return false;
   await settings.choose(language);
@@ -26,6 +21,7 @@ class LanguageSheet extends StatefulWidget {
   final String subtitle;
   final List<SpokenLanguage> languages;
   final SpokenLanguage? selected;
+  final ValueChanged<SpokenLanguage>? onSelected;
 
   const LanguageSheet({
     super.key,
@@ -33,6 +29,7 @@ class LanguageSheet extends StatefulWidget {
     required this.subtitle,
     required this.languages,
     required this.selected,
+    this.onSelected,
   });
 
   @override

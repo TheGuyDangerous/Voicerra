@@ -30,9 +30,9 @@ void main() {
     await pumpFiles(tester);
 
     expect(find.text('Version 5.0.0'), findsOneWidget);
-    expect(find.text('Not on this phone, 652.3 MB'), findsOneWidget);
-    expect(find.text('Not on this phone, 138.6 MB'), findsOneWidget);
-    expect(find.text('Not on this phone, 578.5 MB'), findsOneWidget);
+    expect(find.text('Not on this device, 652.3 MB'), findsOneWidget);
+    expect(find.text('Not on this device, 138.6 MB'), findsOneWidget);
+    expect(find.text('Not on this device, 578.5 MB'), findsOneWidget);
     expect(find.text('Download'), findsNWidgets(5));
   });
 

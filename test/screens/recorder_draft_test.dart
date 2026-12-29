@@ -38,7 +38,7 @@ void main() {
     recorder.endBySystem();
     await pumpFiles(tester);
 
-    expect(find.textContaining('The phone ended'), findsOneWidget);
+    expect(find.textContaining('The device ended'), findsOneWidget);
     expect(find.textContaining('Recording_'), findsOneWidget);
     expect(find.byTooltip('Start recording').hitTestable(), findsOneWidget);
   });

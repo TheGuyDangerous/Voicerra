@@ -8,7 +8,7 @@ final TranslationEngine phoneTranslation = TranslationEngine(file: _modelFile);
 Future<String> _modelFile() async {
   const store = ModelStore();
   if (!await store.isInstalled(translationModel)) {
-    throw const FormatException('The translation model is not on this phone.');
+    throw const FormatException('The translation model is not on this device.');
   }
   final folder = await store.folderOf(translationModel);
   return p.join(folder, translationModel.files.single.name);

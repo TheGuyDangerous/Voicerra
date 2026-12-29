@@ -4,8 +4,15 @@ import 'package:voicerra/widgets/notes/lock/locked_notes.dart';
 
 class NotesGate extends StatelessWidget {
   final Widget child;
+  final bool isActive;
+  final Widget locked;
 
-  const NotesGate({super.key, required this.child});
+  const NotesGate({
+    super.key,
+    required this.child,
+    this.isActive = true,
+    this.locked = const LockedNotes(),
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -13,22 +20,24 @@ class NotesGate extends StatelessWidget {
 
     return ListenableBuilder(
       listenable: lock,
-      builder: (context, _) => Stack(
-        fit: StackFit.expand,
-        children: [
-          Offstage(
-            offstage: lock.isHidden,
-            child: HeroMode(
-              enabled: !lock.isHidden,
-              child: ExcludeFocus(excluding: lock.isLocked, child: child),
+      builder: (context, _) {
+        final isLocked = isActive && lock.isLocked;
+        final isHidden = isActive && lock.isHidden;
+
+        return Stack(
+          fit: StackFit.expand,
+          children: [
+            Offstage(
+              offstage: isHidden,
+              child: HeroMode(
+                enabled: !isHidden,
+                child: ExcludeFocus(excluding: isLocked, child: child),
+              ),
             ),
-          ),
-          if (lock.isLocked)
-            const LockedNotes()
-          else if (lock.isHidden)
-            const Scaffold(),
-        ],
-      ),
+            if (isLocked) locked else if (isHidden) const Scaffold(),
+          ],
+        );
+      },
     );
   }
 }

@@ -23,7 +23,7 @@ class PrivacyPage extends StatelessWidget {
       title: 'It stays\nwith you',
       text:
           'Voicerra sends your words and recordings to no one. '
-          'Only the backup of your phone may copy them. '
+          'Only the backup of your device may copy them. '
           'Voicerra asks before every download:',
       children: [
         for (final model in models)

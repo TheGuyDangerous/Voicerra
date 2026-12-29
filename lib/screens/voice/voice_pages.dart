@@ -9,13 +9,14 @@ import 'package:voicerra/services/models/model_downloads.dart';
 import 'package:voicerra/services/speech/speech_engine.dart';
 import 'package:voicerra/services/voice/voice_choice.dart';
 import 'package:voicerra/utils/messages.dart';
+import 'package:voicerra/widgets/common/split/open_entry.dart';
 
 Future<void> openVoice(BuildContext context, String title, String text) async {
   if (text.trim().isEmpty) return showMessage(context, 'There is no text yet.');
-  await Navigator.of(context).push(
-    MaterialPageRoute<void>(
-      builder: (_) => VoiceScreen(source: SourceText(title, text)),
-    ),
+  await openEntry<void>(
+    context,
+    entry: 'voice',
+    builder: (_) => VoiceScreen(source: SourceText(title, text)),
   );
 }
 
@@ -25,11 +26,11 @@ Future<void> openAudio(
   Duration start = Duration.zero,
   bool startsPlaying = false,
 }) {
-  return Navigator.of(context).push(
-    MaterialPageRoute<void>(
-      builder: (_) =>
-          AudioScreen(audio: audio, start: start, startsPlaying: startsPlaying),
-    ),
+  return openEntry<void>(
+    context,
+    entry: audio.path,
+    builder: (_) =>
+        AudioScreen(audio: audio, start: start, startsPlaying: startsPlaying),
   );
 }
 
@@ -39,10 +40,10 @@ Future<void> makeOwnVoice(
   SpeechEngine? speech,
   ModelDownloads? downloads,
 }) async {
-  final voice = await Navigator.of(context).push(
-    MaterialPageRoute<Voice>(
-      builder: (_) => OwnVoiceScreen(engine: speech, downloads: downloads),
-    ),
+  final voice = await openEntry<Voice>(
+    context,
+    entry: 'own voice',
+    builder: (_) => OwnVoiceScreen(engine: speech, downloads: downloads),
   );
   if (voice == null || !context.mounted) return;
   await choice.load();

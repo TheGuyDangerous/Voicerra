@@ -6,6 +6,7 @@ import 'package:voicerra/services/speech/speech_settings.dart';
 import 'package:voicerra/utils/format.dart';
 import 'package:voicerra/widgets/common/calm/calm_row.dart';
 import 'package:voicerra/widgets/common/section_title.dart';
+import 'package:voicerra/widgets/common/split/chosen_row.dart';
 import 'package:voicerra/widgets/settings/calm/model_state.dart';
 
 class CalmModels extends StatelessWidget {
@@ -28,23 +29,29 @@ class CalmModels extends StatelessWidget {
       children: [
         SectionTitle(
           text: 'Models',
-          detail: bytes == 0 ? null : '${formatFileSize(bytes)} on this phone',
+          detail: bytes == 0 ? null : '${formatFileSize(bytes)} on this device',
         ),
         for (final model in controller.models)
-          CalmRow(
-            icon: model.icon,
-            title: model.use,
-            subtitle: controller.isReady(model)
-                ? model.about
-                : 'Not on this phone, ${controller.sizeOf(model)}',
-            trailing: ModelState(controller: controller, model: model),
-            onTap: () => onModel(model),
+          ChosenRow(
+            entry: model.id,
+            child: CalmRow(
+              icon: model.icon,
+              title: model.use,
+              subtitle: controller.isReady(model)
+                  ? model.about
+                  : 'Not on this device, ${controller.sizeOf(model)}',
+              trailing: ModelState(controller: controller, model: model),
+              onTap: () => onModel(model),
+            ),
           ),
-        CalmRow(
-          icon: Iconsax.global_copy,
-          title: 'You speak',
-          subtitle: SpeechSettings.instance.value.name,
-          onTap: onLanguage,
+        ChosenRow(
+          entry: 'language',
+          child: CalmRow(
+            icon: Iconsax.global_copy,
+            title: 'You speak',
+            subtitle: SpeechSettings.instance.value.name,
+            onTap: onLanguage,
+          ),
         ),
       ],
     );

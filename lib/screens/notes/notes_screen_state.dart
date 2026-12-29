@@ -23,9 +23,10 @@ class NotesScreenState extends State<NotesScreen> {
         notes: _library.notes,
         words: _words,
         onSearch: (words) => setState(() => _words = words.trim()),
-        onWrite: () => openNote(context),
-        onSpeak: () => openNote(context, startsListening: true),
-        onOpen: (note) => openNote(context, note: note),
+        onWrite: () => openNote(context, library: _library),
+        onSpeak: () =>
+            openNote(context, startsListening: true, library: _library),
+        onOpen: (note) => openNote(context, note: note, library: _library),
       ),
     );
   }

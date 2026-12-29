@@ -25,3 +25,13 @@ Stream<LicenseEntry> appLicences() async* {
     yield LicenseEntryWithLineBreaks([name], text);
   }
 }
+
+Future<Map<String, List<LicenseEntry>>> licencesByName() async {
+  final found = <String, List<LicenseEntry>>{};
+  await for (final licence in LicenseRegistry.licenses) {
+    for (final name in licence.packages) {
+      found.putIfAbsent(name, () => []).add(licence);
+    }
+  }
+  return {for (final name in found.keys.toList()..sort()) name: found[name]!};
+}

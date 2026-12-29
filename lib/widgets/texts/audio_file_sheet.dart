@@ -50,11 +50,11 @@ class AudioFileSheet extends StatelessWidget {
 
     return AppSheet(
       title: 'Open an audio file',
-      subtitle: 'Its text is written on this phone.',
+      subtitle: 'Its text is written on this device.',
       children: [
         ItemRow(
           icon: Iconsax.folder_open_copy,
-          title: 'From this phone',
+          title: 'From this device',
           subtitle: 'MP3, M4A, WAV and others',
           isOnSheet: true,
           onTap: () => _pick(context),

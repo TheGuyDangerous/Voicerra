@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:voicerra/utils/window_layout.dart';
 import 'package:voicerra/widgets/common/wave.dart';
 
 class QuietWave extends StatelessWidget {
@@ -11,9 +12,11 @@ class QuietWave extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isPhone = WindowLayout.of(context) == WindowLayout.phone;
+
     return Wave(
       levels: _levels,
-      height: 48,
+      height: isPhone ? 48 : 104,
       color: Theme.of(context).colorScheme.onPrimaryContainer,
     );
   }

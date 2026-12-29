@@ -14,7 +14,7 @@ class RecordingState extends StatelessWidget {
   });
 
   String get _words {
-    if (recorder.isInterrupted) return 'The phone paused it. Tap Continue.';
+    if (recorder.isInterrupted) return 'The device paused it. Tap Continue.';
     const bytesInSecond = RecordingsService.sampleRate * 2;
     final size = formatFileSize(recorder.time.inSeconds * bytesInSecond);
     return recorder.isPaused ? 'Paused, $size' : 'High quality, $size';

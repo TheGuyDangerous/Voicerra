@@ -3,6 +3,7 @@ import 'package:voicerra/models/note.dart';
 import 'package:voicerra/widgets/common/nothing_found.dart';
 import 'package:voicerra/widgets/common/page_frame.dart';
 import 'package:voicerra/widgets/common/search_field.dart';
+import 'package:voicerra/widgets/common/split/chosen_row.dart';
 import 'package:voicerra/widgets/notes/studio/note_grid.dart';
 import 'package:voicerra/widgets/notes/studio/note_stage.dart';
 
@@ -33,7 +34,10 @@ class StudioNotes extends StatelessWidget {
           spacing: 12,
           children: [
             if (first != null)
-              NoteStage(note: first, onTap: () => onOpen(first)),
+              ChosenRow(
+                entry: first.id,
+                child: NoteStage(note: first, onTap: () => onOpen(first)),
+              ),
             SearchField(
               key: const ValueKey('search'),
               hint: 'Search notes',

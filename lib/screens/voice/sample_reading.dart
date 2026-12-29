@@ -72,7 +72,7 @@ class SampleReading {
   }
 
   String? get problem {
-    if (!quality.isLoud) return 'That was too quiet. Hold the phone closer.';
+    if (!quality.isLoud) return 'That was too quiet. Hold the device closer.';
     if (!quality.isQuietRoom) return 'There is too much noise around you.';
     if (!said.isEnough) {
       return 'Voicerra did not hear the whole text. Please read every word.';

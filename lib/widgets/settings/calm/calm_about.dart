@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/utils/links.dart';
 import 'package:voicerra/widgets/common/item_row.dart';
 import 'package:voicerra/widgets/common/section_title.dart';
+import 'package:voicerra/widgets/common/split/chosen_row.dart';
 import 'package:voicerra/widgets/settings/about_links.dart';
 
 class CalmAbout extends StatelessWidget {
@@ -22,11 +23,14 @@ class CalmAbout extends StatelessWidget {
     return Column(
       children: [
         SectionTitle(text: 'About', detail: 'Version $version'),
-        ItemRow(
-          icon: Iconsax.people_copy,
-          title: 'Contributors',
-          subtitle: 'The people behind Voicerra',
-          onTap: onContributors,
+        ChosenRow(
+          entry: 'people',
+          child: ItemRow(
+            icon: Iconsax.people_copy,
+            title: 'Contributors',
+            subtitle: 'The people behind Voicerra',
+            onTap: onContributors,
+          ),
         ),
         ItemRow(
           icon: Iconsax.code_copy,
@@ -34,11 +38,14 @@ class CalmAbout extends StatelessWidget {
           subtitle: 'Open to everyone on GitHub',
           onTap: () => openLink(context, sourceUrl),
         ),
-        ItemRow(
-          icon: Iconsax.book_1_copy,
-          title: 'Licences',
-          subtitle: 'GPL-3.0, models and packages',
-          onTap: onLicences,
+        ChosenRow(
+          entry: 'licences',
+          child: ItemRow(
+            icon: Iconsax.book_1_copy,
+            title: 'Licences',
+            subtitle: 'GPL-3.0, models and packages',
+            onTap: onLicences,
+          ),
         ),
         ItemRow(
           icon: Iconsax.message_question_copy,

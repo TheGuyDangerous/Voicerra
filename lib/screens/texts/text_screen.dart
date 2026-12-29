@@ -3,6 +3,7 @@ import 'package:voicerra/models/saved_text.dart';
 import 'package:voicerra/screens/texts/file_transcriber.dart';
 import 'package:voicerra/screens/texts/text_screen_state.dart';
 import 'package:voicerra/screens/translation/live_translation.dart';
+import 'package:voicerra/widgets/common/split/open_entry.dart';
 
 Future<void> openText(
   BuildContext context,
@@ -10,10 +11,10 @@ Future<void> openText(
   LiveTranslation live, {
   FileTranscriber? job,
 }) {
-  return Navigator.of(context).push(
-    MaterialPageRoute<void>(
-      builder: (_) => TextScreen(text: text, live: live, job: job),
-    ),
+  return openEntry<void>(
+    context,
+    entry: text.id,
+    builder: (_) => TextScreen(text: text, live: live, job: job),
   );
 }
 

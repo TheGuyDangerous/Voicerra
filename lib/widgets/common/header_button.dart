@@ -1,9 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/theme/look.dart';
 import 'package:voicerra/theme/look_scope.dart';
+import 'package:voicerra/utils/liquid_glass.dart';
 import 'package:voicerra/widgets/common/glass/glass_icon_button.dart';
 
 class HeaderButton extends StatelessWidget {
+  static double get size => LiquidGlass.isAvailable ? 52 : 62;
+
   final IconData icon;
   final String tooltip;
   final VoidCallback onTap;
@@ -29,7 +32,7 @@ class HeaderButton extends StatelessWidget {
       icon: icon,
       label: tooltip,
       isProminent: isFilled,
-      size: 52,
+      size: size,
       onPressed: onTap,
       fallback: Tooltip(
         message: tooltip,
@@ -45,7 +48,7 @@ class HeaderButton extends StatelessWidget {
           child: InkWell(
             onTap: onTap,
             child: SizedBox.square(
-              dimension: 62,
+              dimension: size,
               child: Icon(
                 icon,
                 size: icon == Icons.stop_rounded ? 44 : 34,

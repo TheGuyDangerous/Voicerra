@@ -8,9 +8,11 @@ import 'package:voicerra/widgets/common/page_frame.dart';
 import 'package:voicerra/widgets/common/studio/empty_card.dart';
 
 class LockedNotes extends StatelessWidget {
-  static const String _text = 'They open with the lock of your phone.';
+  static const String _text = 'They open with the lock of your device.';
 
-  const LockedNotes({super.key});
+  final VoidCallback? onBack;
+
+  const LockedNotes({super.key, this.onBack});
 
   @override
   Widget build(BuildContext context) {
@@ -29,9 +31,16 @@ class LockedNotes extends StatelessWidget {
         ItemRow(
           icon: Iconsax.unlock_copy,
           title: 'Unlock',
-          subtitle: 'With your face, finger or phone code',
+          subtitle: 'With your face, finger or device code',
           onTap: () => unlockNotes(context),
         ),
+        if (onBack != null)
+          ItemRow(
+            icon: Iconsax.arrow_left_2_copy,
+            title: 'Back',
+            subtitle: 'The notes stay locked',
+            onTap: onBack,
+          ),
       ],
     );
   }

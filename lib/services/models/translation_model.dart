@@ -9,7 +9,7 @@ const PhoneModel translationModel = PhoneModel(
   use: 'Translation',
   about: 'Hy-MT3, 102 languages',
   purpose:
-      'To translate a text, this phone needs one more model. '
+      'To translate a text, this device needs one more model. '
       'After that it works without internet. '
       'It runs best with 6 GB of memory or more.',
   files: [

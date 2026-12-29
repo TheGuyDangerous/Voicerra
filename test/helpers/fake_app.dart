@@ -13,7 +13,11 @@ Future<LookController> pumpApp(
   WidgetTester tester, {
   Object Function()? readNotes,
   bool hasFolder = false,
+  Size size = const Size(412, 915),
 }) async {
+  tester.view.physicalSize = size;
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
   SharedPreferences.setMockInitialValues({});
   PackageInfo.setMockInitialValues(
     appName: 'Voicerra',

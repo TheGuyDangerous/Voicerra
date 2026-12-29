@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/services/speech/microphone_turn.dart';
+import 'package:voicerra/utils/window_layout.dart';
 
 Future<void> attempt(
   BuildContext context,
@@ -22,8 +23,15 @@ void showMessage(
 }) {
   final messenger = ScaffoldMessenger.of(context);
   messenger.hideCurrentSnackBar();
+  final isPhone = WindowLayout.of(context) == WindowLayout.phone;
   messenger.showSnackBar(
-    SnackBar(content: Text(message), action: action, persist: false),
+    SnackBar(
+      content: Text(message),
+      action: action,
+      persist: false,
+      behavior: isPhone ? null : SnackBarBehavior.floating,
+      width: isPhone ? null : 480,
+    ),
   );
 }
 

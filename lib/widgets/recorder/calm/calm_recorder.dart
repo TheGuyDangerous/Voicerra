@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/screens/recorder/recorder_controller.dart';
 import 'package:voicerra/screens/recorder/recording_texts.dart';
+import 'package:voicerra/utils/recorder_title.dart';
 import 'package:voicerra/widgets/common/page_frame.dart';
 import 'package:voicerra/widgets/common/section_title.dart';
 import 'package:voicerra/widgets/recorder/calm/mark_row.dart';
@@ -30,7 +31,7 @@ class CalmRecorder extends StatelessWidget {
     final marks = recorder.marks;
 
     return PageFrame(
-      title: 'Recorder',
+      title: recorderTitle(context),
       button: StopButton(onTap: actions.onSave),
       dock: RecorderDock(isPaused: recorder.isPaused, actions: actions),
       children: [

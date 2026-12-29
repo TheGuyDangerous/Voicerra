@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/screens/main/start_screen.dart';
+import 'package:voicerra/screens/notes/note_pages.dart';
 import 'package:voicerra/services/app_licences.dart';
 import 'package:voicerra/services/first_start.dart';
 import 'package:voicerra/services/models/download_updates.dart';
@@ -13,6 +14,7 @@ import 'package:voicerra/theme/look_scope.dart';
 import 'package:voicerra/utils/liquid_glass.dart';
 import 'package:voicerra/widgets/common/fitted_page.dart';
 import 'package:voicerra/widgets/common/keyboard_dismisser.dart';
+import 'package:voicerra/widgets/notes/lock/note_pages_gate.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -45,8 +47,10 @@ class MyApp extends StatelessWidget {
           theme: appTheme(look.look, look.colorTheme, Brightness.light),
           darkTheme: appTheme(look.look, look.colorTheme, Brightness.dark),
           themeMode: look.mode,
-          builder: (context, child) =>
-              FittedPage(child: KeyboardDismisser(child: child!)),
+          builder: (context, child) => FittedPage(
+            child: KeyboardDismisser(child: NotePagesGate(child: child!)),
+          ),
+          navigatorObservers: [NotePages.instance],
           home: StartScreen(isFirstStart: isFirstStart),
         ),
       ),

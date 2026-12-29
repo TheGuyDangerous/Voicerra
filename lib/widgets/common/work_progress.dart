@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:voicerra/widgets/common/button_box.dart';
 import 'package:voicerra/widgets/common/progress_line.dart';
 import 'package:voicerra/widgets/common/section_title.dart';
 
@@ -32,7 +33,9 @@ class WorkProgress extends StatelessWidget {
         const SizedBox(height: 8),
         ProgressLine(progress: progress),
         const SizedBox(height: 16),
-        OutlinedButton(onPressed: onButton, child: Text(button)),
+        ButtonBox(
+          child: OutlinedButton(onPressed: onButton, child: Text(button)),
+        ),
         const SizedBox(height: 16),
       ],
     );

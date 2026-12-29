@@ -15,7 +15,7 @@ class MadeSheet extends StatelessWidget {
       title: 'Made audio',
       subtitle: made.isEmpty
           ? 'Nothing yet. Write a text and let a voice read it.'
-          : 'All of it is on this phone.',
+          : 'All of it is on this device.',
       children: [
         for (final audio in made)
           Padding(

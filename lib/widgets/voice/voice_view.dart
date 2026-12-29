@@ -4,6 +4,7 @@ import 'package:voicerra/widgets/common/by_look.dart';
 import 'package:voicerra/widgets/voice/calm/calm_voice.dart';
 import 'package:voicerra/widgets/voice/studio/studio_voice.dart';
 import 'package:voicerra/widgets/voice/voice_actions.dart';
+import 'package:voicerra/widgets/voice/voice_aside.dart';
 
 class VoiceView extends StatelessWidget {
   final VoiceController controller;
@@ -15,9 +16,13 @@ class VoiceView extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListenableBuilder(
       listenable: controller,
-      builder: (context, _) => ByLook(
-        calm: CalmVoice(controller: controller, actions: actions),
-        studio: StudioVoice(controller: controller, actions: actions),
+      builder: (context, _) => VoiceAside(
+        made: controller.made,
+        actions: actions,
+        page: ByLook(
+          calm: CalmVoice(controller: controller, actions: actions),
+          studio: StudioVoice(controller: controller, actions: actions),
+        ),
       ),
     );
   }

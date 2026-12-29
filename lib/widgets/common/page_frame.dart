@@ -1,14 +1,19 @@
+import 'dart:math';
+
 import 'package:material_ui/material_ui.dart';
-import 'package:voicerra/theme/look_scope.dart';
 import 'package:voicerra/widgets/common/page_header.dart';
+import 'package:voicerra/widgets/common/page_list.dart';
 
 class PageFrame extends StatelessWidget {
+  static const double readableWidth = 640;
+
   final String title;
   final Widget button;
   final List<Widget> children;
   final Widget? sliver;
   final Widget? dock;
   final ScrollController? scroll;
+  final double mostWidth;
 
   const PageFrame({
     super.key,
@@ -18,48 +23,43 @@ class PageFrame extends StatelessWidget {
     this.sliver,
     this.dock,
     this.scroll,
+    this.mostWidth = readableWidth,
   });
 
   @override
   Widget build(BuildContext context) {
-    final look = LookScope.of(context).look;
-    final bottomInset = MediaQuery.paddingOf(context).bottom;
-    final edge = EdgeInsets.symmetric(horizontal: look.pageEdge);
-
     return Scaffold(
       resizeToAvoidBottomInset: false,
       body: SafeArea(
         bottom: false,
-        child: Column(
-          children: [
-            PageHeader(title: title, trailing: button),
-            Expanded(
-              child: CustomScrollView(
-                controller: scroll,
-                slivers: [
-                  SliverPadding(
-                    padding: edge,
-                    sliver: SliverList.separated(
-                      itemCount: children.length,
-                      separatorBuilder: (_, _) => SizedBox(height: look.gap),
-                      itemBuilder: (_, index) => children[index],
-                    ),
+        child: LayoutBuilder(
+          builder: (context, space) {
+            final side = max(0.0, (space.maxWidth - mostWidth) / 2);
+            final sides = EdgeInsets.symmetric(horizontal: side);
+
+            return Column(
+              children: [
+                Padding(
+                  padding: sides,
+                  child: PageHeader(title: title, trailing: button),
+                ),
+                Expanded(
+                  child: PageList(
+                    sides: sides,
+                    scroll: scroll,
+                    sliver: sliver,
+                    hasDock: dock != null,
+                    children: children,
                   ),
-                  if (sliver != null)
-                    SliverPadding(
-                      padding: edge.copyWith(top: look.gap),
-                      sliver: sliver,
-                    ),
-                  SliverToBoxAdapter(
-                    child: SizedBox(
-                      height: dock == null ? bottomInset + 24 : 24,
-                    ),
+                ),
+                if (dock != null)
+                  SafeArea(
+                    top: false,
+                    child: Padding(padding: sides, child: dock),
                   ),
-                ],
-              ),
-            ),
-            if (dock != null) SafeArea(top: false, child: dock!),
-          ],
+              ],
+            );
+          },
         ),
       ),
     );

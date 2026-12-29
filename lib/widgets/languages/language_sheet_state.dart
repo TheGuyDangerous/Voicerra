@@ -10,7 +10,11 @@ import 'package:voicerra/widgets/languages/language_sheet.dart';
 class LanguageSheetState extends State<LanguageSheet> {
   String _search = '';
 
-  void _choose(SpokenLanguage language) => Navigator.pop(context, language);
+  void _choose(SpokenLanguage language) {
+    final onSelected = widget.onSelected;
+    if (onSelected == null) return Navigator.pop(context, language);
+    onSelected(language);
+  }
 
   @override
   Widget build(BuildContext context) {

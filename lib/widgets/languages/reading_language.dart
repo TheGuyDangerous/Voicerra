@@ -5,7 +5,7 @@ import 'package:voicerra/screens/translation/live_translation.dart';
 import 'package:voicerra/services/models/translation_model.dart';
 import 'package:voicerra/theme/look.dart';
 import 'package:voicerra/theme/look_scope.dart';
-import 'package:voicerra/widgets/common/show_app_sheet.dart';
+import 'package:voicerra/widgets/common/split/show_panel.dart';
 import 'package:voicerra/widgets/languages/language_sheet.dart';
 import 'package:voicerra/widgets/models/model_sheet.dart';
 
@@ -23,7 +23,7 @@ Future<SpokenLanguage?> pickReadingLanguage(
 }) {
   final isCalm = LookScope.of(context).look == Look.calm;
 
-  return showAppSheet<SpokenLanguage>(
+  return showPanel<SpokenLanguage>(
     context,
     LanguageSheet(
       title: isCalm ? 'Write it in' : 'You read',
@@ -31,6 +31,7 @@ Future<SpokenLanguage?> pickReadingLanguage(
       languages: {asSpoken, ...first, ...translationLanguages}.toList(),
       selected: selected ?? asSpoken,
     ),
+    entry: 'reading language',
   );
 }
 
