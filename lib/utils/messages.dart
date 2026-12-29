@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/services/speech/microphone_turn.dart';
-import 'package:voicerra/utils/window_layout.dart';
+import 'package:voicerra/widgets/common/message/message_action.dart';
+import 'package:voicerra/widgets/common/message/message_host.dart';
 
 Future<void> attempt(
   BuildContext context,
@@ -16,23 +17,30 @@ Future<void> attempt(
   }
 }
 
+OverlayEntry? _shown;
+
 void showMessage(
   BuildContext context,
   String message, {
-  SnackBarAction? action,
+  MessageAction? action,
 }) {
-  final messenger = ScaffoldMessenger.of(context);
-  messenger.hideCurrentSnackBar();
-  final isPhone = WindowLayout.of(context) == WindowLayout.phone;
-  messenger.showSnackBar(
-    SnackBar(
-      content: Text(message),
+  _shown?.remove();
+  late final OverlayEntry entry;
+  entry = OverlayEntry(
+    builder: (_) => MessageHost(
+      message: message,
       action: action,
-      persist: false,
-      behavior: isPhone ? null : SnackBarBehavior.floating,
-      width: isPhone ? null : 480,
+      onGone: () => _hide(entry),
     ),
   );
+  _shown = entry;
+  Overlay.of(context, rootOverlay: true).insert(entry);
+}
+
+void _hide(OverlayEntry entry) {
+  if (entry != _shown) return;
+  entry.remove();
+  _shown = null;
 }
 
 void showDeleted(
@@ -40,6 +48,6 @@ void showDeleted(
   String message, {
   required VoidCallback onUndo,
 }) {
-  final undo = SnackBarAction(label: 'Undo', onPressed: onUndo);
+  final undo = MessageAction(label: 'Undo', onPressed: onUndo);
   showMessage(context, message, action: undo);
 }
