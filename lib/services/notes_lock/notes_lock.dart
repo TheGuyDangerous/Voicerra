@@ -7,19 +7,17 @@ import 'package:voicerra/services/notes_lock/unlock_result.dart';
 
 class NotesLock with ChangeNotifier {
   static const String _key = 'notes_lock';
-  static const Duration patience = Duration(seconds: 30);
   static NotesLock instance = NotesLock();
 
   final PhoneUnlock phone;
-  final DateTime Function() now;
   AppLifecycleListener? _lifecycle;
-  DateTime? _leftAt;
+  AppLifecycleState? _state;
   bool _isOn = false;
   bool _isLocked = false;
   bool _isCovered = false;
   bool _isAsking = false;
 
-  NotesLock({this.phone = const PhoneUnlock(), this.now = DateTime.now});
+  NotesLock({this.phone = const PhoneUnlock()});
 
   bool get isOn => _isOn;
   bool get isLocked => _isOn && _isLocked;
@@ -44,7 +42,11 @@ class NotesLock with ChangeNotifier {
     final reason = isOn ? 'Turn the notes lock on' : 'Turn the notes lock off';
     final result = await _ask(reason);
     final isGone = result == UnlockResult.noPhoneLock && !isOn;
-    if (result == UnlockResult.opened || isGone) await _setOn(isOn);
+    if (result == UnlockResult.opened || isGone) {
+      await _setOn(isOn);
+    } else {
+      lock();
+    }
     return result;
   }
 
@@ -60,35 +62,28 @@ class NotesLock with ChangeNotifier {
 
   Future<void> _setOn(bool isOn) async {
     _isOn = isOn;
-    _change(isLocked: false);
+    _change(isLocked: isOn);
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(_key, isOn);
   }
 
   void _change({required bool isLocked}) {
     _isLocked = isLocked;
-    _leftAt = null;
     notifyListeners();
     const AppPreview().hide(_isOn && !isLocked).ignore();
   }
 
-  void _follow(AppLifecycleState state) {
-    final isIphone = defaultTargetPlatform == TargetPlatform.iOS;
-    _isCovered = isIphone && state != AppLifecycleState.resumed;
-    if (state == AppLifecycleState.hidden) _leftAt ??= now();
-    final isBack =
-        state == AppLifecycleState.inactive ||
-        state == AppLifecycleState.resumed;
-    if (isBack) _comeBack();
-    notifyListeners();
+  void lock() {
+    if (_isOn && !_isLocked) _change(isLocked: true);
   }
 
-  void _comeBack() {
-    final leftAt = _leftAt;
-    _leftAt = null;
-    if (leftAt == null || !_isOn) return;
-    final away = now().difference(leftAt);
-    if (away.isNegative || away >= patience) _change(isLocked: true);
+  void _follow(AppLifecycleState state) {
+    final isIphone = defaultTargetPlatform == TargetPlatform.iOS;
+    final isLeaving = _state == AppLifecycleState.inactive;
+    _state = state;
+    _isCovered = isIphone && state != AppLifecycleState.resumed;
+    if (state == AppLifecycleState.hidden && isLeaving && !_isAsking) lock();
+    notifyListeners();
   }
 
   @override

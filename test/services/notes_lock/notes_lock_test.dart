@@ -13,31 +13,36 @@ void main() {
   testWidgets('is off by default and never locks then', (tester) async {
     await phone.load(isOn: false);
     phone.leave(tester);
-    phone.comeBack(tester, after: 3600);
+    phone.comeBack(tester);
     expect(phone.lock.isHidden, isFalse);
   });
 
-  testWidgets('locks at the start and after a longer time away', (
+  testWidgets('locks at the start and every time the app is left', (
     tester,
   ) async {
     await phone.load();
     expect(phone.lock.isLocked, isTrue);
 
     await phone.lock.unlock();
-    phone.leave(tester);
-    phone.comeBack(tester, after: 29);
     expect(phone.lock.isLocked, isFalse);
-
     phone.leave(tester);
-    phone.comeBack(tester, after: 30);
+    expect(phone.lock.isLocked, isTrue);
+    phone.comeBack(tester);
     expect(phone.lock.isLocked, isTrue);
   });
 
-  testWidgets('locks when the clock of the phone was set back', (tester) async {
+  testWidgets('is locked as soon as it is turned on', (tester) async {
+    await phone.load(isOn: false);
+    await phone.lock.turn(true);
+    expect(phone.lock.isLocked, isTrue);
+  });
+
+  testWidgets('locks when turning it off was not allowed', (tester) async {
     await phone.load();
     await phone.lock.unlock();
-    phone.leave(tester);
-    phone.comeBack(tester, after: -60);
+    phone.answer = UnlockResult.cancelled;
+    await phone.lock.turn(false);
+    expect(phone.lock.isOn, isTrue);
     expect(phone.lock.isLocked, isTrue);
   });
 
@@ -54,7 +59,7 @@ void main() {
         answer.complete();
         await result;
       }
-      phone.comeBack(tester, after: 90);
+      phone.comeBack(tester);
       if (!isAnswerFirst) answer.complete();
 
       expect(await result, UnlockResult.opened);

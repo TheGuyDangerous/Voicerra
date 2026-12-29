@@ -9,8 +9,7 @@ class FakePhone extends PhoneUnlock {
   UnlockResult answer = UnlockResult.opened;
   Future<void>? wait;
   int asked = 0;
-  DateTime time = DateTime(2026);
-  late final NotesLock lock = NotesLock(phone: this, now: () => time);
+  late final NotesLock lock = NotesLock(phone: this);
 
   @override
   Future<UnlockResult> ask(String reason) async {
@@ -37,8 +36,7 @@ class FakePhone extends PhoneUnlock {
       ..handleAppLifecycleStateChanged(AppLifecycleState.paused);
   }
 
-  void comeBack(WidgetTester tester, {required int after}) {
-    time = time.add(Duration(seconds: after));
+  void comeBack(WidgetTester tester) {
     tester.binding
       ..handleAppLifecycleStateChanged(AppLifecycleState.hidden)
       ..handleAppLifecycleStateChanged(AppLifecycleState.inactive)

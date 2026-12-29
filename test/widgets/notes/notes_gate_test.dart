@@ -56,7 +56,7 @@ void main() {
     await pumpScreen(tester, notesTab(screen));
     await tester.enterText(find.byType(TextField).last, 'Half a thou');
     phone.leave(tester);
-    phone.comeBack(tester, after: 60);
+    phone.comeBack(tester);
     await tester.pump();
     expect(find.text('Half a thou'), findsNothing);
     expect(tester.testTextInput.isVisible, isFalse);

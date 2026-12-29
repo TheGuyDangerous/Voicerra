@@ -33,7 +33,7 @@ void main() {
     expect(find.text('Secret'), findsOneWidget);
 
     phone.leave(tester);
-    phone.comeBack(tester, after: 60);
+    phone.comeBack(tester);
     await tester.pump();
     expect(find.text('Secret'), findsNothing);
 
