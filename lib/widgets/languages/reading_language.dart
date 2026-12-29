@@ -22,13 +22,20 @@ Future<SpokenLanguage?> pickReadingLanguage(
   List<SpokenLanguage> first = const [],
 }) {
   final isCalm = LookScope.of(context).look == Look.calm;
+  final top = {asSpoken, ...first};
+  final indian = {...indianLanguages}.difference(top);
+  final others = {...translationLanguages}.difference({...top, ...indian});
 
   return showPanel<SpokenLanguage>(
     context,
     LanguageSheet(
       title: isCalm ? 'Write it in' : 'You read',
       subtitle: subtitle,
-      languages: {asSpoken, ...first, ...translationLanguages}.toList(),
+      languages: top.toList(),
+      groups: {
+        'Indian languages': indian.toList(),
+        'Other languages': others.toList(),
+      },
       selected: selected ?? asSpoken,
     ),
     entry: 'reading language',

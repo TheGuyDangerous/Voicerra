@@ -1,10 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/models/spoken_language.dart';
 import 'package:voicerra/widgets/common/app_sheet.dart';
-import 'package:voicerra/widgets/common/by_look.dart';
 import 'package:voicerra/widgets/common/search_field.dart';
-import 'package:voicerra/widgets/languages/language_grid.dart';
-import 'package:voicerra/widgets/languages/language_list.dart';
+import 'package:voicerra/widgets/languages/language_group.dart';
 import 'package:voicerra/widgets/languages/language_sheet.dart';
 
 class LanguageSheetState extends State<LanguageSheet> {
@@ -18,10 +16,6 @@ class LanguageSheetState extends State<LanguageSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final languages = widget.languages
-        .where((language) => language.matches(_search))
-        .toList();
-
     return AppSheet(
       title: widget.title,
       subtitle: widget.subtitle,
@@ -31,18 +25,18 @@ class LanguageSheetState extends State<LanguageSheet> {
           onChanged: (text) => setState(() => _search = text),
         ),
         const SizedBox(height: 12),
-        ByLook(
-          calm: LanguageList(
-            languages: languages,
+        for (final (title, languages) in [
+          (null, widget.languages),
+          for (final group in widget.groups.entries) (group.key, group.value),
+        ])
+          LanguageGroup(
+            title: title,
+            languages: languages
+                .where((language) => language.matches(_search))
+                .toList(),
             selected: widget.selected,
             onSelected: _choose,
           ),
-          studio: LanguageGrid(
-            languages: languages,
-            selected: widget.selected,
-            onSelected: _choose,
-          ),
-        ),
       ],
     );
   }

@@ -20,6 +20,7 @@ class LanguageSheet extends StatefulWidget {
   final String title;
   final String subtitle;
   final List<SpokenLanguage> languages;
+  final Map<String, List<SpokenLanguage>> groups;
   final SpokenLanguage? selected;
   final ValueChanged<SpokenLanguage>? onSelected;
 
@@ -29,6 +30,7 @@ class LanguageSheet extends StatefulWidget {
     required this.subtitle,
     required this.languages,
     required this.selected,
+    this.groups = const {},
     this.onSelected,
   });
 
