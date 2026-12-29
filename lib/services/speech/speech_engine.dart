@@ -49,7 +49,7 @@ class SpeechEngine extends LargeModel {
   SpeechSession _start(SpeechAction action, String language, String path) {
     final session = SpeechSession(++_lastId, _send);
     final id = session.id;
-    _sessions.add(session);
+    _sessions.add(session, isTalk: action == SpeechAction.listen);
     _send(SpeechCommand(action, session: id, language: language, path: path));
     return session;
   }

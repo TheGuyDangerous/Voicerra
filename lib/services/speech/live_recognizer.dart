@@ -5,7 +5,7 @@ import 'package:voicerra/services/speech/language_tags.dart';
 import 'package:voicerra/services/speech/speech_audio.dart';
 
 class LiveRecognizer {
-  static const double _tailSeconds = 1.5;
+  static const double _tailSeconds = 0.7;
 
   final OnlineRecognizer _recognizer;
   final OnlineStream _stream;
@@ -28,6 +28,7 @@ class LiveRecognizer {
           ),
           tokens: readableTags('$folder/tokens.txt'),
           debug: false,
+          numThreads: 2,
         ),
         rule3MinUtteranceLength: 60,
       ),
