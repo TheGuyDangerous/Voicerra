@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -44,6 +45,16 @@ void main() {
     expect(kept.single.length, audio.length);
 
     await const MadeAudioStore().delete(kept.single);
+    expect(Directory('${folder.path}/made').listSync(), isEmpty);
+  });
+
+  test('makes nothing when it is stopped while it writes', () async {
+    engine.onRead = () async {
+      if (engine.lines.length == 2) Timer.run(maker.stop);
+    };
+
+    expect(await maker.make(order, VoiceKind.ready), isNull);
+    expect(maker.isMaking, isFalse);
     expect(Directory('${folder.path}/made').listSync(), isEmpty);
   });
 

@@ -23,7 +23,8 @@ CREATE TABLE $_table (
   marks TEXT NOT NULL,
   text INTEGER,
   step TEXT NOT NULL,
-  tries INTEGER NOT NULL
+  tries INTEGER NOT NULL,
+  language TEXT NOT NULL
 )
 ''');
   }

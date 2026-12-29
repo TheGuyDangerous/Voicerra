@@ -1,10 +1,13 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:voicerra/models/note.dart';
-import 'package:voicerra/models/note_source.dart';
 import 'package:voicerra/models/saved_text.dart';
 import 'package:voicerra/models/speech_piece.dart';
+import 'package:voicerra/models/spoken_language.dart';
+import 'package:voicerra/screens/texts/delete_text.dart';
+import 'package:voicerra/screens/texts/save_as_note.dart';
 import 'package:voicerra/screens/texts/text_screen.dart';
-import 'package:voicerra/services/notes_library.dart';
+import 'package:voicerra/screens/translation/choose_translation.dart';
+import 'package:voicerra/screens/translation/text_translation.dart';
+import 'package:voicerra/screens/voice/voice_pages.dart';
 import 'package:voicerra/utils/clipboard.dart';
 import 'package:voicerra/utils/messages.dart';
 import 'package:voicerra/utils/plain_text.dart';
@@ -13,72 +16,78 @@ import 'package:voicerra/widgets/texts/text_actions.dart';
 import 'package:voicerra/widgets/texts/text_view.dart';
 
 class TextScreenState extends State<TextScreen> {
-  List<SpeechPiece> _saved = [];
+  TextTranslation? _translation;
+  bool _isOpened = false;
 
   @override
   void initState() {
     super.initState();
-    if (widget.job == null) _load();
-  }
-
-  SavedText get _text => widget.job?.writer.text ?? widget.text;
-  List<SpeechPiece> get _pieces =>
-      widget.job?.writer.transcript.allPieces ?? _saved;
-
-  Future<void> _load() async {
-    await attempt(context, () async {
-      final pieces = await widget.library.piecesOf(widget.text);
-      if (mounted) setState(() => _saved = pieces);
-    }, onError: 'The text could not be opened.');
-  }
-
-  Future<void> _share() =>
-      shareText(context, plainText(_pieces), title: _text.heading);
-
-  Future<void> _saveAsNote() async {
-    await attempt(context, () async {
-      await NotesLibrary.instance.save(
-        Note.now(
-          title: _text.heading,
-          description: plainText(_pieces),
-          source: _text.title.isEmpty
-              ? NoteSource.spoken
-              : NoteSource.recording,
-        ),
-      );
-      if (mounted) showMessage(context, 'The text is saved in Notes.');
-    }, onError: 'The note could not be saved.');
-  }
-
-  Future<void> _delete() async {
-    final (library, text, pieces) = (widget.library, _text, _pieces);
-    await attempt(context, () async {
-      await library.delete(text);
-      if (!mounted) return;
-      showDeleted(
-        context,
-        'The text is deleted.',
-        onUndo: () => library.save(text, pieces).ignore(),
-      );
-      Navigator.pop(context);
-    }, onError: 'The text could not be deleted.');
+    widget.job?.addListener(_load);
+    _load();
   }
 
   @override
+  void dispose() {
+    widget.job?.removeListener(_load);
+    _translation?.dispose();
+    super.dispose();
+  }
+
+  SavedText get _text => widget.job?.writer.text ?? widget.text;
+  List<SpeechPiece> get _written =>
+      widget.job?.writer.transcript.allPieces ?? [];
+  List<SpeechPiece> get _pieces => _translation?.pieces ?? _written;
+
+  Future<void> _load() async {
+    if (_isOpened || (widget.job?.isRunning ?? false)) return;
+    _isOpened = true;
+    await attempt(context, () async {
+      final translation = await widget.live.open(_text);
+      final isSaved = translation.original.length >= _written.length;
+      if (!mounted || !isSaved) return translation.dispose();
+      setState(() => _translation = translation);
+    }, onError: 'The text could not be opened.');
+  }
+
+  void _use(ValueChanged<String> action) {
+    final words = plainText(_pieces);
+    if (words.isEmpty) return showMessage(context, 'There is no text yet.');
+    action(words);
+  }
+
+  void _delete() {
+    final original = _translation?.original ?? _written;
+    _translation?.cancel();
+    deleteText(context, _text, original, widget.live.library);
+  }
+
+  void _translate([SpokenLanguage? language]) =>
+      translateText(context, _translation!, widget.live.downloads, language);
+
+  @override
   Widget build(BuildContext context) {
+    final translation = _translation;
     final actions = TextActions(
-      onCopy: () => copyToClipboard(plainText(_pieces)),
-      onShare: _share,
-      onSaveAsNote: _saveAsNote,
+      onRead: () => _use((words) => openVoice(context, _text.heading, words)),
+      onCopy: () => _use(copyToClipboard),
+      onShare: () =>
+          _use((words) => shareText(context, words, title: _text.heading)),
+      onSaveAsNote: () => _use((words) => saveAsNote(context, _text, words)),
       onDelete: _delete,
+      onReadingLanguage: canTranslate(translation) ? _translate : null,
+      onTranslate: () => _translate(translation!.language),
     );
 
     return ListenableBuilder(
-      listenable: widget.job ?? widget.library,
+      listenable: Listenable.merge([
+        widget.job ?? widget.live.library,
+        translation,
+      ]),
       builder: (context, _) => TextView(
         text: _text,
         pieces: _pieces,
         job: widget.job,
+        translation: translation,
         actions: actions,
       ),
     );

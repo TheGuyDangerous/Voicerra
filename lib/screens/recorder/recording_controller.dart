@@ -5,7 +5,10 @@ import 'package:voicerra/models/saved_text.dart';
 import 'package:voicerra/models/speech_piece.dart';
 import 'package:voicerra/screens/recorder/recording_editor.dart';
 import 'package:voicerra/screens/recorder/recording_texts.dart';
+import 'package:voicerra/screens/recorder/recording_words.dart';
 import 'package:voicerra/screens/texts/file_transcriber.dart';
+import 'package:voicerra/screens/translation/live_translation.dart';
+import 'package:voicerra/screens/translation/text_translation.dart';
 import 'package:voicerra/screens/voice/audio_player_controller.dart';
 import 'package:voicerra/services/recordings/recording_library.dart';
 
@@ -13,18 +16,22 @@ class RecordingController with ChangeNotifier {
   final RecordingTexts texts;
   Recording recording;
   late AudioPlayerController player = AudioPlayerController(recording.length);
-  List<SpeechPiece> pieces = [];
-  SavedText? text;
+  final RecordingWords _words;
   bool _isDisposed = false;
 
-  RecordingController(this.texts, this.recording) {
+  RecordingController(this.texts, LiveTranslation live, this.recording)
+    : _words = RecordingWords(texts, live) {
+    _words.addListener(notifyListeners);
     library.addListener(_refresh);
     texts.addListener(_refresh);
     _refresh();
   }
 
   RecordingLibrary get library => texts.library;
-  FileTranscriber? get job => texts.isWriting(recording) ? texts.job : null;
+  FileTranscriber? get job => _words.job;
+  SavedText? get text => _words.text;
+  List<SpeechPiece> get pieces => _words.pieces;
+  TextTranslation? get translation => _words.translation;
   RecordingStep get step => library.stepOf(recording);
 
   Future<void> open() => player.load(recording.file.path);
@@ -55,22 +62,7 @@ class RecordingController with ChangeNotifier {
 
   void _refresh() {
     recording = library.at(recording.file) ?? recording;
-    final job = this.job;
-    if (job != null) {
-      pieces = job.writer.transcript.allPieces;
-    } else if (library.textOf(recording) != text) {
-      _loadPieces().ignore();
-    }
-    notifyListeners();
-  }
-
-  Future<void> _loadPieces() async {
-    final wanted = text = library.textOf(recording);
-    final next = wanted == null
-        ? <SpeechPiece>[]
-        : await library.texts.piecesOf(wanted);
-    if (_isDisposed || wanted != text) return;
-    pieces = next;
+    _words.follow(recording);
     notifyListeners();
   }
 
@@ -79,6 +71,7 @@ class RecordingController with ChangeNotifier {
     _isDisposed = true;
     library.removeListener(_refresh);
     texts.removeListener(_refresh);
+    _words.dispose();
     player.dispose();
     super.dispose();
   }

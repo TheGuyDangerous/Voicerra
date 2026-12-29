@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/theme/look_scope.dart';
 import 'package:voicerra/utils/window_layout.dart';
+import 'package:voicerra/widgets/common/split/entry_route.dart';
 
 class AsidePage extends StatelessWidget {
   final Widget page;
@@ -14,9 +15,13 @@ class AsidePage extends StatelessWidget {
     required this.hint,
   });
 
+  static bool hasAside(BuildContext context) =>
+      WindowLayout.of(context) == WindowLayout.wide &&
+      ModalRoute.of(context) is! EntryRoute;
+
   @override
   Widget build(BuildContext context) {
-    final isWide = WindowLayout.of(context) == WindowLayout.wide;
+    final isWide = hasAside(context);
     final look = LookScope.of(context).look;
     final edge = look.pageEdge;
 

@@ -18,10 +18,12 @@ class PageHeader extends StatelessWidget {
     final look = LookScope.of(context).look;
     final top = look.pageTop;
     final route = ModalRoute.of(context);
+    final layout = WindowLayout.of(context);
+    final isPhone = layout == WindowLayout.phone;
     final isBesideList =
         route is EntryRoute &&
         route.isFirstEntry &&
-        WindowLayout.of(context) == WindowLayout.wide;
+        layout == WindowLayout.wide;
     final canGoBack = !isBesideList && (route?.canPop ?? false);
     final isGlass = LiquidGlass.isAvailable;
     final double arrowSpace = canGoBack && !isGlass ? 16 : 0;
@@ -37,7 +39,7 @@ class PageHeader extends StatelessWidget {
           Expanded(
             child: Text(
               title,
-              maxLines: 1,
+              maxLines: isPhone ? 1 : 2,
               overflow: TextOverflow.ellipsis,
               style: theme.textTheme.headlineLarge,
             ),

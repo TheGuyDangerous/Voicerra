@@ -15,7 +15,7 @@ Future<List<SourceText>> sourceTexts() async {
       SourceText(text.heading, await _wordsOf(library, text)),
     for (final note in notes.notes!)
       if (note.description.trim().isNotEmpty)
-        SourceText(note.heading, note.description),
+        SourceText(note.heading, note.description, isNote: true),
   ];
 }
 

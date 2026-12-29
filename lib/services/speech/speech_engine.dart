@@ -10,35 +10,32 @@ import 'package:voicerra/services/speech/speech_session.dart';
 import 'package:voicerra/services/speech/speech_sessions.dart';
 import 'package:voicerra/services/speech/speech_worker.dart';
 
-class SpeechEngine implements LargeModel {
+class SpeechEngine extends LargeModel {
   static const SpeechCommand _closeCommand = SpeechCommand(SpeechAction.close);
+  static const _run = SpeechWorker.start;
 
   final Future<String> Function() folder;
   final String? library;
-  final void Function((SendPort, String, String?) setup) work;
-  late final SpeechSessions _sessions = SpeechSessions(
-    onStuck: _drop,
-    onIdle: close,
-  );
+  final void Function((SendPort, String, String?) setup) run;
+  late final _sessions = SpeechSessions(onStuck: _drop, onIdle: close);
   Future<ModelWorker>? _worker;
   Future<void> _closing = Future.value();
   int _lastId = 0;
 
-  SpeechEngine({
-    required this.folder,
-    this.library,
-    this.work = SpeechWorker.start,
-  });
+  SpeechEngine({required this.folder, this.library, this.run = _run});
 
   SpeechSession listen({String language = ''}) =>
-      _start(SpeechAction.listen, language);
+      _start(SpeechAction.listen, language, '');
 
   SpeechSession transcribe(String path, {String language = ''}) =>
       _start(SpeechAction.readFile, language, path);
 
   @override
+  Future<void>? get work => _sessions.steady.over;
+
+  @override
   Future<void> leave() async {
-    await _sessions.done;
+    await _sessions.over;
     await close();
   }
 
@@ -49,11 +46,11 @@ class SpeechEngine implements LargeModel {
     return worker == null ? _closing : _closing = _close(worker);
   }
 
-  SpeechSession _start(SpeechAction action, String language, [String? path]) {
+  SpeechSession _start(SpeechAction action, String language, String path) {
     final session = SpeechSession(++_lastId, _send);
-    final (id, file) = (session.id, path ?? '');
+    final id = session.id;
     _sessions.add(session);
-    _send(SpeechCommand(action, session: id, language: language, path: file));
+    _send(SpeechCommand(action, session: id, language: language, path: path));
     return session;
   }
 
@@ -71,9 +68,10 @@ class SpeechEngine implements LargeModel {
 
   Future<ModelWorker> _open() async {
     await ModelTurn.instance.take(this);
+    await _closing.catchError((_) {});
     final path = await folder();
     return ModelWorker.start(
-      work,
+      run,
       (replies) => (replies, path, library),
       onReply: (reply) => _sessions.take(reply as SpeechReply),
     );

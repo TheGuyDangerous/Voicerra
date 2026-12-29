@@ -26,6 +26,7 @@ void main() {
         textId: 12,
         step: RecordingStep.written,
         tries: 1,
+        language: 'hi-IN',
       ),
     );
 
@@ -33,6 +34,7 @@ void main() {
     expect(details.length, const Duration(minutes: 2));
     expect(details.marks.last, const Duration(milliseconds: 70250));
     expect(details.textId, 12);
+    expect(details.language, 'hi-IN');
     expect(details.step, RecordingStep.written);
   });
 

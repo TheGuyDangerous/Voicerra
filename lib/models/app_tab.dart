@@ -6,6 +6,7 @@ class AppTab {
   final IconData? glassIcon;
   final Widget page;
   final bool isList;
+  final bool isLockable;
 
   const AppTab({
     required this.label,
@@ -13,5 +14,6 @@ class AppTab {
     this.glassIcon,
     required this.page,
     this.isList = false,
+    this.isLockable = false,
   });
 }

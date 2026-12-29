@@ -7,17 +7,27 @@ class FullPageEntry extends StatelessWidget {
 
   const FullPageEntry({super.key, required this.onWider, required this.child});
 
+  void _move(ModalRoute<Object?> route) {
+    if (!route.isCurrent) return;
+    route.navigator!.removeRoute(route);
+    onWider();
+  }
+
   @override
   Widget build(BuildContext context) {
-    final route = ModalRoute.of(context);
+    final route = ModalRoute.of(context)!;
+    final isPhone = WindowLayout.of(context) == WindowLayout.phone;
+    final above = route.secondaryAnimation!;
 
-    if (WindowLayout.of(context) != WindowLayout.phone) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (route == null || !route.isActive) return;
-        route.navigator!.removeRoute(route);
-        onWider();
-      });
-    }
-    return child;
+    return ListenableBuilder(
+      listenable: above,
+      builder: (context, child) {
+        if (!isPhone && route.isCurrent && above.isDismissed) {
+          WidgetsBinding.instance.addPostFrameCallback((_) => _move(route));
+        }
+        return child!;
+      },
+      child: child,
+    );
   }
 }

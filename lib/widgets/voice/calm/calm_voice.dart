@@ -1,10 +1,10 @@
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/screens/voice/voice_controller.dart';
-import 'package:voicerra/utils/window_layout.dart';
 import 'package:voicerra/widgets/common/calm/sentence_line.dart';
 import 'package:voicerra/widgets/common/header_button.dart';
 import 'package:voicerra/widgets/common/page_frame.dart';
+import 'package:voicerra/widgets/common/split/aside_page.dart';
 import 'package:voicerra/widgets/voice/calm/letter_input.dart';
 import 'package:voicerra/widgets/voice/calm/voice_dock.dart';
 import 'package:voicerra/widgets/voice/calm/voice_rows.dart';
@@ -19,7 +19,7 @@ class CalmVoice extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isWide = WindowLayout.of(context) == WindowLayout.wide;
+    final hasAside = AsidePage.hasAside(context);
     final work = controller.work;
     final isWorking = work != null;
 
@@ -41,7 +41,7 @@ class CalmVoice extends StatelessWidget {
         LetterInput(text: controller.text, onLanguage: actions.onLanguage),
         const SizedBox(height: 12),
         VoiceRows(actions: actions),
-        if (!isWide) MadeShelf(made: controller.made, actions: actions),
+        if (!hasAside) MadeShelf(made: controller.made, actions: actions),
       ],
     );
   }

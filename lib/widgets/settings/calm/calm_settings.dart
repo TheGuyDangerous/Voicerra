@@ -5,11 +5,13 @@ import 'package:voicerra/theme/look_scope.dart';
 import 'package:voicerra/utils/window_layout.dart';
 import 'package:voicerra/widgets/common/calm/sentence_line.dart';
 import 'package:voicerra/widgets/common/page_frame.dart';
+import 'package:voicerra/widgets/common/section_title.dart';
 import 'package:voicerra/widgets/common/split/chosen_row.dart';
 import 'package:voicerra/widgets/settings/brightness_button.dart';
 import 'package:voicerra/widgets/settings/calm/calm_about.dart';
 import 'package:voicerra/widgets/settings/calm/calm_models.dart';
 import 'package:voicerra/widgets/settings/look_name.dart';
+import 'package:voicerra/widgets/settings/notes_lock_row.dart';
 
 class CalmSettings extends StatelessWidget {
   final SettingsController controller;
@@ -56,6 +58,8 @@ class CalmSettings extends StatelessWidget {
           onModel: onModel,
           onLanguage: onLanguage,
         ),
+        const SectionTitle(text: 'Notes'),
+        const NotesLockRow(),
         CalmAbout(
           version: controller.version,
           onContributors: onContributors,

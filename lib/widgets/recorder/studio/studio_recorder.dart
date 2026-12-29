@@ -38,6 +38,7 @@ class StudioRecorder extends StatelessWidget {
         RecorderStage(recorder: recorder),
         RecorderDesk(isPaused: recorder.isPaused, actions: actions),
         if (recorder.marks.isNotEmpty) MarksCard(marks: recorder.marks),
+        const SectionTitle(text: 'After you stop'),
         TextPromise(texts: texts, style: theme.textTheme.titleSmall),
         if (last != null) const SectionTitle(text: 'Before this'),
         if (last != null)

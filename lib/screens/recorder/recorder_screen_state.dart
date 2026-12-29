@@ -13,6 +13,9 @@ import 'package:voicerra/widgets/recorder/recorder_actions.dart';
 import 'package:voicerra/widgets/recorder/recorder_view.dart';
 
 class RecorderScreenState extends State<RecorderScreen> {
+  static const String _recovered =
+      'An unsaved recording is back in the Recorder.';
+
   late final RecordingTexts _texts = widget.texts ?? RecordingTexts.instance;
   late final RecordingFinder _finder = RecordingFinder(_texts.library);
   late final RecorderController _recorder = RecorderController(
@@ -21,12 +24,13 @@ class RecorderScreenState extends State<RecorderScreen> {
         _recover('The device ended the recording. It is saved.'),
   );
   late final AppLifecycleListener _lifecycle;
+  late final Future<void> _opening;
 
   @override
   void initState() {
     super.initState();
     _lifecycle = AppLifecycleListener(onHide: _recorder.hide);
-    _open();
+    _opening = _open();
   }
 
   @override
@@ -43,7 +47,7 @@ class RecorderScreenState extends State<RecorderScreen> {
       _finder.load,
       onError: 'The recordings could not be opened.',
     );
-    await _recover('An unsaved recording is back in the Recorder.');
+    await _recover(_recovered);
     if (mounted) _texts.goOn().ignore();
   }
 
@@ -54,6 +58,9 @@ class RecorderScreenState extends State<RecorderScreen> {
   Future<void> _record() async {
     if (!_recorder.isIdle) return closeEntries(context);
     if (!await askForMicrophone(context) || !mounted) return;
+    await _opening;
+    await _recover(_recovered);
+    if (!mounted) return;
     closeEntries(context);
     await attempt(context, () async {
       await _recorder.start();

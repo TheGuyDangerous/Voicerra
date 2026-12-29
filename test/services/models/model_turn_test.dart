@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:voicerra/services/models/large_model.dart';
 import 'package:voicerra/services/models/model_turn.dart';
 
-class _Model implements LargeModel {
+class _Model extends LargeModel {
   final Completer<void> left = Completer();
   bool isAsked = false;
 

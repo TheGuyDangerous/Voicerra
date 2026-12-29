@@ -1,7 +1,7 @@
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/screens/texts/text_screen.dart';
-import 'package:voicerra/services/texts/text_library.dart';
+import 'package:voicerra/screens/translation/live_translation.dart';
 import 'package:voicerra/widgets/common/by_look.dart';
 import 'package:voicerra/widgets/common/header_button.dart';
 import 'package:voicerra/widgets/common/page_frame.dart';
@@ -14,30 +14,30 @@ import 'package:voicerra/widgets/texts/studio/recent_card.dart';
 
 Future<void> openAllTexts(
   BuildContext context,
-  TextLibrary library,
+  LiveTranslation live,
   ValueChanged<BuildContext> onOpenFile,
 ) {
   return Navigator.of(context).push(
     ListRoute(
-      builder: (_) => AllTextsScreen(library: library, onOpenFile: onOpenFile),
+      builder: (_) => AllTextsScreen(live: live, onOpenFile: onOpenFile),
     ),
   );
 }
 
 class AllTextsScreen extends StatelessWidget {
-  final TextLibrary library;
+  final LiveTranslation live;
   final ValueChanged<BuildContext> onOpenFile;
 
   const AllTextsScreen({
     super.key,
-    required this.library,
+    required this.live,
     required this.onOpenFile,
   });
 
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: library,
+      listenable: live.library,
       builder: (context, _) => SplitPage(
         hint: const EntryHint(
           icon: Iconsax.document_text_copy,
@@ -51,17 +51,17 @@ class AllTextsScreen extends StatelessWidget {
             onTap: () => onOpenFile(context),
           ),
           children: [
-            for (final text in library.texts)
+            for (final text in live.library.texts)
               ChosenRow(
                 entry: text.id,
                 child: ByLook(
                   calm: TextRow(
                     text: text,
-                    onTap: () => openText(context, text, library: library),
+                    onTap: () => openText(context, text, live),
                   ),
                   studio: RecentCard(
                     text: text,
-                    onTap: () => openText(context, text, library: library),
+                    onTap: () => openText(context, text, live),
                   ),
                 ),
               ),

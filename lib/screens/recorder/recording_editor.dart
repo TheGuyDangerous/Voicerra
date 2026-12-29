@@ -60,7 +60,7 @@ class RecordingEditor {
     );
     await target.setLastModified(recording.recordedAt);
     final wasWaiting = await texts.stop(recording);
-    final text = library.textOf(recording);
+    final text = library.textOf(library.at(recording.file) ?? recording);
     await target.rename(recording.file.path);
     final next = await library.update(
       recording,

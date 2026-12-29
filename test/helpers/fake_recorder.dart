@@ -24,6 +24,8 @@ class FakeRecorder {
   File get draft => File('${folder.path}/draft.wav');
   Directory get saved => Directory('${folder.path}/audios');
   Iterable<String> get calls => _calls.map((call) => call.method);
+  Map<Object?, Object?> get config =>
+      _calls.firstWhere((call) => call.method == 'start').arguments as Map;
 
   void pauseBySystem() => _events?.success(0);
 

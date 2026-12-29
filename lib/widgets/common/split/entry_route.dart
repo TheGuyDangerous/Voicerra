@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/utils/window_layout.dart';
+import 'package:voicerra/widgets/common/split/covered_entry.dart';
 import 'package:voicerra/widgets/common/split/entry_barrier.dart';
 import 'package:voicerra/widgets/common/split/entry_place.dart';
 import 'package:voicerra/widgets/common/split/list_route.dart';
@@ -13,7 +14,10 @@ class EntryRoute<T> extends MaterialPageRoute<T> {
     required this.list,
     required this.isFirstEntry,
     required WidgetBuilder builder,
-  }) : super(builder: (context) => EntryPlace(child: builder(context)));
+  }) : super(
+         builder: (context) =>
+             EntryPlace(child: CoveredEntry(child: builder(context))),
+       );
 
   @override
   bool get opaque => !isBeside;

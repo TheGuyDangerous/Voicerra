@@ -5,8 +5,8 @@ import 'package:voicerra/widgets/common/page_frame.dart';
 import 'package:voicerra/widgets/made_audio/calm/audio_dock.dart';
 import 'package:voicerra/widgets/made_audio/calm/player_button.dart';
 import 'package:voicerra/widgets/made_audio/share_button.dart';
-import 'package:voicerra/widgets/recording/calm/recording_line.dart';
 import 'package:voicerra/widgets/recording/recording_actions.dart';
+import 'package:voicerra/widgets/recording/recording_line.dart';
 import 'package:voicerra/widgets/recording/text/recording_text.dart';
 
 class CalmRecording extends StatelessWidget {
@@ -36,10 +36,7 @@ class CalmRecording extends StatelessWidget {
           child: const Icon(Iconsax.scissor_1_copy, size: 24),
         ),
       ),
-      sliver: RecordingText(
-        controller: controller,
-        onWriteText: actions.onWriteText,
-      ),
+      sliver: RecordingText(controller: controller, actions: actions),
       children: [
         RecordingLine(
           recording: recording,

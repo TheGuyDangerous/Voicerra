@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/models/saved_text.dart';
 import 'package:voicerra/screens/home/listening_controller.dart';
 import 'package:voicerra/screens/texts/file_transcriber.dart';
+import 'package:voicerra/screens/translation/live_translation.dart';
 import 'package:voicerra/services/speech/speech_settings.dart';
 import 'package:voicerra/widgets/common/by_look.dart';
 import 'package:voicerra/widgets/common/split/aside_page.dart';
@@ -15,6 +16,7 @@ import 'package:voicerra/widgets/home/studio/studio_home.dart';
 
 class HomeColumns extends StatelessWidget {
   final ListeningController controller;
+  final LiveTranslation translation;
   final List<SavedText> texts;
   final FileTranscriber? job;
   final ScrollController scroll;
@@ -23,6 +25,7 @@ class HomeColumns extends StatelessWidget {
   const HomeColumns({
     super.key,
     required this.controller,
+    required this.translation,
     required this.texts,
     required this.job,
     required this.scroll,
@@ -38,6 +41,7 @@ class HomeColumns extends StatelessWidget {
         calm: CalmHome(
           controller: controller,
           language: language,
+          translation: translation,
           texts: texts,
           job: job,
           scroll: scroll,
@@ -46,6 +50,7 @@ class HomeColumns extends StatelessWidget {
         studio: StudioHome(
           controller: controller,
           language: language,
+          translation: translation,
           texts: texts,
           job: job,
           scroll: scroll,

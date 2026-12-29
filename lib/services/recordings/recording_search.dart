@@ -3,11 +3,9 @@ import 'package:voicerra/services/recordings/recording_library.dart';
 
 class RecordingSearch {
   final RecordingLibrary library;
-  final Map<int, String> _words = {};
+  final Expando<String> _words = Expando();
 
-  RecordingSearch(this.library) {
-    library.texts.addListener(_words.clear);
-  }
+  RecordingSearch(this.library);
 
   Future<List<Recording>> find(String input) async {
     final words = input.trim().toLowerCase();
@@ -25,12 +23,10 @@ class RecordingSearch {
   Future<String> _wordsOf(Recording recording) async {
     final text = library.textOf(recording);
     if (text == null) return '';
-    final known = _words[text.id];
+    final known = _words[text];
     if (known != null) return known;
     final pieces = await library.texts.piecesOf(text);
     final words = pieces.map((piece) => piece.text).join(' ').toLowerCase();
-    return _words[text.id] = words;
+    return _words[text] = words;
   }
-
-  void dispose() => library.texts.removeListener(_words.clear);
 }

@@ -69,8 +69,7 @@ void main() {
       await tester.tap(find.text('Whales'));
       await pumpFiles(tester);
       expect(find.byType(RunningRecording), findsNothing);
-      expect(find.text('Tap to record'), findsNothing);
-      expect(find.text('New recording'), findsNothing);
+      expect(find.byTooltip('Start recording'), findsNothing);
 
       await tester.tap(find.textContaining(RegExp('^Recording')));
       await tester.pumpAndSettle();
@@ -84,6 +83,8 @@ void main() {
     await tab.open(tester, size: sideways, look: Look.studio);
     await tester.tap(find.text('Whales'));
     await pumpFiles(tester);
+    await tester.tap(find.byTooltip('More'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Delete'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Yes'));

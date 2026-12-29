@@ -34,7 +34,8 @@ class SettingsScreenState extends State<SettingsScreen> {
     super.dispose();
   }
 
-  void _chooseLook() => showPanel(context, const LookSheet(), entry: 'look');
+  void _chooseLook() =>
+      showPanel<void>(context, const LookSheet(), entry: 'look');
 
   void _chooseLanguage() {
     if (WindowLayout.of(context) != WindowLayout.wide) {
@@ -44,14 +45,14 @@ class SettingsScreenState extends State<SettingsScreen> {
     final panel = SpokenLanguageSheet(
       onSelected: SpeechSettings.instance.choose,
     );
-    showPanel(context, panel, entry: 'language');
+    showPanel<void>(context, panel, entry: 'language');
   }
 
   void _showContributors() =>
-      showPanel(context, const ContributorsSheet(), entry: 'people');
+      showPanel<void>(context, const ContributorsSheet(), entry: 'people');
 
   void _showModel(PhoneModel model) {
-    showPanel(
+    showPanel<void>(
       context,
       ModelSheet(
         model: model,

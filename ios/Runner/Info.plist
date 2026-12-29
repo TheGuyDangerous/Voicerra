@@ -26,6 +26,8 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Voicerra uses Face ID to unlock your notes.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Voicerra records audio for voice notes and transcribes what you say.</string>
 	<key>UIBackgroundModes</key>

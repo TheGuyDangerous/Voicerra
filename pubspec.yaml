@@ -23,6 +23,9 @@ dependencies:
   iconsax_flutter: ^1.0.1
   intl: ^0.20.3
   just_audio: ^0.10.6
+  llamadart: 0.38.0
+  llamadart_llama_cpp_flutter: 0.38.0
+  local_auth: ^3.0.4
   material_color_utilities: ^0.13.0
   material_ui: ^1.14.0
   package_info_plus: ^10.2.2
@@ -35,7 +38,6 @@ dependencies:
   sherpa_onnx: 2.0.4
   sqflite: ^2.4.8
   stop_watch_timer: ^3.2.2
-  translator: ^1.0.4+1
   url_launcher: ^6.3.3
   wakelock_plus: ^1.8.2
 
@@ -44,6 +46,15 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   sqflite_common_ffi: ^2.4.8
+
+hooks:
+  user_defines:
+    llamadart:
+      llamadart_native_runtimes: [llama_cpp]
+      llamadart_native_backends:
+        platforms:
+          android-arm64: [cpu]
+          android-x64: [cpu]
 
 flutter:
   uses-material-design: true

@@ -4,6 +4,7 @@ import 'package:voicerra/models/saved_text.dart';
 import 'package:voicerra/models/spoken_language.dart';
 import 'package:voicerra/screens/home/listening_controller.dart';
 import 'package:voicerra/screens/texts/file_transcriber.dart';
+import 'package:voicerra/screens/translation/live_translation.dart';
 import 'package:voicerra/utils/window_layout.dart';
 import 'package:voicerra/widgets/common/page_frame.dart';
 import 'package:voicerra/widgets/home/home_actions.dart';
@@ -18,6 +19,7 @@ import 'package:voicerra/widgets/home/studio/ready_stage.dart';
 class StudioHome extends StatelessWidget {
   final ListeningController controller;
   final SpokenLanguage language;
+  final LiveTranslation translation;
   final List<SavedText> texts;
   final FileTranscriber? job;
   final ScrollController scroll;
@@ -27,6 +29,7 @@ class StudioHome extends StatelessWidget {
     super.key,
     required this.controller,
     required this.language,
+    required this.translation,
     required this.texts,
     required this.job,
     required this.scroll,
@@ -52,13 +55,18 @@ class StudioHome extends StatelessWidget {
           HeardCard(
             chosen: language,
             transcript: transcript,
-            onTap: actions.onLanguage,
+            translation: translation,
+            actions: actions,
           ),
           for (final piece in transcript.pieces) LiveText(settled: piece.text),
           LiveText(fresh: transcript.running),
         ] else ...[
           ReadyStage(language: language, onTap: actions.onListen),
-          HomeDesk(language: language, actions: actions),
+          HomeDesk(
+            language: language,
+            translation: translation,
+            actions: actions,
+          ),
           if (!isWide) LastDone(texts: texts, job: job, actions: actions),
         ],
       ],

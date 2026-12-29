@@ -27,12 +27,9 @@ class WavWriter {
   }
 
   Future<void> close({List<AudioTag> tags = const []}) async {
-    await _file.writeFrom(wavTags(tags));
-    final length = await _file.position();
     await _file.setPosition(0);
     await _file.writeFrom(WavHeader.build(_format, _audioLength));
-    await _file.setPosition(4);
-    await _file.writeFrom(WavHeader.sizeField(length - 8));
+    await writeWavTags(_file, tags);
     await _file.close();
   }
 }

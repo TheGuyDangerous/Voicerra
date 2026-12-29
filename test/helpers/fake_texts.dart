@@ -5,6 +5,7 @@ import 'package:voicerra/services/texts/texts_database.dart';
 
 class FakeTexts extends TextsDatabase {
   final Map<int, (SavedText, List<SpeechPiece>)> saved = {};
+  int reads = 0;
 
   void put(SavedText text, [List<SpeechPiece> pieces = const []]) =>
       saved[text.id] = (text, pieces);
@@ -16,7 +17,10 @@ class FakeTexts extends TextsDatabase {
   }
 
   @override
-  Future<List<SpeechPiece>> readPieces(int id) async => saved[id]!.$2;
+  Future<List<SpeechPiece>> readPieces(int id) async {
+    reads++;
+    return saved[id]!.$2;
+  }
 
   @override
   Future<void> save(SavedText text, List<SpeechPiece> pieces, int from) async =>

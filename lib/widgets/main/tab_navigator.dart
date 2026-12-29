@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/models/app_tab.dart';
 import 'package:voicerra/widgets/common/split/list_route.dart';
+import 'package:voicerra/widgets/notes/lock/notes_gate.dart';
 
 class TabNavigator extends StatelessWidget {
   final GlobalKey<NavigatorState> navigatorKey;
@@ -23,10 +24,12 @@ class TabNavigator extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final pages = Navigator(key: navigatorKey, onGenerateRoute: _firstRoute);
+
     return NavigatorPopHandler<void>(
       enabled: isSelected,
       onPopWithResult: (_) => navigatorKey.currentState?.maybePop(),
-      child: Navigator(key: navigatorKey, onGenerateRoute: _firstRoute),
+      child: tab.isLockable ? NotesGate(child: pages) : pages,
     );
   }
 }

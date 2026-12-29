@@ -18,6 +18,7 @@ class RecordingJob extends FileTranscriber {
          ),
          sound: SoundFile(recording.file.path),
          keepsScreenOn: false,
+         language: recording.details.language,
        );
 
   RecordingStep get nextStep => switch (message) {

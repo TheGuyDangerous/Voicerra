@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:record/record.dart';
 import 'package:voicerra/screens/recorder/recorder_screen.dart';
 
 import '../helpers/app_driver.dart';
@@ -30,6 +31,18 @@ void main() {
 
     expect(recorder.calls, isNot(contains('pause')));
     expect(find.text('Pause'), findsOneWidget);
+  }, variant: TargetPlatformVariant.mobile());
+
+  testWidgets('sound of other apps does not pause it on Android', (
+    tester,
+  ) async {
+    final recorder = await hideWhileRecording(tester, isServiceOn: true);
+
+    final isAndroid = defaultTargetPlatform == TargetPlatform.android;
+    final mode = isAndroid
+        ? AudioInterruptionMode.none
+        : AudioInterruptionMode.pauseResume;
+    expect(recorder.config['audioInterruption'], mode.index);
   }, variant: TargetPlatformVariant.mobile());
 
   testWidgets('it pauses when Android does not let it go on', (tester) async {

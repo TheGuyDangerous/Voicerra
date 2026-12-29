@@ -18,6 +18,7 @@ class RecordButton extends StatelessWidget {
       icon: FluentIcons.record_12_regular,
       tooltip: isRecording ? 'Show the recording' : 'Start recording',
       isMainAction: !isRecording,
+      isActive: !isRecording,
       onTap: onTap,
     );
   }

@@ -1,19 +1,23 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/models/listening_step.dart';
 import 'package:voicerra/screens/home/listening_controller.dart';
+import 'package:voicerra/screens/main/show_tab.dart';
 import 'package:voicerra/screens/recorder/recording_texts.dart';
 import 'package:voicerra/screens/texts/all_texts_screen.dart';
 import 'package:voicerra/screens/texts/file_controller.dart';
 import 'package:voicerra/screens/texts/text_screen.dart';
-import 'package:voicerra/screens/translate/translate_screen.dart';
+import 'package:voicerra/screens/translation/live_translation.dart';
 import 'package:voicerra/services/speech/speech_settings.dart';
+import 'package:voicerra/services/translation/translation_support.dart';
 import 'package:voicerra/widgets/home/home_actions.dart';
 import 'package:voicerra/widgets/home/home_columns.dart';
 import 'package:voicerra/widgets/languages/language_sheet.dart';
+import 'package:voicerra/widgets/languages/reading_language.dart';
 
 class HomeView extends StatelessWidget {
   final ListeningController controller;
   final FileController files;
+  final LiveTranslation translation;
   final ScrollController scroll;
   final VoidCallback onListen;
   final ValueChanged<BuildContext> onOpenFile;
@@ -22,6 +26,7 @@ class HomeView extends StatelessWidget {
     super.key,
     required this.controller,
     required this.files,
+    required this.translation,
     required this.scroll,
     required this.onListen,
     required this.onOpenFile,
@@ -32,33 +37,32 @@ class HomeView extends StatelessWidget {
     controller.library,
     files,
     SpeechSettings.instance,
+    translation,
     RecordingTexts.instance,
   ]);
 
   Future<void> _chooseLanguage(BuildContext context) async {
-    final isChanged = await chooseSpokenLanguage(context);
-    if (isChanged && controller.isOn) await controller.restart();
+    if (!await chooseSpokenLanguage(context)) return;
+    if (controller.isOn) await controller.restart();
   }
 
   HomeActions _actions(BuildContext context) {
-    final library = controller.library;
     return HomeActions(
       onListen: onListen,
       onOpenFile: () => onOpenFile(context),
       onLanguage: () => _chooseLanguage(context),
-      onTranslate: () => Navigator.of(
-        context,
-      ).push(MaterialPageRoute<void>(builder: (_) => const TranslateScreen())),
-      onText: (text) => openText(context, text, library: library),
-      onJob: (job) =>
-          openText(context, job.writer.text, library: library, job: job),
-      onAllTexts: () => openAllTexts(context, library, onOpenFile),
+      onReadingLanguage: TranslationSupport.isAvailable
+          ? () => chooseLiveLanguage(context, translation)
+          : null,
+      onReadAloud: () => showTab(context, 'Voice'),
+      onText: (text) => openText(context, text, translation),
+      onJob: (job) => openText(context, job.writer.text, translation, job: job),
+      onAllTexts: () => openAllTexts(context, translation, onOpenFile),
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    final library = controller.library;
     final actions = _actions(context);
 
     return ListenableBuilder(
@@ -71,11 +75,11 @@ class HomeView extends StatelessWidget {
           recorded?.writer.id,
           if (controller.step != ListeningStep.off) controller.writer?.id,
         };
-        final texts = library.texts
-            .where((text) => !hidden.contains(text.id))
-            .toList();
+        final texts = controller.library.texts.toList()
+          ..removeWhere((text) => hidden.contains(text.id));
         return HomeColumns(
           controller: controller,
+          translation: translation,
           texts: texts,
           job: job,
           scroll: scroll,

@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/screens/main/app_tabs.dart';
 import 'package:voicerra/screens/main/main_screen.dart';
+import 'package:voicerra/screens/notes/note_pages.dart';
 import 'package:voicerra/widgets/main/main_frame.dart';
 
 class MainScreenState extends State<MainScreen> {
@@ -10,16 +11,27 @@ class MainScreenState extends State<MainScreen> {
   ];
   int _selectedIndex = 0;
 
-  void _select(int index) {
+  @override
+  void initState() {
+    super.initState();
+    NotePages.instance.isInNotes = false;
+  }
+
+  void _show(int index) {
+    NotePages.instance.isInNotes = appTabs[index].isLockable;
+    setState(() => _selectedIndex = index);
+  }
+
+  void select(int index) {
     if (index == _selectedIndex) {
       _navigators[index].currentState?.popUntil((route) => route.isFirst);
     }
-    setState(() => _selectedIndex = index);
+    _show(index);
   }
 
   void _openHome() {
     _navigators[0].currentState?.popUntil((route) => route.isFirst);
-    setState(() => _selectedIndex = 0);
+    _show(0);
   }
 
   @override
@@ -37,7 +49,7 @@ class MainScreenState extends State<MainScreen> {
         tabs: appTabs,
         navigators: _navigators,
         selectedIndex: _selectedIndex,
-        onSelected: _select,
+        onSelected: select,
         onOpenHome: _openHome,
       ),
     );

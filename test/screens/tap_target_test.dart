@@ -28,8 +28,8 @@ void main() {
       await tester.tapAt(const Offset(20, 20));
       await tester.pumpAndSettle();
 
-      await openTab(tester, 'Home');
-      await tester.tap(find.textContaining('Translate'));
+      await openTab(tester, 'Notes');
+      await tester.tap(find.byTooltip('New note'));
       await tester.pumpAndSettle();
       final arrow = tester.getSize(find.bySemanticsLabel('Back'));
       expect(arrow.shortestSide, greaterThanOrEqualTo(48));

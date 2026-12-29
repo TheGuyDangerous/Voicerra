@@ -2,12 +2,15 @@ import 'dart:io';
 
 import 'package:voicerra/models/recording_details.dart';
 import 'package:voicerra/screens/recorder/recording_texts.dart';
+import 'package:voicerra/screens/translation/live_translation.dart';
 import 'package:voicerra/services/recordings/recording_library.dart';
 import 'package:voicerra/services/recordings/recordings_database.dart';
-import 'package:voicerra/services/texts/text_library.dart';
+import 'package:voicerra/services/translation/translation_engine.dart';
 
 import 'fake_engine.dart';
 import 'fake_texts.dart';
+import 'fake_translations.dart';
+import 'fake_translator.dart';
 import 'installed_model.dart';
 import 'wav_bytes.dart';
 
@@ -34,9 +37,17 @@ class RecordingsDriver {
   final FakeStore models;
   late final RecordingLibrary library = RecordingLibrary(
     rows,
-    TextLibrary(savedTexts),
+    fakeLibrary(savedTexts),
   );
   late final RecordingTexts texts = newTexts();
+  final FakeTranslator translator = FakeTranslator();
+  late final LiveTranslation live = LiveTranslation(
+    library: library.texts,
+    engine: TranslationEngine(
+      file: () async => '',
+      load: (_) async => translator,
+    ),
+  );
 
   RecordingsDriver({bool hasModel = true})
     : models = FakeStore(isReady: hasModel);

@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:voicerra/screens/translate/translate_screen.dart';
+import 'package:voicerra/screens/voice/voice_screen.dart';
 import 'package:voicerra/widgets/common/app_sheet.dart';
 import 'package:voicerra/widgets/main/bottom_bar.dart';
 import 'package:voicerra/widgets/main/side_bar.dart';
@@ -25,14 +25,13 @@ void main() {
 
   testWidgets('turning keeps the open page and the typed text', (tester) async {
     await pumpApp(tester);
-    await tester.tap(find.text('Translate a text'));
-    await tester.pumpAndSettle();
+    await openTab(tester, 'Voice');
     await tester.enterText(find.byType(TextField), 'Good morning');
-    final page = tester.state(find.byType(TranslateScreen));
+    final page = tester.state(find.byType(VoiceScreen));
 
     for (final size in [upright, sideways, const Size(915, 412), phone]) {
       await resize(tester, size);
-      expect(tester.state(find.byType(TranslateScreen)), page);
+      expect(tester.state(find.byType(VoiceScreen)), page);
       expect(find.text('Good morning'), findsOneWidget);
     }
   });

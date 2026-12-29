@@ -5,10 +5,16 @@ import 'package:voicerra/widgets/common/studio/studio_card.dart';
 import 'package:voicerra/widgets/texts/studio/text_line.dart';
 
 class TextCard extends StatelessWidget {
+  final String label;
   final List<SpeechPiece> pieces;
   final VoidCallback? onCopy;
 
-  const TextCard({super.key, required this.pieces, required this.onCopy});
+  const TextCard({
+    super.key,
+    required this.label,
+    required this.pieces,
+    required this.onCopy,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +34,7 @@ class TextCard extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    'As spoken',
+                    label,
                     style: theme.textTheme.titleSmall?.copyWith(color: color),
                   ),
                 ),

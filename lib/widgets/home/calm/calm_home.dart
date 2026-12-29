@@ -4,6 +4,7 @@ import 'package:voicerra/models/saved_text.dart';
 import 'package:voicerra/models/spoken_language.dart';
 import 'package:voicerra/screens/home/listening_controller.dart';
 import 'package:voicerra/screens/texts/file_transcriber.dart';
+import 'package:voicerra/screens/translation/live_translation.dart';
 import 'package:voicerra/utils/window_layout.dart';
 import 'package:voicerra/widgets/common/page_frame.dart';
 import 'package:voicerra/widgets/home/calm/home_sentence.dart';
@@ -17,6 +18,7 @@ import 'package:voicerra/widgets/home/listen_button.dart';
 class CalmHome extends StatelessWidget {
   final ListeningController controller;
   final SpokenLanguage language;
+  final LiveTranslation translation;
   final List<SavedText> texts;
   final FileTranscriber? job;
   final ScrollController scroll;
@@ -26,6 +28,7 @@ class CalmHome extends StatelessWidget {
     super.key,
     required this.controller,
     required this.language,
+    required this.translation,
     required this.texts,
     required this.job,
     required this.scroll,
@@ -50,6 +53,7 @@ class CalmHome extends StatelessWidget {
         if (isLive) ...[
           LiveSentence(
             language: language,
+            translation: translation,
             transcript: transcript,
             onLanguage: actions.onLanguage,
           ),
@@ -58,7 +62,11 @@ class CalmHome extends StatelessWidget {
           if (transcript.running.isNotEmpty)
             SpokenText(text: transcript.running),
         ] else ...[
-          HomeSentence(language: language, actions: actions),
+          HomeSentence(
+            language: language,
+            translation: translation,
+            actions: actions,
+          ),
           if (!isWide) LatestTexts(texts: texts, job: job, actions: actions),
         ],
       ],

@@ -2,8 +2,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/models/app_tab.dart';
 import 'package:voicerra/screens/recorder/recorder_screen.dart';
+import 'package:voicerra/screens/voice/voice_pages.dart';
 import 'package:voicerra/theme/look.dart';
 import 'package:voicerra/widgets/main/tab_navigator.dart';
+import 'package:voicerra/widgets/recording/recording_view.dart';
 
 import 'app_driver.dart';
 import 'fake_player.dart';
@@ -40,6 +42,15 @@ class RecorderTab {
 
   Future<void> record(WidgetTester tester) async {
     await tester.tap(find.byTooltip('Start recording'));
+    await pumpFiles(tester);
+  }
+
+  Future<void> read(WidgetTester tester, String words) async {
+    openVoice(
+      tester.element(find.byType(RecordingView)),
+      'Whales',
+      words,
+    ).ignore();
     await pumpFiles(tester);
   }
 }

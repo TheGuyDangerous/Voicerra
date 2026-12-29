@@ -2,14 +2,17 @@ import 'package:flutter/foundation.dart';
 import 'package:voicerra/models/saved_text.dart';
 import 'package:voicerra/models/speech_piece.dart';
 import 'package:voicerra/services/texts/texts_database.dart';
+import 'package:voicerra/services/texts/translations.dart';
 
 class TextLibrary with ChangeNotifier {
   static final TextLibrary instance = TextLibrary(TextsDatabase());
 
   final TextsDatabase _database;
+  final Translations translations;
   List<SavedText> texts = [];
 
-  TextLibrary(this._database);
+  TextLibrary(this._database, {Translations? translations})
+    : translations = translations ?? Translations(_database);
 
   Future<void> load() async {
     texts = await _database.readTexts();

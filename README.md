@@ -2,13 +2,13 @@
 
 # Voicerra
 
-Voicerra writes down what you say, reads texts aloud and keeps your notes. Speech and voices work on the phone, without internet and without an account.
+Voicerra writes down what you say, reads texts aloud and keeps your notes. Speech, voices and translation work on the device, without internet and without an account.
 
 ![Release](https://img.shields.io/github/v/release/TheGuyDangerous/Voicerra) ![Downloads](https://img.shields.io/github/downloads/TheGuyDangerous/Voicerra/total) [![Build](https://github.com/TheGuyDangerous/Voicerra/actions/workflows/flutter-ci.yml/badge.svg)](https://github.com/TheGuyDangerous/Voicerra/actions/workflows/flutter-ci.yml) [![GitHub stars](https://img.shields.io/github/stars/TheGuyDangerous/Voicerra.svg?style=social&label=Star)](https://github.com/TheGuyDangerous/Voicerra)
 
 ## Listen
 
-Tap and talk. It writes 28 languages, finds the language by itself and listens until you stop it. It also writes the text of an audio file.
+Tap and talk. It writes 28 languages, finds the language by itself and listens until you stop it. It also writes the text of an audio file, and it turns every text into one of 102 languages if you want.
 
 ![Home, listening and a transcript](docs/pictures/listen.png)
 
@@ -17,7 +17,7 @@ Tap and talk. It writes 28 languages, finds the language by itself and listens u
 - **Voice** reads any text in 31 languages and saves it as an audio file. You can also make a voice of your own, by reading a short text aloud.
 - **Notes** can be typed or spoken. They save by themselves, and you can search and star them.
 - **Recorder** records in high quality.
-- **Translate** turns a typed text into English. This is the one part that still needs internet.
+- **Translation** turns a spoken text or the text of an audio file into the language you choose, on the device. It starts when you stop talking, and the original is one tap away.
 
 ![Voice, notes and one note](docs/pictures/voice-and-notes.png)
 
@@ -31,29 +31,29 @@ Calm puts one sentence at the top of each page. Studio puts everything on cards.
 
 ## Install
 
-**Android:** take the APK from the [releases](https://github.com/TheGuyDangerous/Voicerra/releases) and open it on the phone. The pictures show the newest code. It comes with the next release.
+**Android:** take the APK from the [releases](https://github.com/TheGuyDangerous/Voicerra/releases) and open it on the device. The pictures show the newest code. It comes with the next release.
 
 **iPhone:** there is no version in the App Store. Build it from the source, see below.
 
 You need
-- Android 7 or later, or iOS 15 or later
-- About 1 GB of free storage for the speech model. It runs best with more than 6 GB of memory.
+- Android 7 or later, or iOS 16.4 or later
+- About 1 GB of free storage for the speech model, and 600 MB more for translation. It runs best with more than 6 GB of memory.
 - Internet once, to download a model
 
 ## Models
 
-Voicerra asks before it downloads a model. After that the model works on the phone.
+Voicerra asks before it downloads a model. After that the model works on the device.
 
 ### Speech to text
 
-The app downloads its speech model (about 650 MB) once, when you first need it. After that speech becomes text on the phone and no audio leaves it.
+The app downloads its speech model (about 650 MB) once, when you first need it. After that speech becomes text on the device and no audio leaves it.
 
 - [Nemotron 3.5 ASR Streaming](https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b) by NVIDIA, OpenMDW-1.1. It writes 28 languages, such as English, Hindi, Chinese, Vietnamese and Spanish.
 - [Silero VAD](https://github.com/snakers4/silero-vad), MIT, finds the pauses.
 
 ### Text to voice
 
-The Voice tab reads a text aloud. It asks for a model when you need it, and then works on the phone.
+The Voice tab reads a text aloud. It asks for a model when you need it, and then works on the device.
 
 - [Supertonic 3](https://huggingface.co/Supertone/supertonic-3) by Supertone (139 MB), OpenRAIL-M with rules for its use. 10 voices and 31 languages, Hindi and English too. No Chinese yet.
 - [Pocket TTS](https://huggingface.co/kyutai/pocket-tts) by Kyutai (189 MB), CC BY 4.0. It reads English in your own voice.
@@ -61,9 +61,16 @@ The Voice tab reads a text aloud. It asks for a model when you need it, and then
 
 You make your own voice by reading a shown text aloud in the app. The app checks that you said it, and it never takes a file. Every made file carries a tag that a machine made the voice.
 
-### Engine
+### Translation
 
-- [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx), Apache-2.0, runs both with ONNX Runtime, MIT.
+The app asks for this model when you choose a language to read. Without it every text stays as spoken.
+
+- [Hy-MT3 1.8B](https://huggingface.co/tencent/Hy-MT3-1.8B) by Tencent (578 MB), Apache-2.0. It knows 102 languages. On Android it needs a 64-bit device with Android 9 or later.
+
+### Engines
+
+- [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx), Apache-2.0, runs the speech and voice models with ONNX Runtime, MIT.
+- [llama.cpp](https://github.com/ggml-org/llama.cpp), MIT, runs the translation model through [llamadart](https://github.com/leehack/llamadart), MIT.
 
 ## Build it yourself
 
@@ -76,7 +83,7 @@ flutter pub get
 flutter run
 ```
 
-`tool/speech_check.dart` tries the speech engine on a Mac without a phone. `python3 tool/generate_icons.py` makes the app icons from `assets/images/icon.png`.
+`tool/speech_check.dart` tries the speech engine on a Mac without a phone, `tool/translation_check.dart` the translation. `python3 tool/generate_icons.py` makes the app icons from `assets/images/icon.png`.
 
 ## Help
 

@@ -58,6 +58,10 @@ void main() {
     await pumpEventQueue();
     expect(controller.isInterrupted, isTrue);
 
+    await controller.pause();
+    expect(recorder.calls.last, 'pause');
+    expect(controller.isInterrupted, isFalse);
+
     await controller.resume();
     await pumpEventQueue();
     expect(controller.isRecording, isTrue);

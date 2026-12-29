@@ -7,6 +7,7 @@ import 'package:voicerra/widgets/common/by_look.dart';
 import 'package:voicerra/widgets/common/split/entry_hint.dart';
 import 'package:voicerra/widgets/common/split/split_page.dart';
 import 'package:voicerra/widgets/recorder/calm/calm_recordings.dart';
+import 'package:voicerra/widgets/recorder/empty/empty_recorder.dart';
 import 'package:voicerra/widgets/recorder/recorder_actions.dart';
 import 'package:voicerra/widgets/recorder/running_recording.dart';
 import 'package:voicerra/widgets/recorder/studio/studio_recordings.dart';
@@ -31,6 +32,9 @@ class RecorderView extends StatelessWidget {
       listenable: Listenable.merge([recorder, finder, texts]),
       builder: (context, _) {
         final isRecording = !recorder.isIdle;
+        if (!isRecording && finder.isEmpty) {
+          return EmptyRecorder(onRecord: actions.onRecord);
+        }
         return SplitPage(
           hint: const EntryHint(
             icon: Iconsax.sound_copy,

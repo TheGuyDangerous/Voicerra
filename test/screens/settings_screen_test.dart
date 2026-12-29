@@ -22,17 +22,26 @@ void main() {
   });
 
   testWidgets('shows the version and the state of the model', (tester) async {
-    await pumpScreen(tester, const SettingsScreen());
+    await pumpScreen(
+      tester,
+      const SettingsScreen(),
+      size: const Size(393, 1250),
+    );
     await pumpFiles(tester);
 
     expect(find.text('Version 5.0.0'), findsOneWidget);
     expect(find.text('Not on this device, 652.3 MB'), findsOneWidget);
     expect(find.text('Not on this device, 138.6 MB'), findsOneWidget);
-    expect(find.text('Download'), findsNWidgets(4));
+    expect(find.text('Not on this device, 578.5 MB'), findsOneWidget);
+    expect(find.text('Download'), findsNWidgets(5));
   });
 
   testWidgets('keeps the chosen language', (tester) async {
-    await pumpScreen(tester, const SettingsScreen());
+    await pumpScreen(
+      tester,
+      const SettingsScreen(),
+      size: const Size(393, 1100),
+    );
     await pumpFiles(tester);
 
     await tester.tap(find.text('28 languages'));

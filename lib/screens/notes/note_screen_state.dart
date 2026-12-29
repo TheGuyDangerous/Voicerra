@@ -5,6 +5,7 @@ import 'package:voicerra/screens/home/phone_listening.dart';
 import 'package:voicerra/screens/notes/delete_note.dart';
 import 'package:voicerra/screens/notes/note_controller.dart';
 import 'package:voicerra/screens/notes/note_screen.dart';
+import 'package:voicerra/screens/voice/voice_pages.dart';
 import 'package:voicerra/services/notes_library.dart';
 import 'package:voicerra/utils/app_hidden.dart';
 import 'package:voicerra/utils/clipboard.dart';
@@ -82,6 +83,7 @@ class NoteScreenState extends State<NoteScreen> {
       isNew: widget.note == null && !widget.startsListening,
       actions: NoteActions(
         onListen: _toggleListening,
+        onRead: () => openVoice(context, _controller.fields.title.text, _text),
         onCopy: () => copyToClipboard(_text),
         onShare: () =>
             shareText(context, _text, title: _controller.fields.title.text),

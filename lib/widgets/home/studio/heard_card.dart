@@ -2,49 +2,50 @@ import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/models/heard_language.dart';
 import 'package:voicerra/models/spoken_language.dart';
 import 'package:voicerra/models/transcript.dart';
-import 'package:voicerra/widgets/common/studio/label_line.dart';
-import 'package:voicerra/widgets/common/studio/studio_card.dart';
-import 'package:voicerra/widgets/languages/language_disc.dart';
+import 'package:voicerra/screens/translation/live_translation.dart';
+import 'package:voicerra/widgets/home/home_actions.dart';
+import 'package:voicerra/widgets/languages/language_half.dart';
+import 'package:voicerra/widgets/languages/language_pair.dart';
+import 'package:voicerra/widgets/languages/reading_language.dart';
 
 class HeardCard extends StatelessWidget {
   final SpokenLanguage chosen;
   final Transcript transcript;
-  final VoidCallback onTap;
+  final LiveTranslation translation;
+  final HomeActions actions;
 
   const HeardCard({
     super.key,
     required this.chosen,
     required this.transcript,
-    required this.onTap,
+    required this.translation,
+    required this.actions,
   });
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final heard = HeardLanguage(chosen: chosen, found: transcript.language);
+    final notes = [
+      heard.source,
+      ?translation.promise,
+      if (transcript.isEmpty) HeardLanguage.hint,
+    ];
 
-    return StudioCard(
-      onTap: onTap,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 12,
-        children: [
-          Row(
-            spacing: 12,
-            children: [
-              LanguageDisc(language: heard.language),
-              Expanded(
-                child: LabelLine(
-                  label: heard.source,
-                  name: heard.language.name,
-                ),
-              ),
-            ],
-          ),
-          if (transcript.isEmpty)
-            Text(HeardLanguage.hint, style: theme.textTheme.titleSmall),
-        ],
+    return LanguagePair(
+      spoken: LanguageHalf(
+        label: 'Heard',
+        language: heard.language,
+        onTap: actions.onLanguage,
       ),
+      reading: actions.onReadingLanguage == null
+          ? null
+          : LanguageHalf(
+              label: 'You read',
+              language: translation.language ?? asSpoken,
+              isBright: translation.language != null,
+              onTap: actions.onReadingLanguage,
+            ),
+      note: notes.join('\n'),
     );
   }
 }

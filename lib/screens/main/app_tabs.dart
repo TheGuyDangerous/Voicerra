@@ -28,6 +28,7 @@ const List<AppTab> appTabs = [
     icon: Iconsax.note_copy,
     page: NotesScreen(),
     isList: true,
+    isLockable: true,
   ),
   AppTab(
     label: 'Settings',

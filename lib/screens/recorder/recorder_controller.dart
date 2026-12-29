@@ -19,6 +19,7 @@ class RecorderController with ChangeNotifier {
     onEndedBySystem: onEndedBySystem,
   );
   List<Duration> marks = [];
+  Recording? ended;
   RecordState _state = RecordState.stop;
   bool _isPausedByUser = false;
 
@@ -31,27 +32,26 @@ class RecorderController with ChangeNotifier {
   Duration get time => Duration(milliseconds: stopWatch.rawTime.value);
 
   Future<Recording?> recoverDraft() async =>
-      _device.isOpen ? null : drafts.recover();
+      _device.isOpen ? null : (ended = await drafts.recover());
 
   Future<void> start() async {
     if (_device.isOpen) return;
     marks = [];
-    await _device.start(() async {
-      await drafts.recover();
-      return (await drafts.file()).path;
-    });
+    ended = null;
+    await _device.start(drafts.open);
   }
 
   Future<void> pause() async {
-    if (!isRecording) return;
+    if (isIdle) return;
     _isPausedByUser = true;
+    notifyListeners();
     await _device.pause();
   }
 
   Future<void> resume() => _device.resume();
 
   Future<void> hide() async {
-    if (isRecording && !await _device.canHide()) await pause();
+    if (!isIdle && !await _device.canHide()) await pause();
   }
 
   Future<void> mark() async {

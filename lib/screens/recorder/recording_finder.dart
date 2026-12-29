@@ -50,7 +50,6 @@ class RecordingFinder with ChangeNotifier {
   void dispose() {
     _isDisposed = true;
     library.removeListener(_refresh);
-    _search.dispose();
     field.dispose();
     super.dispose();
   }
