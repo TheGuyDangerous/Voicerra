@@ -37,7 +37,9 @@ extension DownloadUpdates on ModelDownloads {
       case TaskStatus.complete:
         await finish(model);
       case TaskStatus.canceled:
-        end(model);
+        final stopped = stopping[model.id];
+        if (stopped == null) return end(model);
+        if (!stopped.isCompleted) stopped.complete();
       case TaskStatus.failed || TaskStatus.notFound:
         end(model, error: downloadError(update.exception));
       case TaskStatus.waitingToRetry:

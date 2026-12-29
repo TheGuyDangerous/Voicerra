@@ -14,11 +14,15 @@ class DownloadState {
   bool get isPaused => step == DownloadStep.paused;
   bool get isChecking => step == DownloadStep.checking;
 
-  DownloadState copyWith({int? receivedBytes, DownloadStep? step}) {
+  DownloadState copyWith({
+    int? receivedBytes,
+    DownloadStep? step,
+    bool? requiresWifi,
+  }) {
     return DownloadState(
       receivedBytes: receivedBytes ?? this.receivedBytes,
       step: step ?? this.step,
-      requiresWifi: requiresWifi,
+      requiresWifi: requiresWifi ?? this.requiresWifi,
     );
   }
 }
