@@ -8,6 +8,7 @@ import 'package:voicerra/screens/recorder/recording_texts.dart';
 import 'package:voicerra/services/recordings_service.dart';
 import 'package:voicerra/theme/look_scope.dart';
 import 'package:voicerra/utils/format.dart';
+import 'package:voicerra/utils/messages.dart';
 import 'package:voicerra/widgets/common/app_sheet.dart';
 import 'package:voicerra/widgets/common/item_row.dart';
 import 'package:voicerra/widgets/common/section_title.dart';
@@ -40,8 +41,10 @@ class AudioFileSheet extends StatelessWidget {
   });
 
   Future<void> _pick(BuildContext context) async {
-    final file = await pickAudio();
-    if (context.mounted) Navigator.pop(context, file);
+    await attempt(context, () async {
+      final file = await pickAudio();
+      if (context.mounted) Navigator.pop(context, file);
+    }, onError: 'The file could not be opened.');
   }
 
   @override

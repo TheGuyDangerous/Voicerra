@@ -22,12 +22,10 @@ class RecordingScreenState extends State<RecordingScreen> {
     widget.live ?? LiveTranslation.instance,
     widget.recording,
   );
-  late final AppLifecycleListener _lifecycle;
 
   @override
   void initState() {
     super.initState();
-    _lifecycle = AppLifecycleListener(onHide: () => _controller.player.pause());
     _load();
     final isOpen = _controller.step == RecordingStep.open;
     if (!widget.writesText || !isOpen) return;
@@ -42,7 +40,6 @@ class RecordingScreenState extends State<RecordingScreen> {
 
   @override
   void dispose() {
-    _lifecycle.dispose();
     _controller.dispose();
     super.dispose();
   }

@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
 import 'package:voicerra/models/translation_stop.dart';
 import 'package:voicerra/services/models/large_model.dart';
 import 'package:voicerra/services/models/model_turn.dart';
@@ -11,7 +10,6 @@ class TranslationEngine extends LargeModel {
 
   final Future<String> Function() file;
   final Future<LoadedTranslator> Function(String path) load;
-  final ValueNotifier<bool> isWaiting = ValueNotifier(false);
   LoadedTranslator? _model;
   Completer<void>? _busy;
   Future<void> _queue = Future.value();

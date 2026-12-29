@@ -30,10 +30,12 @@ void main() {
     expect(speech.isAsked, isTrue);
     expect(turn.isWanted, isTrue);
     expect(isLoaded, isFalse);
+    expect(voice.isWaiting.value, isTrue);
 
     speech.left.completeError('broken');
     await loading;
     expect(isLoaded, isTrue);
+    expect(voice.isWaiting.value, isFalse);
     expect(turn.isWanted, isFalse);
   });
 }

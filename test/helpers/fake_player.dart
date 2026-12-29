@@ -8,6 +8,7 @@ import 'app_driver.dart';
 class FakePlayer {
   final bool canPlay;
   final List<int> jumps = [];
+  int pauses = 0;
   final Completer<Map<Object?, Object?>> _playback = Completer();
   MockStreamHandlerEventSink? _events;
 
@@ -37,6 +38,7 @@ class FakePlayer {
     mockChannel('com.ryanheise.just_audio.methods.$id', (call) {
       if (call.method == 'load') return _load();
       if (call.method == 'play') return _playback.future;
+      if (call.method == 'pause') pauses++;
       if (call.method == 'seek') {
         jumps.add((call.arguments as Map)['position'] as int);
       }

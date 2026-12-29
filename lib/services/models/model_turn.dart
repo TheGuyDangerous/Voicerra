@@ -11,6 +11,7 @@ class ModelTurn {
 
   Future<void> take(LargeModel model) {
     _waiting++;
+    model.isWaiting.value = true;
     return _queue = _queue.then((_) => _swap(model));
   }
 
@@ -27,6 +28,7 @@ class ModelTurn {
     } catch (_) {
     } finally {
       _loaded = model;
+      model.isWaiting.value = false;
       _waiting--;
     }
   }

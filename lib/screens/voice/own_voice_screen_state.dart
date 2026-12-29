@@ -4,6 +4,7 @@ import 'package:voicerra/screens/voice/own_voice_controller.dart';
 import 'package:voicerra/screens/voice/own_voice_screen.dart';
 import 'package:voicerra/screens/voice/sample_reading.dart';
 import 'package:voicerra/services/speech/microphone.dart';
+import 'package:voicerra/services/speech/microphone_turn.dart';
 import 'package:voicerra/services/speech/phone_speech.dart';
 import 'package:voicerra/services/voice/own_voices.dart';
 import 'package:voicerra/utils/app_hidden.dart';
@@ -53,6 +54,7 @@ class OwnVoiceScreenState extends State<OwnVoiceScreen> {
     if (!await askForSpeechModel(context, widget.downloads)) return;
     if (!mounted || isAppHidden) return;
     if (!await askForMicrophone(context) || !mounted || isAppHidden) return;
+    MicrophoneTurn.instance.use(() async => _stop());
     await _controller.start();
   }
 
