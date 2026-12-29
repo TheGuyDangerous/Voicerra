@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/utils/format.dart';
 import 'package:voicerra/widgets/common/button_box.dart';
 import 'package:voicerra/widgets/models/download_choice.dart';
+import 'package:voicerra/widgets/models/wifi_switch.dart';
 
 class DownloadChoiceState extends State<DownloadChoice> {
   bool _requiresWifi = true;
@@ -30,16 +31,11 @@ class DownloadChoiceState extends State<DownloadChoice> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SwitchListTile(
-          contentPadding: EdgeInsets.zero,
-          title: Text('Only on Wi-Fi', style: theme.textTheme.titleMedium),
-          subtitle: Text(
-            freeBytes == null
-                ? 'It is loaded once.'
-                : '${formatFileSize(freeBytes)} free on this device.',
-            style: theme.textTheme.bodyMedium,
-          ),
+        WifiSwitch(
           value: _requiresWifi,
+          subtitle: freeBytes == null
+              ? 'It is loaded once.'
+              : '${formatFileSize(freeBytes)} free on this device.',
           onChanged: (value) => setState(() => _requiresWifi = value),
         ),
         const SizedBox(height: 16),

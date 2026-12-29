@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:voicerra/models/phone_model.dart';
 import 'package:voicerra/services/models/download_error.dart';
@@ -15,6 +17,7 @@ class ModelDownloads with ChangeNotifier {
   final ModelStore store;
   final ModelDownloader downloader;
   final PhoneStorage storage;
+  final Map<String, Completer<void>> stopping = {};
   final Map<String, DownloadState> _states = {};
   final Map<String, String> _errors = {};
 

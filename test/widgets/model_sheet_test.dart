@@ -36,6 +36,8 @@ void main() {
     await pumpFiles(tester);
     expect(downloader.calls, ['enqueue on Wi-Fi']);
     expect(find.text('Waiting for Wi-Fi'), findsOneWidget);
+    expect(find.textContaining('go on with mobile data'), findsOneWidget);
+    expect(find.text('Close, the download stays'), findsOneWidget);
 
     downloads.show(speechModel, const DownloadState(receivedBytes: 341107733));
     await tester.pump();

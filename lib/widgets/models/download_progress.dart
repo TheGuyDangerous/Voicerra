@@ -3,6 +3,7 @@ import 'package:voicerra/models/phone_model.dart';
 import 'package:voicerra/services/models/download_state.dart';
 import 'package:voicerra/services/models/model_downloads.dart';
 import 'package:voicerra/utils/format.dart';
+import 'package:voicerra/widgets/models/download_buttons.dart';
 
 class DownloadProgress extends StatelessWidget {
   final PhoneModel model;
@@ -42,27 +43,9 @@ class DownloadProgress extends StatelessWidget {
         ),
         const SizedBox(height: 12),
         Text(_label, style: theme.textTheme.titleSmall),
-        const SizedBox(height: 16),
+        const SizedBox(height: 8),
         if (!state.isChecking)
-          Row(
-            spacing: 12,
-            children: [
-              Expanded(
-                child: OutlinedButton(
-                  onPressed: () => downloads.delete(model),
-                  child: const Text('Cancel'),
-                ),
-              ),
-              Expanded(
-                child: FilledButton(
-                  onPressed: () => state.isPaused
-                      ? downloads.resume(model)
-                      : downloads.pause(model),
-                  child: Text(state.isPaused ? 'Continue' : 'Pause'),
-                ),
-              ),
-            ],
-          ),
+          DownloadButtons(model: model, state: state, downloads: downloads),
       ],
     );
   }
