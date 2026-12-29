@@ -27,6 +27,7 @@ class VoiceController with ChangeNotifier {
     for (final part in _parts) {
       part.addListener(notifyListeners);
     }
+    maker.engine.isWaiting.addListener(notifyListeners);
   }
 
   List<ChangeNotifier> get _parts => [text, choice, maker, writer, live];
@@ -43,6 +44,9 @@ class VoiceController with ChangeNotifier {
     if (written != null) return VoiceWork('Writing the words', written);
     final made = maker.progress;
     if (made == null && !live.isOn) return null;
+    if (made == 0 && maker.engine.isWaiting.value) {
+      return const VoiceWork('Waiting until other work is done', 1);
+    }
     return VoiceWork(
       made == null ? 'Reading it to you' : 'Making the audio',
       made ?? 1,
@@ -80,6 +84,7 @@ class VoiceController with ChangeNotifier {
   @override
   void dispose() {
     _isDisposed = true;
+    maker.engine.isWaiting.removeListener(notifyListeners);
     for (final part in _parts) {
       part.dispose();
     }

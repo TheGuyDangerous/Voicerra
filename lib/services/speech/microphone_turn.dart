@@ -12,6 +12,10 @@ class MicrophoneTurn {
 
   Future<void> record() async {
     isRecording = true;
+    await stopListening();
+  }
+
+  Future<void> stopListening() async {
     final stop = _stopListening;
     _stopListening = null;
     await stop?.call();

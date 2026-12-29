@@ -14,13 +14,11 @@ class AudioScreenState extends State<AudioScreen> {
   late final MadeAudioController _controller = MadeAudioController(
     widget.audio,
   );
-  late final AppLifecycleListener _lifecycle;
   AudioFormat _format = AudioFormat.m4a;
 
   @override
   void initState() {
     super.initState();
-    _lifecycle = AppLifecycleListener(onHide: () => _controller.player.pause());
     _load();
   }
 
@@ -32,7 +30,6 @@ class AudioScreenState extends State<AudioScreen> {
 
   @override
   void dispose() {
-    _lifecycle.dispose();
     _controller.dispose();
     super.dispose();
   }

@@ -55,10 +55,16 @@ class VoiceSheetState extends State<VoiceSheet> {
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: Listenable.merge([_hello, widget.choice]),
+      listenable: Listenable.merge([
+        _hello,
+        widget.choice,
+        widget.engine.isWaiting,
+      ]),
       builder: (context, _) => AppSheet(
         title: 'Read by',
-        subtitle: 'Tap play to hear a voice say hello.',
+        subtitle: widget.engine.isWaiting.value
+            ? 'It plays as soon as other work is done.'
+            : 'Tap play to hear a voice say hello.',
         children: [
           for (final voice in widget.choice.all)
             VoiceRow(
