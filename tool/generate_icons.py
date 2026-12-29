@@ -1,5 +1,6 @@
 import io
 import json
+import re
 import subprocess
 from pathlib import Path
 
@@ -25,9 +26,8 @@ MAIN = "ring"
 
 
 def draw(name, tones, pixels):
-    svg = (MARKS / f"{name}.svg").read_text()
-    for old, new in zip(DRAWN, tones):
-        svg = svg.replace(old, new)
+    colours = dict(zip(DRAWN, tones))
+    svg = re.sub("|".join(DRAWN), lambda old: colours[old[0]], (MARKS / f"{name}.svg").read_text())
     png = subprocess.run(
         ["rsvg-convert", "-w", str(pixels)], input=svg.encode(), capture_output=True, check=True
     ).stdout
