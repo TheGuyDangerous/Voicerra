@@ -31,7 +31,7 @@ void main() {
       await tester.tap(find.byType(Switch));
       await tester.pumpAndSettle();
       expect(phone.lock.isOn, isTrue);
-      expect(phone.lock.isLocked, isFalse);
+      expect(phone.lock.isLocked, isTrue);
       expect(phone.asked, 2);
     });
   }

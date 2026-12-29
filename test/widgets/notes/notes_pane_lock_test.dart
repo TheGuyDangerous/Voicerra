@@ -31,7 +31,7 @@ void main() {
       expect(find.text('Bank'), findsNWidgets(2));
 
       phone.leave(tester);
-      phone.comeBack(tester, after: 60);
+      phone.comeBack(tester);
       await tester.pump();
       expect(find.text('Bank'), findsNothing);
       expect(find.text('Shopping'), findsNothing);

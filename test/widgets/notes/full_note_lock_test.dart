@@ -24,7 +24,7 @@ void main() {
 
   Future<void> lock(WidgetTester tester) async {
     device.leave(tester);
-    device.comeBack(tester, after: 60);
+    device.comeBack(tester);
     await tester.pump();
     expect(find.text('Secret'), findsNothing);
     expect(find.text('Unlock'), findsOneWidget);

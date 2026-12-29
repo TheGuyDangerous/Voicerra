@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/screens/main/app_tabs.dart';
 import 'package:voicerra/screens/main/main_screen.dart';
 import 'package:voicerra/screens/notes/note_pages.dart';
+import 'package:voicerra/screens/notes/unlock_notes.dart';
+import 'package:voicerra/services/notes_lock/notes_lock.dart';
 import 'package:voicerra/widgets/main/main_frame.dart';
 
 class MainScreenState extends State<MainScreen> {
@@ -18,8 +20,11 @@ class MainScreenState extends State<MainScreen> {
   }
 
   void _show(int index) {
-    NotePages.instance.isInNotes = appTabs[index].isLockable;
+    final isLockable = appTabs[index].isLockable;
+    if (!isLockable) NotesLock.instance.lock();
+    NotePages.instance.isInNotes = isLockable;
     setState(() => _selectedIndex = index);
+    if (isLockable && NotesLock.instance.isLocked) unlockNotes(context);
   }
 
   void select(int index) {
