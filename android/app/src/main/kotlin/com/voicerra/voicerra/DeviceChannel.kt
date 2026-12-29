@@ -31,6 +31,11 @@ object DeviceChannel {
                         hidePreview(activity, call.arguments == true)
                         result.success(null)
                     }
+                    "appIcon" -> result.success(LauncherIcon.current(app))
+                    "setAppIcon" -> {
+                        LauncherIcon.choose(app, call.arguments as String?)
+                        result.success(null)
+                    }
                     "encodeM4a" -> AudioExport.encode(call, result)
                     else -> result.notImplemented()
                 }

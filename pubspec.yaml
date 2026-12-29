@@ -60,6 +60,7 @@ flutter:
   uses-material-design: true
 
   assets:
+    - assets/icons/
     - assets/licences/
 
   fonts:

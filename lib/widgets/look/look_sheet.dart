@@ -5,6 +5,7 @@ import 'package:voicerra/widgets/common/by_look.dart';
 import 'package:voicerra/widgets/look/brightness_switch.dart';
 import 'package:voicerra/widgets/look/color_grid.dart';
 import 'package:voicerra/widgets/look/color_list.dart';
+import 'package:voicerra/widgets/look/icons/app_icon_choice.dart';
 import 'package:voicerra/widgets/look/look_choice.dart';
 
 class LookSheet extends StatelessWidget {
@@ -28,6 +29,7 @@ class LookSheet extends StatelessWidget {
           calm: ColorList(controller: controller),
           studio: ColorGrid(controller: controller),
         ),
+        const AppIconChoice(),
       ],
     );
   }
