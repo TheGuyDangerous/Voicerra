@@ -2,11 +2,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/utils/format.dart';
 import 'package:voicerra/widgets/common/button_box.dart';
 import 'package:voicerra/widgets/models/download_choice.dart';
+import 'package:voicerra/widgets/models/loaded_part.dart';
 import 'package:voicerra/widgets/models/wifi_switch.dart';
+import 'package:voicerra/widgets/recorder/delete_dialog.dart';
 
 class DownloadChoiceState extends State<DownloadChoice> {
-  bool _requiresWifi = true;
+  late bool _requiresWifi = widget.downloads.requiresWifi;
   int? _freeBytes;
+  int _received = 0;
 
   @override
   void initState() {
@@ -16,7 +19,18 @@ class DownloadChoiceState extends State<DownloadChoice> {
 
   Future<void> _loadFreeSpace() async {
     final freeBytes = await widget.downloads.storage.freeBytes();
-    if (mounted) setState(() => _freeBytes = freeBytes);
+    final received = await widget.downloads.receivedOf(widget.model);
+    if (!mounted) return;
+    setState(() {
+      _freeBytes = freeBytes;
+      _received = received;
+    });
+  }
+
+  Future<void> _forget() async {
+    if (!await confirmDelete(context, question: loadedPartQuestion)) return;
+    await widget.downloads.delete(widget.model);
+    await _loadFreeSpace();
   }
 
   void _download() =>
@@ -42,10 +56,11 @@ class DownloadChoiceState extends State<DownloadChoice> {
         ButtonBox(
           child: FilledButton(
             onPressed: _download,
-            child: Text('Download $size'),
+            child: Text(_received == 0 ? 'Download $size' : 'Continue'),
           ),
         ),
         const SizedBox(height: 4),
+        if (_received > 0) LoadedPart(bytes: _received, onDelete: _forget),
         TextButton(
           onPressed: () => Navigator.pop(context),
           style: TextButton.styleFrom(minimumSize: const Size.fromHeight(48)),

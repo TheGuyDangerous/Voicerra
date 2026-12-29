@@ -3,7 +3,9 @@ import 'package:voicerra/models/phone_model.dart';
 import 'package:voicerra/services/models/download_state.dart';
 import 'package:voicerra/services/models/download_wifi.dart';
 import 'package:voicerra/services/models/model_downloads.dart';
+import 'package:voicerra/widgets/models/loaded_part.dart';
 import 'package:voicerra/widgets/models/wifi_switch.dart';
+import 'package:voicerra/widgets/recorder/delete_dialog.dart';
 
 class DownloadButtons extends StatelessWidget {
   final PhoneModel model;
@@ -16,6 +18,16 @@ class DownloadButtons extends StatelessWidget {
     required this.state,
     required this.downloads,
   });
+
+  Future<void> _cancel(BuildContext context) async {
+    final isEmpty = state.receivedBytes == 0;
+    if (!isEmpty &&
+        !await confirmDelete(context, question: loadedPartQuestion)) {
+      return;
+    }
+    if (downloads.stateOf(model) == null) return;
+    await downloads.delete(model);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -37,7 +49,7 @@ class DownloadButtons extends StatelessWidget {
           children: [
             Expanded(
               child: OutlinedButton(
-                onPressed: () => downloads.delete(model),
+                onPressed: () => _cancel(context),
                 child: const Text('Cancel'),
               ),
             ),

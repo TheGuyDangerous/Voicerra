@@ -5,6 +5,7 @@ import 'package:voicerra/widgets/models/download_progress.dart';
 import 'package:voicerra/widgets/models/installed_model.dart';
 import 'package:voicerra/widgets/models/model_card.dart';
 import 'package:voicerra/widgets/models/model_sheet.dart';
+import 'package:voicerra/widgets/recorder/delete_dialog.dart';
 
 class ModelSheetState extends State<ModelSheet> {
   late bool _isInstalled = widget.isInstalled;
@@ -33,6 +34,12 @@ class ModelSheetState extends State<ModelSheet> {
     setState(() => _isInstalled = isInstalled);
   }
 
+  Future<void> _delete() async {
+    const question = 'Delete this download ?';
+    if (!await confirmDelete(context, question: question)) return;
+    await widget.downloads.delete(widget.model);
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -59,7 +66,7 @@ class ModelSheetState extends State<ModelSheet> {
         if (state != null)
           DownloadProgress(model: model, state: state, downloads: downloads)
         else if (_isInstalled)
-          InstalledModel(onDelete: () => downloads.delete(model))
+          InstalledModel(onDelete: _delete)
         else
           DownloadChoice(model: model, downloads: downloads),
       ],
