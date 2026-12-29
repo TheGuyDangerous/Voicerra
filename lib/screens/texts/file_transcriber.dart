@@ -19,7 +19,6 @@ class FileTranscriber with ChangeNotifier {
   final SpeechEngine engine;
   final TextWriter writer;
   final SoundFile sound;
-  final bool keepsScreenOn;
   final String? language;
   SpeechSession? _session;
   bool _isStopped = false;
@@ -31,15 +30,15 @@ class FileTranscriber with ChangeNotifier {
     required this.engine,
     required this.writer,
     required this.sound,
-    this.keepsScreenOn = true,
     this.language,
   });
 
+  bool get savesText => true;
   bool get isRunning => progress != null;
   String get percent => '${((progress ?? 1) * 100).clamp(0, 100).round()}%';
 
   Future<void> run() async {
-    keepScreenOn(this, isNeeded: keepsScreenOn);
+    keepScreenOn(this, isNeeded: true);
     try {
       final path = await sound.open(_showProgress);
       if (!_isStopped) await _write(path);
@@ -73,7 +72,7 @@ class FileTranscriber with ChangeNotifier {
 
   Future<void> _finish() async {
     try {
-      await writer.finish();
+      if (savesText) await writer.finish();
       await sound.close();
     } catch (_) {
       message = 'The text could not be saved.';

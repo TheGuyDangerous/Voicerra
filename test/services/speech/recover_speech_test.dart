@@ -11,8 +11,10 @@ import '../../helpers/fake_downloads.dart';
 import '../../helpers/fake_engine.dart';
 import '../../helpers/fake_microphone.dart';
 import '../../helpers/fake_texts.dart';
+import '../../helpers/installed_model.dart';
 
 void main() {
+  final models = FakeStore(isReady: true);
   TestWidgetsFlutterBinding.ensureInitialized();
   late Directory folder;
   late FakeTexts texts;
@@ -49,7 +51,7 @@ void main() {
     await talk();
     expect(files(), hasLength(1));
 
-    final recovery = recoverSpeech(next, TextLibrary(texts));
+    final recovery = recoverSpeech(next, TextLibrary(texts), models);
     await wait();
     next.finishPiece('My train is late.', second: 2);
     next.end();
@@ -71,7 +73,7 @@ void main() {
     await wait();
     expect(texts.saved.values.single.$2, hasLength(2));
 
-    final recovery = recoverSpeech(next, TextLibrary(texts));
+    final recovery = recoverSpeech(next, TextLibrary(texts), models);
     await wait();
     next.finishPiece('My train.', second: 2);
     next.end();
@@ -85,7 +87,7 @@ void main() {
     final name = files().single.path;
     File(name).renameSync('$name.tried');
 
-    await recoverSpeech(next, TextLibrary(texts));
+    await recoverSpeech(next, TextLibrary(texts), models);
     expect(next.actions, isEmpty);
     expect(files(), isEmpty);
   });

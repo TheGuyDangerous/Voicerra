@@ -37,7 +37,7 @@ class _TextPromiseState extends State<TextPromise> {
   Widget build(BuildContext context) {
     return Text(
       _comesByItself
-          ? 'The text is written by itself, in the spoken language.'
+          ? 'The text is written by itself while Voicerra is open.'
           : 'The recording is saved. You can ask for its text then.',
       style: widget.style,
     );

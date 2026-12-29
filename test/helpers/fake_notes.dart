@@ -3,6 +3,7 @@ import 'package:voicerra/services/notes_database.dart';
 
 class FakeNotes extends NotesDatabase {
   final Map<int, Note> saved = {};
+  bool isFull = false;
 
   FakeNotes([List<Note> notes = const []]) {
     for (final note in notes) {
@@ -14,7 +15,10 @@ class FakeNotes extends NotesDatabase {
   Future<List<Note>> readNotes() async => saved.values.toList();
 
   @override
-  Future<void> save(Note note) async => saved[note.id] = note;
+  Future<void> save(Note note) async {
+    if (isFull) throw Exception('full');
+    saved[note.id] = note;
+  }
 
   @override
   Future<void> delete(int id) async => saved.remove(id);

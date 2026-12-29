@@ -4,12 +4,19 @@ import 'package:path/path.dart' as p;
 import 'package:voicerra/models/saved_text.dart';
 import 'package:voicerra/models/speech_piece.dart';
 import 'package:voicerra/models/unfinished_sentence.dart';
+import 'package:voicerra/services/models/model_store.dart';
+import 'package:voicerra/services/models/speech_model.dart';
 import 'package:voicerra/services/speech/sentence_store.dart';
 import 'package:voicerra/services/speech/speech_engine.dart';
 import 'package:voicerra/services/speech/speech_settings.dart';
 import 'package:voicerra/services/texts/text_library.dart';
 
-Future<void> recoverSpeech(SpeechEngine engine, TextLibrary library) async {
+Future<void> recoverSpeech(
+  SpeechEngine engine,
+  TextLibrary library,
+  ModelStore models,
+) async {
+  if (!await models.isInstalled(speechModel)) return;
   await library.load();
   for (final file in await const SentenceStore().takeLost()) {
     final sentence = UnfinishedSentence.fromName(
@@ -17,8 +24,10 @@ Future<void> recoverSpeech(SpeechEngine engine, TextLibrary library) async {
     );
     try {
       if (sentence != null) await _write(engine, library, file, sentence);
-    } catch (_) {}
-    await file.delete();
+      await file.delete();
+    } catch (_) {
+      await const SentenceStore().keepForLater(file);
+    }
   }
 }
 

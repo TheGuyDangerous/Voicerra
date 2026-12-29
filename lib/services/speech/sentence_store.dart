@@ -9,6 +9,7 @@ import 'package:voicerra/services/speech/speech_audio.dart';
 
 class SentenceStore {
   static const String _tried = '.tried';
+  static const String _again = '.again';
 
   const SentenceStore();
 
@@ -35,5 +36,13 @@ class SentenceStore {
       }
     }
     return lost..sort((a, b) => a.path.compareTo(b.path));
+  }
+
+  Future<void> keepForLater(File file) async {
+    if (file.path.contains(_again)) {
+      await file.delete();
+    } else {
+      await file.rename('${p.withoutExtension(file.path)}$_again');
+    }
   }
 }

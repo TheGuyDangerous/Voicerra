@@ -11,6 +11,7 @@ Future<void> saveRecording(
   RecorderController recorder,
   RecordingTexts texts,
 ) async {
+  final wasRunning = recorder.isRecording;
   await recorder.pause();
   if (!context.mounted) return;
   final title = await showTitleSheet(
@@ -18,7 +19,15 @@ Future<void> saveRecording(
     heading: 'Save Recording',
     label: 'Name the recording',
   );
-  if (title == null || !context.mounted) return;
+  if (!context.mounted) return;
+  if (title == null) {
+    if (!wasRunning) return;
+    return attempt(
+      context,
+      recorder.resume,
+      onError: 'The recording could not go on.',
+    );
+  }
   await attempt(context, () async {
     final recording = await recorder.save(title);
     if (recording == null) return _nameEnded(recorder, texts, title.trim());

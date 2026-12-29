@@ -11,8 +11,10 @@ import 'package:voicerra/services/texts/text_library.dart';
 import '../../helpers/fake_downloads.dart';
 import '../../helpers/fake_engine.dart';
 import '../../helpers/fake_texts.dart';
+import '../../helpers/installed_model.dart';
 
 void main() {
+  final models = FakeStore(isReady: true);
   TestWidgetsFlutterBinding.ensureInitialized();
 
   Future<FakeTexts> recover({required bool isDeleted}) async {
@@ -29,7 +31,7 @@ void main() {
     );
     await const SentenceStore().create(sentence, Uint8List(32000));
 
-    final recovery = recoverSpeech(engine, library);
+    final recovery = recoverSpeech(engine, library, models);
     while (engine.actions.isEmpty) {
       await Future<void>.delayed(const Duration(milliseconds: 5));
     }

@@ -6,18 +6,18 @@ import 'package:voicerra/models/note.dart';
 import 'package:voicerra/models/note_source.dart';
 import 'package:voicerra/screens/home/listening_controller.dart';
 import 'package:voicerra/screens/notes/note_fields.dart';
+import 'package:voicerra/screens/notes/note_saver.dart';
 import 'package:voicerra/services/note_writer.dart';
 import 'package:voicerra/services/notes_library.dart';
 
 class NoteController with ChangeNotifier {
-  static const String unsaved = 'The note could not be saved.';
-
   final NotesLibrary library;
   final ListeningController listening;
   final ValueChanged<String> onFailed;
+  final ValueChanged<Note> onLost;
   late final NoteFields fields = NoteFields(note, onChanged: _saveSoon);
   Note note;
-  Note _saved;
+  final NoteSaver _saver;
   Timer? _timer;
   bool _isClosing = false;
   bool _isDeleted = false;
@@ -27,7 +27,8 @@ class NoteController with ChangeNotifier {
     required this.library,
     required this.listening,
     required this.onFailed,
-  }) : _saved = note {
+    required this.onLost,
+  }) : _saver = NoteSaver(library, note, onFailed: onFailed) {
     listening.addListener(_takeWords);
     listening.onFailed = onFailed;
     listening.onFinished = (_) => _isClosing ? _finish() : save();
@@ -54,13 +55,7 @@ class NoteController with ChangeNotifier {
     _timer?.cancel();
     final next = note = fields.writeInto(note);
     if (_isDeleted || next.isEmpty) return;
-    if (mapEquals(next.toJson(), _saved.toJson())) return;
-    _saved = next;
-    try {
-      await library.save(next);
-    } catch (_) {
-      onFailed(unsaved);
-    }
+    await _saver.save(next);
   }
 
   void leave() {
@@ -82,7 +77,8 @@ class NoteController with ChangeNotifier {
 
   Future<void> _finish() async {
     await save();
-    if (note.isEmpty && !_saved.isEmpty) library.delete(note).ignore();
+    if (note.isEmpty && !_saver.isEmpty) library.delete(note).ignore();
+    if (!_isDeleted && !note.isEmpty && !_saver.has(note)) onLost(note);
     listening.removeListener(_takeWords);
     fields.dispose();
     dispose();
