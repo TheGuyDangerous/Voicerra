@@ -4,10 +4,11 @@ import 'package:voicerra/models/speech_update.dart';
 import 'package:voicerra/services/speech/audio_windows.dart';
 import 'package:voicerra/services/speech/decoded_text.dart';
 import 'package:voicerra/services/speech/live_recognizer.dart';
+import 'package:voicerra/services/speech/sound_decoder.dart';
 import 'package:voicerra/services/speech/speech_audio.dart';
 import 'package:voicerra/services/speech/voice_detector.dart';
 
-class SpeechDecoder {
+class SpeechDecoder implements SoundDecoder {
   static const int _sleepAfter = speechRate * 8;
   static const int _leadWindows = speechRate * 4 ~/ AudioWindows.size;
 
@@ -25,12 +26,14 @@ class SpeechDecoder {
     String language = '',
   }) : _text = DecodedText(language);
 
+  @override
   SpeechUpdate hear(Float32List samples) {
     _windows.cut(samples).forEach(_hearWindow);
     if (!_isAsleep) _text.read(recognizer.text, _heard);
     return _text.update(_heard);
   }
 
+  @override
   SpeechUpdate finish() {
     if (!_isAsleep) {
       recognizer.hear(_windows.rest);
@@ -40,6 +43,7 @@ class SpeechDecoder {
     return _text.update(_heard);
   }
 
+  @override
   void close() {
     recognizer.close();
     detector.close();
