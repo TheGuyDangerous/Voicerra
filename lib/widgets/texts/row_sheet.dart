@@ -43,7 +43,7 @@ class RowSheet extends StatelessWidget {
       ItemRow(
         icon: Iconsax.export_1_copy,
         title: 'Share',
-        subtitle: 'Send it to another app',
+        subtitle: 'As text or as subtitles',
         isOnSheet: true,
         onTap: () => _choose(context, actions.onShare),
       ),
