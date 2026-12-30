@@ -1,6 +1,7 @@
 import 'package:characters/characters.dart';
 import 'package:voicerra/models/speech_piece.dart';
 import 'package:voicerra/utils/first_words.dart';
+import 'package:voicerra/utils/languages_of.dart';
 
 class SavedText {
   static const int _openingLength = 240;
@@ -8,14 +9,14 @@ class SavedText {
   final int id;
   final String title;
   final String opening;
-  final String language;
+  final List<String> languages;
   final Duration length;
 
   const SavedText({
     required this.id,
     this.title = '',
     this.opening = '',
-    this.language = '',
+    this.languages = const [],
     this.length = Duration.zero,
   });
 
@@ -30,7 +31,7 @@ class SavedText {
       id: id,
       title: title,
       opening: '${start.characters.take(_openingLength)}',
-      language: _mainLanguage(pieces),
+      languages: languagesOf(pieces),
       length: length,
     );
   }
@@ -40,12 +41,17 @@ class SavedText {
       id: row['id'] as int,
       title: row['title'] as String,
       opening: row['opening'] as String,
-      language: row['language'] as String,
+      languages: [
+        for (final code in (row['language'] as String).split(','))
+          if (code.isNotEmpty) code,
+      ],
       length: Duration(milliseconds: row['length'] as int),
     );
   }
 
   DateTime get createdTime => DateTime.fromMicrosecondsSinceEpoch(id);
+
+  String get language => languages.isEmpty ? '' : languages.first;
 
   String get heading => title.isEmpty ? _firstWords : title;
 
@@ -54,23 +60,12 @@ class SavedText {
 
   String get _firstWords => firstWords(opening);
 
-  static String _mainLanguage(List<SpeechPiece> pieces) {
-    final letters = <String, int>{};
-    for (final piece in pieces) {
-      if (piece.language.isEmpty) continue;
-      letters[piece.language] =
-          (letters[piece.language] ?? 0) + piece.text.length;
-    }
-    if (letters.isEmpty) return '';
-    return letters.entries.reduce((a, b) => b.value > a.value ? b : a).key;
-  }
-
   SavedText renamed(String title) {
     return SavedText(
       id: id,
       title: title,
       opening: opening,
-      language: language,
+      languages: languages,
       length: length,
     );
   }
@@ -80,7 +75,7 @@ class SavedText {
       'id': id,
       'title': title,
       'opening': opening,
-      'language': language,
+      'language': languages.join(','),
       'length': length.inMilliseconds,
     };
   }

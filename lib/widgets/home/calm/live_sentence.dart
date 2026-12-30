@@ -23,7 +23,11 @@ class LiveSentence extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final reading = translation.language;
-    final heard = HeardLanguage(chosen: language, found: transcript.language);
+    final heard = HeardLanguage(
+      chosen: language,
+      found: transcript.language,
+      all: transcript.languages,
+    );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

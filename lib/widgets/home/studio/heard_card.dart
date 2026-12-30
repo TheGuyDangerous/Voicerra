@@ -24,7 +24,11 @@ class HeardCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final heard = HeardLanguage(chosen: chosen, found: transcript.language);
+    final heard = HeardLanguage(
+      chosen: chosen,
+      found: transcript.language,
+      all: transcript.languages,
+    );
     final notes = [
       heard.source,
       ?translation.promise,

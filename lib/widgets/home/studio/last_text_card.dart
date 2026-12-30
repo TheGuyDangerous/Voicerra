@@ -1,9 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/models/saved_text.dart';
-import 'package:voicerra/models/spoken_languages.dart';
 import 'package:voicerra/utils/format.dart';
 import 'package:voicerra/widgets/common/studio/desk_card.dart';
-import 'package:voicerra/widgets/languages/language_disc.dart';
+import 'package:voicerra/widgets/languages/language_discs.dart';
 
 class LastTextCard extends StatelessWidget {
   final SavedText text;
@@ -16,7 +15,7 @@ class LastTextCard extends StatelessWidget {
     final when = formatWhen(text.createdTime, DateTime.now());
 
     return DeskCard(
-      leading: LanguageDisc(language: languageOf(text.language)),
+      leading: LanguageDiscs(codes: text.languages),
       title: text.heading,
       subtitle: '$when, ${formatTime(text.length)}',
       onTap: () => onText(text),

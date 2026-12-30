@@ -33,7 +33,7 @@ void main() {
     expect(textOf([('今天天气很好' * 10, '')]).heading, hasLength(32));
   });
 
-  test('the language with the most words wins', () {
+  test('all languages are kept, the most spoken one first', () {
     final text = textOf([
       ('Hello.', 'en-US'),
       ('आज हम संवेग के बारे में बात करेंगे।', 'hi-IN'),
@@ -41,5 +41,7 @@ void main() {
     ]);
 
     expect(text.language, 'hi-IN');
+    expect(text.languages, ['hi-IN', 'en-US']);
+    expect(SavedText.fromRow(text.toRow()).languages, text.languages);
   });
 }
