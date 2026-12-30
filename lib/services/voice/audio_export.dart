@@ -1,7 +1,6 @@
 import 'dart:io';
 import 'dart:isolate';
 
-import 'package:characters/characters.dart';
 import 'package:flutter/services.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
@@ -9,11 +8,10 @@ import 'package:voicerra/models/audio_format.dart';
 import 'package:voicerra/models/made_audio.dart';
 import 'package:voicerra/services/voice/audio_tags.dart';
 import 'package:voicerra/services/voice/m4a_tags.dart';
+import 'package:voicerra/utils/file_name.dart';
 
 class AudioExport {
   static const MethodChannel _channel = MethodChannel('com.voicerra/device');
-
-  static const int _longestTitle = 60;
 
   const AudioExport();
 
@@ -33,11 +31,7 @@ class AudioExport {
   }
 
   String fileName(MadeAudio audio, AudioFormat format) {
-    final title = '${audio.title.characters.take(_longestTitle)}'
-        .replaceAll(RegExp(r'[\\/:*?"<>|\x00-\x1f]'), ' ')
-        .replaceAll(RegExp(r'\s+'), ' ')
-        .trim();
-    return '$title (ai-voice).${format.ending}';
+    return '${safeFileName(audio.title)} (ai-voice).${format.ending}';
   }
 
   static Future<void> _tag(File file, MadeAudio audio) {

@@ -4,6 +4,7 @@ import 'package:voicerra/models/speech_piece.dart';
 import 'package:voicerra/models/spoken_language.dart';
 import 'package:voicerra/screens/texts/delete_text.dart';
 import 'package:voicerra/screens/texts/save_as_note.dart';
+import 'package:voicerra/screens/texts/share_transcript.dart';
 import 'package:voicerra/screens/texts/text_screen.dart';
 import 'package:voicerra/screens/translation/choose_translation.dart';
 import 'package:voicerra/screens/translation/text_translation.dart';
@@ -11,7 +12,6 @@ import 'package:voicerra/screens/voice/voice_pages.dart';
 import 'package:voicerra/utils/clipboard.dart';
 import 'package:voicerra/utils/messages.dart';
 import 'package:voicerra/utils/plain_text.dart';
-import 'package:voicerra/utils/share_text.dart';
 import 'package:voicerra/widgets/texts/text_actions.dart';
 import 'package:voicerra/widgets/texts/text_view.dart';
 
@@ -75,8 +75,7 @@ class TextScreenState extends State<TextScreen> {
     final actions = TextActions(
       onRead: () => _use((words) => openVoice(context, _text.heading, words)),
       onCopy: () => _use(copyToClipboard),
-      onShare: () =>
-          _use((words) => shareText(context, words, title: _text.heading)),
+      onShare: () => chooseTextFormat(context, _pieces, title: _text.heading),
       onSaveAsNote: () => _use((words) => saveAsNote(context, _text, words)),
       onDelete: _delete,
       onReadingLanguage: canTranslate(translation) ? _translate : null,
