@@ -16,11 +16,18 @@ class ModelStore {
 
   const ModelStore();
 
-  Future<String> folderOf(PhoneModel model) async {
+  Future<String> folder() async {
     final support = await getApplicationSupportDirectory();
-    final folder = Directory(p.join(support.path, folderName, model.id));
-    return (await folder.create(recursive: true)).path;
+    return p.join(support.path, folderName);
   }
+
+  Future<String> folderOf(PhoneModel model) async {
+    final own = Directory(p.join(await folder(), model.id));
+    return (await own.create(recursive: true)).path;
+  }
+
+  Future<bool> hasFolder(PhoneModel model) async =>
+      Directory(p.join(await folder(), model.id)).existsSync();
 
   Future<List<FileParts>> partsOf(PhoneModel model) async {
     final folder = await folderOf(model);
@@ -31,6 +38,7 @@ class ModelStore {
   }
 
   Future<bool> isInstalled(PhoneModel model) async =>
+      await hasFolder(model) &&
       (await partsOf(model)).every((parts) => parts.isInstalled);
 
   Future<void> install(PhoneModel model) async {

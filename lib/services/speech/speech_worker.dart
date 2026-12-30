@@ -1,28 +1,24 @@
 import 'dart:isolate';
 
-import 'package:sherpa_onnx/sherpa_onnx.dart';
 import 'package:voicerra/models/speech_command.dart';
 import 'package:voicerra/models/speech_reply.dart';
 import 'package:voicerra/models/speech_update.dart';
-import 'package:voicerra/services/speech/live_recognizer.dart';
 import 'package:voicerra/services/speech/recording_reader.dart';
+import 'package:voicerra/services/speech/sound_decoder.dart';
 import 'package:voicerra/services/speech/speech_audio.dart';
-import 'package:voicerra/services/speech/speech_decoder.dart';
-import 'package:voicerra/services/speech/voice_detector.dart';
+import 'package:voicerra/services/speech/speech_models.dart';
 
 class SpeechWorker {
   final SendPort _replies;
-  final String _folder;
   final ReceivePort _commands = ReceivePort();
-  final Map<int, SpeechDecoder> _decoders = {};
-  OnlineRecognizer? _model;
+  final Map<int, SoundDecoder> _decoders = {};
+  final SpeechModels _models;
 
-  SpeechWorker(this._replies, this._folder);
+  SpeechWorker(this._replies, this._models);
 
   static void start((SendPort, String, String?) setup) {
     final (replies, folder, library) = setup;
-    initBindings(library);
-    final worker = SpeechWorker(replies, folder);
+    final worker = SpeechWorker(replies, SpeechModels(folder, library));
     worker._commands.cast<SpeechCommand>().listen(worker._obey);
     replies.send(worker._commands.sendPort);
   }
@@ -51,16 +47,12 @@ class SpeechWorker {
     }
   }
 
-  SpeechDecoder _open(SpeechCommand command) {
-    final model = _model ??= LiveRecognizer.load(_folder);
-    return _decoders[command.session] = SpeechDecoder(
-      recognizer: LiveRecognizer(model, command.language),
-      detector: VoiceDetector(_folder),
-      language: command.language,
-    );
+  SoundDecoder _open(SpeechCommand command) {
+    if (_decoders.isEmpty) _models.closeOthers(command);
+    return _decoders[command.session] = _models.open(command);
   }
 
-  Future<void> _readFile(SpeechCommand command, SpeechDecoder decoder) async {
+  Future<void> _readFile(SpeechCommand command, SoundDecoder decoder) async {
     final reader = await RecordingReader.open(command.path);
     try {
       while (_decoders[command.session] == decoder) {
@@ -88,7 +80,7 @@ class SpeechWorker {
 
   void _close() {
     _decoders.keys.toList().forEach(_end);
-    _model?.free();
+    _models.close();
     _commands.close();
   }
 }

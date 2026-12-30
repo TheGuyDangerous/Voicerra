@@ -12,6 +12,7 @@ void main() {
       [
         'Voice model: Pocket TTS',
         'Speech model: Nemotron 3.5',
+        'Speech model: Tiny ASR',
         'Speech model: Silero VAD',
         'Voice model: Supertonic 3',
         'Translation model: Hy-MT3 1.8B',

@@ -57,6 +57,7 @@ Voicerra asks before it downloads a model. After that the model works on the dev
 The app downloads its speech model (about 650 MB) once, when you first need it. After that speech becomes text on the device and no audio leaves it.
 
 - [Nemotron 3.5 ASR Streaming](https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b) by NVIDIA, OpenMDW-1.1. It writes 28 languages, such as English, Hindi, Chinese, Vietnamese and Spanish.
+- [Tiny ASR](https://github.com/dkaraush/tinyasr) by Telegram, Apache 2.0. A small second choice in Settings (about 30 MB for each group of languages) with 78 languages. You choose the language first. For Hinglish the app writes its Hindi text in Latin letters.
 - [Silero VAD](https://github.com/snakers4/silero-vad), MIT, finds the pauses.
 
 ### Text to voice
