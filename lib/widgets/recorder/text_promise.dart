@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/screens/recorder/recording_texts.dart';
-import 'package:voicerra/services/models/speech_model.dart';
+import 'package:voicerra/services/speech/can_write_speech.dart';
 
 class TextPromise extends StatefulWidget {
   final RecordingTexts texts;
@@ -28,7 +28,7 @@ class _TextPromiseState extends State<TextPromise> {
   }
 
   Future<void> _check() async {
-    final canWrite = await widget.texts.models.isInstalled(speechModel);
+    final canWrite = await canWriteSpeech(widget.texts.models);
     if (!mounted || canWrite == _comesByItself) return;
     setState(() => _comesByItself = canWrite);
   }

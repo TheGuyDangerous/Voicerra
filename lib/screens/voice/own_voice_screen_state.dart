@@ -51,7 +51,14 @@ class OwnVoiceScreenState extends State<OwnVoiceScreen> {
   }
 
   Future<void> _start() async {
-    if (!await askForSpeechModel(context, widget.downloads)) return;
+    final language = _controller.text.language;
+    if (!await askForSpeechModel(
+      context,
+      widget.downloads,
+      language: language,
+    )) {
+      return;
+    }
     if (!mounted || isAppHidden) return;
     if (!await askForMicrophone(context) || !mounted || isAppHidden) return;
     MicrophoneTurn.instance.use(() async => _stop());
