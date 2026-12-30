@@ -17,7 +17,6 @@ class CalmSettings extends StatelessWidget {
   final SettingsController controller;
   final VoidCallback onLook;
   final ValueChanged<PhoneModel> onModel;
-  final VoidCallback onSpeechModel;
   final VoidCallback onLanguage;
   final VoidCallback onContributors;
   final VoidCallback onLicences;
@@ -27,7 +26,6 @@ class CalmSettings extends StatelessWidget {
     required this.controller,
     required this.onLook,
     required this.onModel,
-    required this.onSpeechModel,
     required this.onLanguage,
     required this.onContributors,
     required this.onLicences,
@@ -58,7 +56,6 @@ class CalmSettings extends StatelessWidget {
         CalmModels(
           controller: controller,
           onModel: onModel,
-          onSpeechModel: onSpeechModel,
           onLanguage: onLanguage,
         ),
         const SectionTitle(text: 'Notes'),

@@ -49,8 +49,10 @@ class ModelSheetState extends State<ModelSheet> {
     final error = downloads.errorOf(model);
 
     return AppSheet(
-      title: _isInstalled ? model.use : 'One download first',
-      subtitle: _isInstalled ? 'It works without internet.' : model.purpose,
+      title: _isInstalled
+          ? model.shortUse
+          : widget.title ?? 'One download first',
+      subtitle: _isInstalled ? model.installedText : model.purpose,
       children: [
         ModelCard(model: model),
         if (error != null) ...[

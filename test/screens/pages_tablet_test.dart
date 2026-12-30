@@ -72,9 +72,11 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('You speak'));
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Arabic'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Arabic'));
     await tester.pumpAndSettle();
-    expect(find.text('Arabic'), findsNWidgets(2));
+    expect(find.text('Get Arabic'), findsOneWidget);
     expect(find.widgetWithText(PanelPage, 'Look'), findsNothing);
   });
 

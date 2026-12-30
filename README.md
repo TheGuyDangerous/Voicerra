@@ -8,7 +8,7 @@ Voicerra writes down what you say, reads texts aloud and keeps your notes. Speec
 
 ## Listen
 
-Tap and talk. It writes 28 languages, finds the language by itself and listens until you stop it. It also writes the text of an audio file, and it turns every text into one of 102 languages if you want.
+Tap and talk. Choose one of 77 languages or Hinglish, and it listens until you stop it. It also writes the text of an audio file, and it turns every text into one of 102 languages if you want.
 
 ![Home, listening and a transcript](docs/pictures/listen.png)
 
@@ -16,8 +16,9 @@ Tap and talk. It writes 28 languages, finds the language by itself and listens u
 
 - **Voice** reads any text in 31 languages and saves it as an audio file. You can also make a voice of your own, by reading a short text aloud.
 - **Notes** can be typed or spoken. They save by themselves, and you can search, star and lock them.
+- **Translate** turns a text that you type or paste into one of 102 languages, on the device.
 - **Recorder** records in high quality, also with the screen locked, and writes the text by itself. You can set marks, trim, search every word and read a recording in another language.
-- **Translation** turns a spoken text or the text of an audio file into the language you choose, on the device. It starts when you stop talking, and the original is one tap away.
+- **You read** turns a spoken text or the text of an audio file into the language you choose. It starts when you stop talking, and the original is one tap away.
 
 ![Voice, notes and one note](docs/pictures/voice-and-notes.png)
 
@@ -45,7 +46,7 @@ Calm puts one sentence at the top of each page. Studio puts everything on cards.
 
 You need
 - Android 7 or later, or iOS 16.4 or later
-- About 1 GB of free storage for the speech model, and 600 MB more for translation. It runs best with more than 6 GB of memory.
+- About 40 MB of free storage for each group of spoken languages, and 600 MB for translation. It runs best with more than 6 GB of memory.
 - Internet once, to download a model
 
 ## Models
@@ -54,10 +55,10 @@ Voicerra asks before it downloads a model. After that the model works on the dev
 
 ### Speech to text
 
-The app downloads its speech model (about 650 MB) once, when you first need it. After that speech becomes text on the device and no audio leaves it.
+You choose the language before you talk. Languages come in groups, and the app downloads the group of your language once (30 to 40 MB). A language of another group needs its own download. After that speech becomes text on the device and no audio leaves it.
 
-- [Nemotron 3.5 ASR Streaming](https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b) by NVIDIA, OpenMDW-1.1. It writes 28 languages, such as English, Hindi, Chinese, Vietnamese and Spanish.
-- [Tiny ASR](https://github.com/dkaraush/tinyasr) by Telegram, Apache 2.0. A small second choice in Settings (about 30 MB for each group of languages) with 78 languages. You choose the language first. For Hinglish the app writes its Hindi text in Latin letters.
+- [Tiny ASR](https://github.com/dkaraush/tinyasr) by Telegram, Apache 2.0. It writes 77 languages. For Hinglish the app writes its Hindi text in Latin letters.
+- [Nemotron 3.5 ASR Streaming](https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b) by NVIDIA, OpenMDW-1.1, only on old Android phones with a 32-bit system, where Tiny ASR does not run.
 - [Silero VAD](https://github.com/snakers4/silero-vad), MIT, finds the pauses.
 
 ### Text to voice

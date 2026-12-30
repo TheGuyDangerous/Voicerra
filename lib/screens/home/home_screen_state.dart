@@ -14,7 +14,7 @@ import 'package:voicerra/utils/app_hidden.dart';
 import 'package:voicerra/utils/messages.dart';
 import 'package:voicerra/utils/permissions.dart';
 import 'package:voicerra/widgets/home/home_view.dart';
-import 'package:voicerra/widgets/models/model_sheet.dart';
+import 'package:voicerra/widgets/models/ask_for_speech.dart';
 
 class HomeScreenState extends State<HomeScreen> {
   late final ListeningController _controller = widget.listening;
@@ -85,6 +85,7 @@ class HomeScreenState extends State<HomeScreen> {
       files: _files,
       translation: widget.live,
       scroll: _scroll,
+      downloads: widget.downloads,
       onListen: _toggleListening,
       onOpenFile: (page) => openAudioFile(page, widget, _files),
     );

@@ -18,7 +18,7 @@ class UsesPage extends StatelessWidget {
         const ItemRow(
           icon: Iconsax.microphone_copy,
           title: 'Speak',
-          subtitle: 'Your words become text, in 28 languages',
+          subtitle: 'Your words become text, in 77 languages and Hinglish',
         ),
         const ItemRow(
           icon: Iconsax.record_circle_copy,
