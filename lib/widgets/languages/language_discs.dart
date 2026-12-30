@@ -15,16 +15,15 @@ class LanguageDiscs extends StatelessWidget {
       return LanguageDisc(language: languageOf(codes.firstOrNull ?? ''));
     }
 
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        for (final code in codes.take(_most))
-          Align(
-            alignment: Alignment.centerLeft,
-            widthFactor: code == codes.take(_most).last ? 1 : 0.85,
-            child: LanguageDisc(language: languageOf(code)),
-          ),
-      ],
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Row(
+        spacing: 4,
+        children: [
+          for (final code in codes.take(_most))
+            LanguageDisc(language: languageOf(code)),
+        ],
+      ),
     );
   }
 }

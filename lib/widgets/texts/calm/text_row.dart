@@ -18,7 +18,7 @@ class TextRow extends StatelessWidget {
     return EntryRow(
       title: text.heading,
       text: text.rest.isEmpty ? formatLength(text.length) : text.rest,
-      detail: text.languages.length < 2 ? when : '$names, $when',
+      detail: text.languages.length < 2 ? when : '$when, $names',
       onTap: onTap,
     );
   }
