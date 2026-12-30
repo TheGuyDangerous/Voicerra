@@ -31,6 +31,12 @@ class _NativePartState extends State<NativePart> {
 
   Map<String, Object?> _look() => {...nativeLook(context), ...widget.look};
 
+  Map<String, Object?> _made() {
+    final look = _look();
+    if (_channel == null && _shown.isEmpty) _shown = jsonEncode(look);
+    return look;
+  }
+
   void _onCreated(int id) {
     _channel = MethodChannel('voicerra/glass/$id')
       ..setMethodCallHandler((call) async {
@@ -70,7 +76,7 @@ class _NativePartState extends State<NativePart> {
   Widget build(BuildContext context) {
     return UiKitView(
       viewType: 'voicerra/glass_${widget.type}',
-      creationParams: _look(),
+      creationParams: _made(),
       creationParamsCodec: const StandardMessageCodec(),
       gestureRecognizers: widget.onChanged == null
           ? null

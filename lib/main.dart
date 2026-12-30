@@ -47,6 +47,7 @@ class MyApp extends StatelessWidget {
           theme: appTheme(look.look, look.colorTheme, Brightness.light),
           darkTheme: appTheme(look.look, look.colorTheme, Brightness.dark),
           themeMode: look.mode,
+          themeAnimationStyle: AnimationStyle.noAnimation,
           builder: (context, child) => FittedPage(
             child: KeyboardDismisser(child: NotePagesGate(child: child!)),
           ),

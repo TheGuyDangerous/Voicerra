@@ -28,7 +28,8 @@ class RecordingsService {
   Future<List<File>> list() async {
     final folder = await _folder();
     final files = folder.listSync().whereType<File>().toList();
-    files.sort((a, b) => b.lastModifiedSync().compareTo(a.lastModifiedSync()));
+    final times = {for (final file in files) file: file.lastModifiedSync()};
+    files.sort((a, b) => times[b]!.compareTo(times[a]!));
     return files;
   }
 

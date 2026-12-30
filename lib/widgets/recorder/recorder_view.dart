@@ -29,7 +29,7 @@ class RecorderView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: Listenable.merge([recorder, finder, texts]),
+      listenable: Listenable.merge([recorder, finder]),
       builder: (context, _) {
         final isRecording = !recorder.isIdle;
         if (!isRecording && finder.isEmpty) {
@@ -55,10 +55,13 @@ class RecorderView extends StatelessWidget {
             ),
           ),
           main: isRecording
-              ? RunningRecording(
-                  recorder: recorder,
-                  texts: texts,
-                  actions: actions,
+              ? ListenableBuilder(
+                  listenable: texts,
+                  builder: (_, _) => RunningRecording(
+                    recorder: recorder,
+                    texts: texts,
+                    actions: actions,
+                  ),
                 )
               : null,
         );

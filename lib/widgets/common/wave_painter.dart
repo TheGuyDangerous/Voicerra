@@ -13,6 +13,7 @@ class WavePainter extends CustomPainter {
   final double step;
   final Color color;
   final Color restColor;
+  final bool isFading;
 
   const WavePainter({
     required this.levels,
@@ -23,6 +24,7 @@ class WavePainter extends CustomPainter {
     required this.step,
     required this.color,
     required this.restColor,
+    this.isFading = false,
   });
 
   @override
@@ -41,7 +43,10 @@ class WavePainter extends CustomPainter {
       final reach = max(level * (size.height - space - _barWidth) / 2, 0.01);
       final x = _barWidth / 2 + bar * distance;
       final place = bar / count;
-      paint.color = place >= start && place < progress ? color : restColor;
+      final shown = place >= start && place < progress ? color : restColor;
+      paint.color = isFading
+          ? shown.withValues(alpha: shown.a * _fadeAt(place))
+          : shown;
       canvas.drawLine(
         Offset(x, middle - reach),
         Offset(x, middle + reach),
@@ -55,6 +60,13 @@ class WavePainter extends CustomPainter {
     }
   }
 
+  double _fadeAt(double place) {
+    if (place < 0.2) return 0.15;
+    if (place < 0.7) return 0.15 + (place - 0.2) / 0.5 * 0.85;
+    if (place < 0.9) return 1 - (place - 0.7) / 0.2 * 0.75;
+    return 0.25;
+  }
+
   @override
   bool shouldRepaint(WavePainter oldDelegate) {
     return levels != oldDelegate.levels ||
@@ -62,6 +74,7 @@ class WavePainter extends CustomPainter {
         start != oldDelegate.start ||
         progress != oldDelegate.progress ||
         color != oldDelegate.color ||
+        isFading != oldDelegate.isFading ||
         restColor != oldDelegate.restColor;
   }
 }

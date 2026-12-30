@@ -49,10 +49,13 @@ class StudioRecordings extends StatelessWidget {
         for (final MapEntry(key: day, value: recordings) in days.entries) ...[
           SectionTitle(text: day),
           for (final recording in recordings)
-            RecordingCard(
-              recording: recording,
-              texts: texts,
-              onTap: () => actions.onOpen(recording),
+            ListenableBuilder(
+              listenable: texts,
+              builder: (_, _) => RecordingCard(
+                recording: recording,
+                texts: texts,
+                onTap: () => actions.onOpen(recording),
+              ),
             ),
         ],
       ],
