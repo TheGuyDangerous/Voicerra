@@ -3,6 +3,7 @@ import 'package:voicerra/models/spoken_language.dart';
 import 'package:voicerra/models/spoken_languages.dart';
 import 'package:voicerra/screens/recorder/recording_controller.dart';
 import 'package:voicerra/services/models/model_downloads.dart';
+import 'package:voicerra/services/speech/speech_settings.dart';
 import 'package:voicerra/utils/messages.dart';
 import 'package:voicerra/widgets/common/split/show_panel.dart';
 import 'package:voicerra/widgets/languages/language_sheet.dart';
@@ -14,7 +15,9 @@ Future<void> writeRecording(
   ModelDownloads? downloads, {
   String? language,
 }) async {
-  if (!await askForSpeechModel(context, downloads) || !context.mounted) return;
+  final code = language ?? controller.recording.details.language;
+  final isReady = await askForSpeechModel(context, downloads, language: code);
+  if (!isReady || !context.mounted) return;
   await attempt(
     context,
     () => controller.texts.write(controller.recording, language: language),
@@ -32,7 +35,7 @@ Future<void> rewriteRecording(
     LanguageSheet(
       title: 'Write it again',
       subtitle: 'Choose the language that was spoken.',
-      languages: [anyLanguage, ...spokenLanguages],
+      languages: SpeechSettings.instance.languages,
       selected: languageOf(controller.recording.details.language),
     ),
     entry: 'spoken language',

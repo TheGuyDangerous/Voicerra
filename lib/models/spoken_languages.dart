@@ -1,4 +1,6 @@
+import 'package:voicerra/models/more_languages.dart';
 import 'package:voicerra/models/spoken_language.dart';
+import 'package:voicerra/models/translation_languages.dart';
 
 final SpokenLanguage anyLanguage = SpokenLanguage(
   '',
@@ -7,10 +9,11 @@ final SpokenLanguage anyLanguage = SpokenLanguage(
 );
 
 SpokenLanguage languageOf(String code) {
-  return spokenLanguages.firstWhere(
-    (language) => language.code == code,
-    orElse: () => anyLanguage,
-  );
+  return [
+    ...spokenLanguages,
+    ...translationLanguages,
+    ...moreLanguages,
+  ].firstWhere((language) => language.code == code, orElse: () => anyLanguage);
 }
 
 const List<SpokenLanguage> spokenLanguages = [

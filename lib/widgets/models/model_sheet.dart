@@ -1,14 +1,19 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/models/phone_model.dart';
 import 'package:voicerra/services/models/model_downloads.dart';
-import 'package:voicerra/services/models/speech_model.dart';
+import 'package:voicerra/services/speech/speech_settings.dart';
 import 'package:voicerra/widgets/common/show_app_sheet.dart';
 import 'package:voicerra/widgets/models/model_sheet_state.dart';
 
 Future<bool> askForSpeechModel(
-  BuildContext context, [
-  ModelDownloads? downloads,
-]) => askForModel(context, speechModel, downloads);
+  BuildContext context,
+  ModelDownloads? downloads, {
+  String? language,
+}) async {
+  final model = await SpeechSettings.instance.loadModel(language);
+  if (!context.mounted) return false;
+  return askForModel(context, model, downloads);
+}
 
 Future<bool> askForModel(
   BuildContext context,

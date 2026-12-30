@@ -3,8 +3,8 @@ import 'package:voicerra/models/recording.dart';
 import 'package:voicerra/models/recording_step.dart';
 import 'package:voicerra/screens/recorder/recording_job.dart';
 import 'package:voicerra/services/models/model_store.dart';
-import 'package:voicerra/services/models/speech_model.dart';
 import 'package:voicerra/services/recordings/recording_library.dart';
+import 'package:voicerra/services/speech/can_write_speech.dart';
 import 'package:voicerra/services/speech/phone_speech.dart';
 import 'package:voicerra/services/speech/speech_engine.dart';
 
@@ -30,8 +30,9 @@ class RecordingTexts with ChangeNotifier {
 
   Future<void> write(Recording recording, {String? language}) async {
     final now = _now(recording);
-    final isFinished = library.stepOf(now) == RecordingStep.written;
-    if (isFinished) _finished.add(now.details.textId!);
+    if (library.stepOf(now) == RecordingStep.written) {
+      _finished.add(now.details.textId!);
+    }
     await library.update(recording, (details) => details.waiting(language));
     await goOn();
   }
@@ -59,7 +60,7 @@ class RecordingTexts with ChangeNotifier {
       if (next == null) return;
       if (next.details.tries >= _mostTries) {
         await _setStep(next, RecordingStep.failed);
-      } else if (await models.isInstalled(speechModel)) {
+      } else if (await canWriteSpeech(models, next.details.language)) {
         await _write(next);
       } else {
         await _setStep(next, RecordingStep.open);
