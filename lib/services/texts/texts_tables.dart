@@ -23,6 +23,12 @@ CREATE TABLE pieces (
 ''');
 }
 
+Future<void> addPlaces(Database db) async {
+  await db.execute(
+    "ALTER TABLE texts ADD COLUMN place TEXT NOT NULL DEFAULT 'latest'",
+  );
+}
+
 Future<void> createTranslations(Database db) async {
   await db.execute('''
 CREATE TABLE translations (

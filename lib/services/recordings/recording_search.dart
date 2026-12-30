@@ -1,9 +1,10 @@
 import 'package:voicerra/models/recording.dart';
 import 'package:voicerra/services/recordings/recording_library.dart';
+import 'package:voicerra/services/texts/text_search.dart';
 
 class RecordingSearch {
   final RecordingLibrary library;
-  final Expando<String> _words = Expando();
+  late final TextSearch _texts = TextSearch(library.texts);
 
   RecordingSearch(this.library);
 
@@ -12,21 +13,12 @@ class RecordingSearch {
     if (words.isEmpty) return library.recordings;
     final found = <Recording>[];
     for (final recording in library.recordings.toList()) {
+      final text = library.textOf(recording);
       final isFound =
           recording.title.toLowerCase().contains(words) ||
-          (await _wordsOf(recording)).contains(words);
+          (text != null && await _texts.hasWords(text, words));
       if (isFound) found.add(recording);
     }
     return found;
-  }
-
-  Future<String> _wordsOf(Recording recording) async {
-    final text = library.textOf(recording);
-    if (text == null) return '';
-    final known = _words[text];
-    if (known != null) return known;
-    final pieces = await library.texts.piecesOf(text);
-    final words = pieces.map((piece) => piece.text).join(' ').toLowerCase();
-    return _words[text] = words;
   }
 }

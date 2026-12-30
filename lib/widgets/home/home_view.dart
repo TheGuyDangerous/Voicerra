@@ -1,16 +1,17 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:voicerra/models/listening_step.dart';
 import 'package:voicerra/screens/home/listening_controller.dart';
 import 'package:voicerra/screens/main/show_tab.dart';
 import 'package:voicerra/screens/recorder/recording_texts.dart';
 import 'package:voicerra/screens/texts/all_texts_screen.dart';
 import 'package:voicerra/screens/texts/file_controller.dart';
 import 'package:voicerra/screens/texts/text_screen.dart';
+import 'package:voicerra/screens/texts/use_row.dart';
 import 'package:voicerra/screens/translation/live_translation.dart';
 import 'package:voicerra/services/speech/speech_settings.dart';
 import 'package:voicerra/services/translation/translation_support.dart';
 import 'package:voicerra/widgets/home/home_actions.dart';
 import 'package:voicerra/widgets/home/home_columns.dart';
+import 'package:voicerra/widgets/home/home_texts.dart';
 import 'package:voicerra/widgets/languages/language_sheet.dart';
 import 'package:voicerra/widgets/languages/reading_language.dart';
 
@@ -55,9 +56,11 @@ class HomeView extends StatelessWidget {
           ? () => chooseLiveLanguage(context, translation)
           : null,
       onReadAloud: () => showTab(context, 'Voice'),
-      onText: (text) => openText(context, text, translation),
       onJob: (job) => openText(context, job.writer.text, translation, job: job),
       onAllTexts: () => openAllTexts(context, translation, onOpenFile),
+      onSearch: () =>
+          openAllTexts(context, translation, onOpenFile, isSearch: true),
+      row: rowActions(context, translation),
     );
   }
 
@@ -67,25 +70,13 @@ class HomeView extends StatelessWidget {
 
     return ListenableBuilder(
       listenable: _changes,
-      builder: (context, _) {
-        final recorded = RecordingTexts.instance.job;
-        final job = files.isBusy ? files.job : recorded;
-        final hidden = {
-          job?.writer.id,
-          recorded?.writer.id,
-          if (controller.step != ListeningStep.off) controller.writer?.id,
-        };
-        final texts = controller.library.texts.toList()
-          ..removeWhere((text) => hidden.contains(text.id));
-        return HomeColumns(
-          controller: controller,
-          translation: translation,
-          texts: texts,
-          job: job,
-          scroll: scroll,
-          actions: actions,
-        );
-      },
+      builder: (context, _) => HomeColumns(
+        controller: controller,
+        translation: translation,
+        texts: HomeTexts.of(controller, files, RecordingTexts.instance.job),
+        scroll: scroll,
+        actions: actions,
+      ),
     );
   }
 }

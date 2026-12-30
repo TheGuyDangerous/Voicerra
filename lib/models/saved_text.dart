@@ -1,5 +1,6 @@
 import 'package:characters/characters.dart';
 import 'package:voicerra/models/speech_piece.dart';
+import 'package:voicerra/models/text_place.dart';
 import 'package:voicerra/utils/first_words.dart';
 import 'package:voicerra/utils/languages_of.dart';
 
@@ -11,6 +12,7 @@ class SavedText {
   final String opening;
   final List<String> languages;
   final Duration length;
+  final TextPlace place;
 
   const SavedText({
     required this.id,
@@ -18,6 +20,7 @@ class SavedText {
     this.opening = '',
     this.languages = const [],
     this.length = Duration.zero,
+    this.place = TextPlace.latest,
   });
 
   factory SavedText.fromPieces(
@@ -46,6 +49,7 @@ class SavedText {
           if (code.isNotEmpty) code,
       ],
       length: Duration(milliseconds: row['length'] as int),
+      place: TextPlace.values.byName(row['place'] as String),
     );
   }
 
@@ -60,13 +64,18 @@ class SavedText {
 
   String get _firstWords => firstWords(opening);
 
-  SavedText renamed(String title) {
+  SavedText renamed(String title) => _copy(title: title);
+
+  SavedText movedTo(TextPlace place) => _copy(place: place);
+
+  SavedText _copy({String? title, TextPlace? place}) {
     return SavedText(
       id: id,
-      title: title,
+      title: title ?? this.title,
       opening: opening,
       languages: languages,
       length: length,
+      place: place ?? this.place,
     );
   }
 
@@ -77,6 +86,7 @@ class SavedText {
       'opening': opening,
       'language': languages.join(','),
       'length': length.inMilliseconds,
+      'place': place.name,
     };
   }
 }

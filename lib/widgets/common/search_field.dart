@@ -5,14 +5,18 @@ import 'package:voicerra/theme/look_scope.dart';
 
 class SearchField extends StatelessWidget {
   final String hint;
-  final ValueChanged<String> onChanged;
+  final ValueChanged<String>? onChanged;
   final TextEditingController? controller;
+  final bool isOpen;
+  final VoidCallback? onTap;
 
   const SearchField({
     super.key,
     required this.hint,
-    required this.onChanged,
+    this.onChanged,
     this.controller,
+    this.isOpen = false,
+    this.onTap,
   });
 
   @override
@@ -24,6 +28,9 @@ class SearchField extends StatelessWidget {
 
     return TextField(
       controller: controller,
+      autofocus: isOpen,
+      readOnly: onTap != null,
+      onTap: onTap,
       onChanged: onChanged,
       style: theme.textTheme.bodyLarge,
       decoration: InputDecoration(

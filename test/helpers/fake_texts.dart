@@ -27,6 +27,9 @@ class FakeTexts extends TextsDatabase {
       put(text, pieces);
 
   @override
+  Future<void> move(SavedText text) async => put(text, saved[text.id]!.$2);
+
+  @override
   Future<void> delete(int id) async => saved.remove(id);
 }
 
