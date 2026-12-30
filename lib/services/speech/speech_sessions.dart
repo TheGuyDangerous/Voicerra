@@ -13,6 +13,7 @@ class SpeechSessions {
   final SteadyWork steady = SteadyWork();
   final Map<int, SpeechSession> _open = {};
   final Set<int> _finishing = {};
+  bool _isOnlyTalk = false;
   Completer<void>? _done;
   Timer? _silence;
   Timer? _idle;
@@ -22,7 +23,8 @@ class SpeechSessions {
   Future<void>? get over =>
       _open.isEmpty ? null : (_done ??= Completer()).future;
 
-  void add(SpeechSession session) {
+  void add(SpeechSession session, {bool isTalk = false}) {
+    _isOnlyTalk = isTalk && (_open.isEmpty || _isOnlyTalk);
     stopWaiting();
     steady.start();
     _open[session.id] = session;
@@ -44,7 +46,7 @@ class SpeechSessions {
     }
     _watch();
     if (_open.isNotEmpty) return;
-    steady.end();
+    steady.end(isLast: _isOnlyTalk);
     _done?.complete();
     _done = null;
     stopWaiting();

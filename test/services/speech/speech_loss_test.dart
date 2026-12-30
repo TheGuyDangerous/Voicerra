@@ -48,4 +48,21 @@ void main() {
     await tester.pump(const Duration(seconds: 11));
     expect(stuck, 1);
   });
+
+  testWidgets('only a talk is over without a pause', (tester) async {
+    final sessions = SpeechSessions(onStuck: () {}, onIdle: () {});
+
+    sessions.add(SpeechSession(1, (_) {}), isTalk: true);
+    sessions.take(const SpeechReply(1));
+    expect(sessions.steady.over, isNull);
+
+    sessions.add(SpeechSession(2, (_) {}));
+    sessions.add(SpeechSession(3, (_) {}), isTalk: true);
+    sessions.take(const SpeechReply(3));
+    sessions.take(const SpeechReply(2));
+    expect(sessions.steady.over, isNotNull);
+
+    await tester.pump(const Duration(minutes: 2));
+    expect(sessions.steady.over, isNull);
+  });
 }

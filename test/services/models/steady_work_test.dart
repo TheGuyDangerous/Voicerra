@@ -17,4 +17,10 @@ void main() {
     await tester.pump(const Duration(seconds: 2));
     expect((isOver, work.over), (true, null));
   });
+
+  test('the last work is over at once', () {
+    final work = SteadyWork()..start();
+    work.end(isLast: true);
+    expect(work.over, isNull);
+  });
 }
