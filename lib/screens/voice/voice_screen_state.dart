@@ -19,7 +19,7 @@ class VoiceScreenState extends State<VoiceScreen> {
     engine: widget.engine ?? phoneVoice,
     speech: widget.speech ?? phoneSpeech,
   );
-  late final LiveVisibility _visibility = LiveVisibility(_controller.live);
+  late final LiveVisibility _visibility = LiveVisibility(_controller);
 
   @override
   void initState() {

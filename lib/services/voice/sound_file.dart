@@ -4,8 +4,6 @@ import 'package:voicerra/models/sound.dart';
 import 'package:voicerra/models/wav_header.dart';
 import 'package:voicerra/services/speech/wav_samples.dart';
 
-const Duration _sampleLength = Duration(seconds: 10);
-
 Future<Sound> readSound(String path) async {
   final file = await File(path).open();
   try {
@@ -18,5 +16,5 @@ Future<Sound> readSound(String path) async {
   }
 }
 
-Future<Sound> readVoiceSample(String path) async =>
-    (await readSound(path)).first(_sampleLength);
+Future<Sound> readVoiceSample(String path, {required int seconds}) async =>
+    (await readSound(path)).first(Duration(seconds: seconds));
