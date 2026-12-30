@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/models/phone_model.dart';
+import 'package:voicerra/screens/settings/choose_speech_model.dart';
 import 'package:voicerra/screens/settings/settings_controller.dart';
 import 'package:voicerra/screens/settings/settings_screen.dart';
 import 'package:voicerra/screens/settings/show_licences.dart';
@@ -38,15 +39,16 @@ class SettingsScreenState extends State<SettingsScreen> {
       showPanel<void>(context, const LookSheet(), entry: 'look');
 
   void _chooseLanguage() {
-    if (WindowLayout.of(context) != WindowLayout.wide) {
-      chooseSpokenLanguage(context);
-      return;
-    }
+    final isWide = WindowLayout.of(context) == WindowLayout.wide;
+    if (!isWide) return chooseSpokenLanguage(context).ignore();
     final panel = SpokenLanguageSheet(
       onSelected: SpeechSettings.instance.choose,
     );
     showPanel<void>(context, panel, entry: 'language');
   }
+
+  void _chooseSpeechModel() =>
+      chooseSpeechModel(context, onLanguage: _chooseLanguage);
 
   void _showContributors() =>
       showPanel<void>(context, const ContributorsSheet(), entry: 'people');
@@ -76,6 +78,7 @@ class SettingsScreenState extends State<SettingsScreen> {
             controller: _controller,
             onLook: _chooseLook,
             onModel: _showModel,
+            onSpeechModel: _chooseSpeechModel,
             onLanguage: _chooseLanguage,
             onContributors: _showContributors,
             onLicences: _showLicences,
@@ -84,6 +87,7 @@ class SettingsScreenState extends State<SettingsScreen> {
             controller: _controller,
             onLook: _chooseLook,
             onModel: _showModel,
+            onSpeechModel: _chooseSpeechModel,
             onLanguage: _chooseLanguage,
             onContributors: _showContributors,
             onLicences: _showLicences,

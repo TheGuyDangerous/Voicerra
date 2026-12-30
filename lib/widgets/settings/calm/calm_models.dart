@@ -8,16 +8,19 @@ import 'package:voicerra/widgets/common/calm/calm_row.dart';
 import 'package:voicerra/widgets/common/section_title.dart';
 import 'package:voicerra/widgets/common/split/chosen_row.dart';
 import 'package:voicerra/widgets/settings/calm/model_state.dart';
+import 'package:voicerra/widgets/settings/speech/speech_model_row.dart';
 
 class CalmModels extends StatelessWidget {
   final SettingsController controller;
   final ValueChanged<PhoneModel> onModel;
+  final VoidCallback onSpeechModel;
   final VoidCallback onLanguage;
 
   const CalmModels({
     super.key,
     required this.controller,
     required this.onModel,
+    required this.onSpeechModel,
     required this.onLanguage,
   });
 
@@ -44,6 +47,7 @@ class CalmModels extends StatelessWidget {
               onTap: () => onModel(model),
             ),
           ),
+        SpeechModelRow(onTap: onSpeechModel),
         ChosenRow(
           entry: 'language',
           child: CalmRow(

@@ -63,9 +63,10 @@ extension DownloadUpdates on ModelDownloads {
 
   Future<void> _restoreModel(PhoneModel model, {required bool isLost}) async {
     if (await store.isInstalled(model)) return;
+    final record = await downloader.activeRecord(model);
+    if (record == null && !await store.hasFolder(model)) return;
     final parts = await store.partsOf(model);
     final isComplete = parts.every((file) => file.isComplete);
-    final record = await downloader.activeRecord(model);
     if (record == null) return isComplete ? finish(model) : null;
     if (stateOf(model) != null) return;
     final received = parts.fold(0, (sum, file) => sum + file.receivedBytes);

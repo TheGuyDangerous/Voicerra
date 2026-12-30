@@ -6,6 +6,7 @@ import 'package:voicerra/models/speech_reply.dart';
 import 'package:voicerra/services/models/large_model.dart';
 import 'package:voicerra/services/models/model_turn.dart';
 import 'package:voicerra/services/models/model_worker.dart';
+import 'package:voicerra/services/speech/speech_order.dart';
 import 'package:voicerra/services/speech/speech_session.dart';
 import 'package:voicerra/services/speech/speech_sessions.dart';
 import 'package:voicerra/services/speech/speech_worker.dart';
@@ -48,9 +49,8 @@ class SpeechEngine extends LargeModel {
 
   SpeechSession _start(SpeechAction action, String language, String path) {
     final session = SpeechSession(++_lastId, _send);
-    final id = session.id;
     _sessions.add(session, isTalk: action == SpeechAction.listen);
-    _send(SpeechCommand(action, session: id, language: language, path: path));
+    _send(speechOrder(action, session.id, language: language, path: path));
     return session;
   }
 
