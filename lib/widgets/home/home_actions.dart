@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
-import 'package:voicerra/models/saved_text.dart';
 import 'package:voicerra/screens/texts/file_transcriber.dart';
+import 'package:voicerra/widgets/texts/row_actions.dart';
 
 class HomeActions {
   final VoidCallback onListen;
@@ -9,7 +9,8 @@ class HomeActions {
   final VoidCallback? onReadingLanguage;
   final VoidCallback onReadAloud;
   final VoidCallback onAllTexts;
-  final ValueChanged<SavedText> onText;
+  final VoidCallback onSearch;
+  final RowActions row;
   final ValueChanged<FileTranscriber> onJob;
 
   const HomeActions({
@@ -19,7 +20,8 @@ class HomeActions {
     required this.onReadingLanguage,
     required this.onReadAloud,
     required this.onAllTexts,
-    required this.onText,
+    required this.onSearch,
+    required this.row,
     required this.onJob,
   });
 }

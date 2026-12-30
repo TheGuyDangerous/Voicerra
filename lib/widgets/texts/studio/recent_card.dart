@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/models/saved_text.dart';
 import 'package:voicerra/utils/format.dart';
 import 'package:voicerra/utils/spoken_names.dart';
+import 'package:voicerra/utils/text_when.dart';
 import 'package:voicerra/widgets/common/studio/studio_card.dart';
 
 class RecentCard extends StatelessWidget {
@@ -18,7 +19,7 @@ class RecentCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final when = formatWhen(text.createdTime, DateTime.now());
+    final when = textWhen(text);
 
     return StudioCard(
       onTap: onTap,

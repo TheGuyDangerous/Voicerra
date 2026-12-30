@@ -11,7 +11,7 @@ Future<List<SourceText>> sourceTexts() async {
   final notes = NotesLibrary.instance;
   await notes.load();
   return [
-    for (final text in library.texts.take(_latestTexts))
+    for (final text in library.shown.take(_latestTexts))
       SourceText(text.heading, await _wordsOf(library, text)),
     for (final note in notes.notes!)
       if (note.description.trim().isNotEmpty)

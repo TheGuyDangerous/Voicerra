@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:voicerra/models/saved_text.dart';
 import 'package:voicerra/models/speech_piece.dart';
+import 'package:voicerra/models/text_place.dart';
 import 'package:voicerra/services/texts/texts_database.dart';
 import 'package:voicerra/services/texts/translations.dart';
 
@@ -13,6 +14,14 @@ class TextLibrary with ChangeNotifier {
 
   TextLibrary(this._database, {Translations? translations})
     : translations = translations ?? Translations(_database);
+
+  List<SavedText> get shown => [
+    ...inPlace(TextPlace.pinned),
+    ...inPlace(TextPlace.latest),
+  ];
+
+  List<SavedText> inPlace(TextPlace place) =>
+      texts.where((text) => text.place == place).toList();
 
   Future<void> load() async {
     texts = await _database.readTexts();
@@ -27,7 +36,24 @@ class TextLibrary with ChangeNotifier {
     List<SpeechPiece> pieces, {
     int from = 0,
   }) async {
-    await _database.save(text, pieces, from);
+    final old = texts.where((other) => other.id == text.id).firstOrNull;
+    final next = old == null ? text : text.movedTo(old.place);
+    await _database.save(next, pieces, from);
+    _show(next);
+  }
+
+  Future<void> move(SavedText text, TextPlace place) async {
+    final next = text.movedTo(place);
+    _show(next);
+    try {
+      await _database.move(next);
+    } catch (_) {
+      _show(text);
+      rethrow;
+    }
+  }
+
+  void _show(SavedText text) {
     texts = [
       text,
       for (final other in texts)

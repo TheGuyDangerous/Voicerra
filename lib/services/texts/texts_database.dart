@@ -10,12 +10,16 @@ class TextsDatabase {
   Future<Database> _open() async {
     return openDatabase(
       p.join(await getDatabasesPath(), 'texts.db'),
-      version: 2,
+      version: 3,
       onCreate: (db, _) async {
         await createTexts(db);
         await createTranslations(db);
+        await addPlaces(db);
       },
-      onUpgrade: (db, _, _) => createTranslations(db),
+      onUpgrade: (db, from, _) async {
+        if (from < 2) await createTranslations(db);
+        await addPlaces(db);
+      },
     );
   }
 
@@ -56,6 +60,16 @@ class TextsDatabase {
       });
     }
     await batch.commit(noResult: true);
+  }
+
+  Future<void> move(SavedText text) async {
+    final db = await connection;
+    await db.update(
+      'texts',
+      {'place': text.place.name},
+      where: 'id = ?',
+      whereArgs: [text.id],
+    );
   }
 
   Future<void> delete(int id) async {

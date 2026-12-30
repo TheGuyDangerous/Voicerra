@@ -1,13 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/models/listening_step.dart';
-import 'package:voicerra/models/saved_text.dart';
 import 'package:voicerra/models/spoken_language.dart';
 import 'package:voicerra/screens/home/listening_controller.dart';
-import 'package:voicerra/screens/texts/file_transcriber.dart';
 import 'package:voicerra/screens/translation/live_translation.dart';
 import 'package:voicerra/utils/window_layout.dart';
 import 'package:voicerra/widgets/common/page_frame.dart';
 import 'package:voicerra/widgets/home/home_actions.dart';
+import 'package:voicerra/widgets/home/home_texts.dart';
 import 'package:voicerra/widgets/home/listen_button.dart';
 import 'package:voicerra/widgets/home/studio/heard_card.dart';
 import 'package:voicerra/widgets/home/studio/home_desk.dart';
@@ -20,8 +19,7 @@ class StudioHome extends StatelessWidget {
   final ListeningController controller;
   final SpokenLanguage language;
   final LiveTranslation translation;
-  final List<SavedText> texts;
-  final FileTranscriber? job;
+  final HomeTexts texts;
   final ScrollController scroll;
   final HomeActions actions;
 
@@ -31,7 +29,6 @@ class StudioHome extends StatelessWidget {
     required this.language,
     required this.translation,
     required this.texts,
-    required this.job,
     required this.scroll,
     required this.actions,
   });
@@ -67,7 +64,7 @@ class StudioHome extends StatelessWidget {
             translation: translation,
             actions: actions,
           ),
-          if (!isWide) LastDone(texts: texts, job: job, actions: actions),
+          if (!isWide) LastDone(texts: texts, actions: actions),
         ],
       ],
     );

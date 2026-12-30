@@ -56,9 +56,14 @@ class TextScreenState extends State<TextScreen> {
   }
 
   void _delete() {
-    final original = _translation?.original ?? _written;
     _translation?.cancel();
-    deleteText(context, _text, original, widget.live.library);
+    deleteText(
+      context,
+      _text,
+      widget.live.library,
+      written: _translation?.original ?? _written,
+      onDeleted: () => Navigator.pop(context),
+    );
   }
 
   void _translate([SpokenLanguage? language]) =>
