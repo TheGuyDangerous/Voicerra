@@ -1,0 +1,85 @@
+name: Tiny ASR library
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/tinyasr.yml
+
+permissions:
+  contents: read
+
+env:
+  SOURCE: dkaraush/tinyasr
+  COMMIT: c2e03f26442ab2e4b9e14c3919a85eede2f86d84
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      matrix:
+        include:
+          - name: android-arm64.so
+            target: aarch64-linux-android
+            runner: ubuntu-latest
+          - name: android-x64.so
+            target: x86_64-linux-android
+            runner: ubuntu-latest
+          - name: linux-x64.so
+            target: x86_64-unknown-linux-gnu
+            runner: ubuntu-latest
+          - name: ios-arm64.dylib
+            target: aarch64-apple-ios
+            runner: xcode-27
+          - name: ios-simulator-arm64.dylib
+            target: aarch64-apple-ios-sim
+            runner: xcode-27
+          - name: ios-simulator-x64.dylib
+            target: x86_64-apple-ios
+            runner: xcode-27
+          - name: macos-arm64.dylib
+            target: aarch64-apple-darwin
+            runner: xcode-27
+    env:
+      IPHONEOS_DEPLOYMENT_TARGET: "16.4"
+      MACOSX_DEPLOYMENT_TARGET: "12.0"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.SOURCE }}
+          ref: ${{ env.COMMIT }}
+
+      - name: Add the target
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          rustup target add ${{ matrix.target }}
+
+      - name: Use the Android linker
+        if: contains(matrix.target, 'android')
+        run: |
+          tools="$ANDROID_NDK_LATEST_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          {
+            echo "CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER=$tools/aarch64-linux-android24-clang"
+            echo "CARGO_TARGET_X86_64_LINUX_ANDROID_LINKER=$tools/x86_64-linux-android24-clang"
+          } >> "$GITHUB_ENV"
+
+      - name: Build
+        run: |
+          case "${{ matrix.name }}" in
+            *.so) flags="-C link-arg=-Wl,-soname,libtinyasr.so -C link-arg=-Wl,-z,max-page-size=16384" ;;
+            *) flags="-C link-arg=-Wl,-headerpad_max_install_names" ;;
+          esac
+          RUSTFLAGS="$flags -C strip=symbols" cargo rustc --release \
+            --features c-api --crate-type cdylib --target ${{ matrix.target }}
+          mkdir out
+          find target/${{ matrix.target }}/release -maxdepth 1 -name 'libtinyasr.*' \
+            \( -name '*.so' -o -name '*.dylib' \) -exec cp {} "out/${{ matrix.name }}" \;
+          ls -l out
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.name }}
+          path: out/${{ matrix.name }}
+          if-no-files-found: error
