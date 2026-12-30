@@ -21,7 +21,7 @@ class EnglishReader implements VoiceReader {
               tokenScoresJson: '$folder/token_scores.json',
               voiceEmbeddingCacheCapacity: 2,
             ),
-            numThreads: 4,
+            numThreads: 2,
           ),
         ),
       );

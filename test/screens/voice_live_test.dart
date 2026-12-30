@@ -43,6 +43,8 @@ void main() {
         : find.text('Make the audio');
     await tester.tap(action);
     await pumpFiles(tester);
+    await tester.pump(const Duration(milliseconds: 600));
+    await pumpFiles(tester);
   }
 
   for (final look in Look.values) {

@@ -8,6 +8,7 @@ class ModelTurn {
   int _waiting = 0;
 
   bool get isWanted => _waiting > 0;
+  bool get isFree => !isWanted && _loaded?.work == null;
 
   Future<void> take(LargeModel model) {
     _waiting++;
