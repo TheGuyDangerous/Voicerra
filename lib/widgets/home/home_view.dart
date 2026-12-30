@@ -7,12 +7,13 @@ import 'package:voicerra/screens/texts/file_controller.dart';
 import 'package:voicerra/screens/texts/text_screen.dart';
 import 'package:voicerra/screens/texts/use_row.dart';
 import 'package:voicerra/screens/translation/live_translation.dart';
+import 'package:voicerra/services/models/model_downloads.dart';
 import 'package:voicerra/services/speech/speech_settings.dart';
 import 'package:voicerra/services/translation/translation_support.dart';
 import 'package:voicerra/widgets/home/home_actions.dart';
 import 'package:voicerra/widgets/home/home_columns.dart';
 import 'package:voicerra/widgets/home/home_texts.dart';
-import 'package:voicerra/widgets/languages/language_sheet.dart';
+import 'package:voicerra/widgets/languages/choose_spoken_language.dart';
 import 'package:voicerra/widgets/languages/reading_language.dart';
 
 class HomeView extends StatelessWidget {
@@ -20,6 +21,7 @@ class HomeView extends StatelessWidget {
   final FileController files;
   final LiveTranslation translation;
   final ScrollController scroll;
+  final ModelDownloads? downloads;
   final VoidCallback onListen;
   final ValueChanged<BuildContext> onOpenFile;
 
@@ -29,6 +31,7 @@ class HomeView extends StatelessWidget {
     required this.files,
     required this.translation,
     required this.scroll,
+    required this.downloads,
     required this.onListen,
     required this.onOpenFile,
   });
@@ -43,7 +46,7 @@ class HomeView extends StatelessWidget {
   ]);
 
   Future<void> _chooseLanguage(BuildContext context) async {
-    if (!await chooseSpokenLanguage(context)) return;
+    if (!await chooseSpokenLanguage(context, downloads)) return;
     if (controller.isOn) await controller.restart();
   }
 

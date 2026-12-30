@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-
+import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/models/listening_step.dart';
 
 import '../helpers/app_driver.dart';
@@ -20,7 +20,12 @@ void main() {
     await pumpScreen(tester, home.screen);
     await home.tapMic(tester);
 
-    expect(find.text('Download 652.3 MB'), findsOneWidget);
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'English');
+    await tester.pump();
+    await tester.tap(find.text('English').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Get English'), findsOneWidget);
     await tester.tap(find.text('Not now'));
     await tester.pumpAndSettle();
     expect(home.microphone.isOpen, isFalse);

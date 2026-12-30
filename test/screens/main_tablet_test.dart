@@ -14,10 +14,18 @@ void main() {
     expect(find.byType(BottomBar), findsNothing);
     final bar = tester.getRect(find.byType(SideBar));
     expect(bar.width, lessThan(100));
-    final recorder = tester.getCenter(find.bySemanticsLabel('Recorder'));
-    expect(recorder.dy, closeTo(sideways.height / 2, 1));
+    final first = tester.getCenter(find.bySemanticsLabel('Home'));
+    final last = tester.getCenter(find.bySemanticsLabel('Settings'));
+    expect((first.dy + last.dy) / 2, closeTo(sideways.height / 2, 1));
 
-    for (final name in ['Voice', 'Recorder', 'Notes', 'Settings', 'Home']) {
+    for (final name in [
+      'Voice',
+      'Translate',
+      'Recorder',
+      'Notes',
+      'Settings',
+      'Home',
+    ]) {
       await openTab(tester, name);
       expect(tester.takeException(), isNull);
     }

@@ -29,7 +29,7 @@ class StudioNoNotes extends StatelessWidget {
           left: DeskCard(
             leading: const IconDisc(icon: Iconsax.microphone_copy),
             title: 'Speak it',
-            subtitle: 'In 28 languages',
+            subtitle: 'In 77 languages and Hinglish',
             onTap: onSpeak,
           ),
           right: DeskCard(

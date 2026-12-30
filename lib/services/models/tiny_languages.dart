@@ -11,12 +11,18 @@ final List<SpokenLanguage> tinyLanguages = [
   for (final pack in tinyPacks) ...pack.languages,
 ]..sort(_byName);
 
-final Map<String, List<SpokenLanguage>> tinyLanguageGroups = {
-  'Indian languages': tinyLanguages.where(_isIndian).toList(),
-  'Other languages': tinyLanguages
-      .where((language) => language != hinglishLanguage && !_isIndian(language))
-      .toList(),
-};
+Map<String, List<SpokenLanguage>> tinyLanguageGroups(
+  List<SpokenLanguage> ready,
+) {
+  final rest = tinyLanguages
+      .where((one) => one != hinglishLanguage && !ready.contains(one))
+      .toList();
+  return {
+    'Ready on this device': ready,
+    'Indian languages': rest.where(_isIndian).toList(),
+    'Other languages': rest.where((one) => !_isIndian(one)).toList(),
+  };
+}
 
 TinyPack tinyPackOf(String code) =>
     tinyPacks.firstWhere((pack) => pack.codes.containsKey(code));

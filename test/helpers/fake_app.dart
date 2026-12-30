@@ -9,6 +9,17 @@ import 'package:voicerra/theme/look_controller.dart';
 import 'app_driver.dart';
 import 'fake_downloads.dart';
 
+void mockApp() {
+  SharedPreferences.setMockInitialValues({});
+  PackageInfo.setMockInitialValues(
+    appName: 'Voicerra',
+    packageName: 'com.voicerra',
+    version: '5.0.0',
+    buildNumber: '1',
+    buildSignature: '',
+  );
+}
+
 Future<LookController> pumpApp(
   WidgetTester tester, {
   Object Function()? readNotes,
@@ -18,14 +29,7 @@ Future<LookController> pumpApp(
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  SharedPreferences.setMockInitialValues({});
-  PackageInfo.setMockInitialValues(
-    appName: 'Voicerra',
-    packageName: 'com.voicerra',
-    version: '5.0.0',
-    buildNumber: '1',
-    buildSignature: '',
-  );
+  mockApp();
   if (!hasFolder) mockSupportFolder();
   databaseFactory = databaseFactorySqflitePlugin;
   mockChannel('com.tekartik.sqflite', (call) {

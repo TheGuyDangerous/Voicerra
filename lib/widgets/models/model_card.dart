@@ -34,10 +34,7 @@ class ModelCard extends StatelessWidget {
           spacing: 12,
           children: [
             Expanded(
-              child: StageText(
-                title: model.use.split(':').first,
-                subtitle: model.about,
-              ),
+              child: StageText(title: model.shortUse, subtitle: model.about),
             ),
             Text(
               size,

@@ -13,9 +13,10 @@ bool get canReadHindiInOwnVoice =>
     defaultTargetPlatform == TargetPlatform.android;
 
 final List<PhoneModel> speechModels = [
-  speechModel,
   if (canUseTinyAsr)
-    for (final pack in tinyPacks) pack.model,
+    for (final pack in tinyPacks) pack.model
+  else
+    speechModel,
 ];
 
 List<PhoneModel> get phoneModels => [

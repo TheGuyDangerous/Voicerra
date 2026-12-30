@@ -31,12 +31,14 @@ void main() {
   });
 
   test('the groups show every language once', () {
-    final groups = tinyLanguageGroups.values.expand((group) => group).toList();
+    final ready = [languageOf('pa')];
+    final byName = tinyLanguageGroups(ready);
+    final groups = byName.values.expand((group) => group).toList();
 
     expect(groups, hasLength(tinyLanguages.length - 1));
     expect(groups, isNot(contains(hinglishLanguage)));
     expect(
-      tinyLanguageGroups['Indian languages']!.map((one) => one.name),
+      byName['Indian languages']!.map((one) => one.name),
       containsAll(['Hindi', 'Marathi', 'Tamil']),
     );
   });

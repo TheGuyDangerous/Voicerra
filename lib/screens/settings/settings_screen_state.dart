@@ -1,16 +1,16 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/models/phone_model.dart';
-import 'package:voicerra/screens/settings/choose_speech_model.dart';
 import 'package:voicerra/screens/settings/settings_controller.dart';
 import 'package:voicerra/screens/settings/settings_screen.dart';
 import 'package:voicerra/screens/settings/show_licences.dart';
 import 'package:voicerra/services/models/model_downloads.dart';
+import 'package:voicerra/services/models/ready_languages.dart';
 import 'package:voicerra/services/speech/speech_settings.dart';
 import 'package:voicerra/utils/window_layout.dart';
 import 'package:voicerra/widgets/common/by_look.dart';
 import 'package:voicerra/widgets/common/split/show_panel.dart';
 import 'package:voicerra/widgets/common/split/split_page.dart';
-import 'package:voicerra/widgets/languages/language_sheet.dart';
+import 'package:voicerra/widgets/languages/choose_spoken_language.dart';
 import 'package:voicerra/widgets/languages/spoken_language_sheet.dart';
 import 'package:voicerra/widgets/look/look_sheet.dart';
 import 'package:voicerra/widgets/models/model_sheet.dart';
@@ -38,17 +38,20 @@ class SettingsScreenState extends State<SettingsScreen> {
   void _chooseLook() =>
       showPanel<void>(context, const LookSheet(), entry: 'look');
 
-  void _chooseLanguage() {
-    final isWide = WindowLayout.of(context) == WindowLayout.wide;
-    if (!isWide) return chooseSpokenLanguage(context).ignore();
+  Future<void> _chooseLanguage() async {
+    final downloads = _controller.downloads;
+    if (WindowLayout.of(context) != WindowLayout.wide) {
+      await chooseSpokenLanguage(context, downloads);
+      return;
+    }
+    final ready = await readyLanguages(downloads.store);
+    if (!mounted) return;
     final panel = SpokenLanguageSheet(
-      onSelected: SpeechSettings.instance.choose,
+      ready: ready,
+      onSelected: (next) => takeSpokenLanguage(context, next, downloads),
     );
-    showPanel<void>(context, panel, entry: 'language');
+    await showPanel<void>(context, panel, entry: 'language');
   }
-
-  void _chooseSpeechModel() =>
-      chooseSpeechModel(context, onLanguage: _chooseLanguage);
 
   void _showContributors() =>
       showPanel<void>(context, const ContributorsSheet(), entry: 'people');
@@ -78,7 +81,6 @@ class SettingsScreenState extends State<SettingsScreen> {
             controller: _controller,
             onLook: _chooseLook,
             onModel: _showModel,
-            onSpeechModel: _chooseSpeechModel,
             onLanguage: _chooseLanguage,
             onContributors: _showContributors,
             onLicences: _showLicences,
@@ -87,7 +89,6 @@ class SettingsScreenState extends State<SettingsScreen> {
             controller: _controller,
             onLook: _chooseLook,
             onModel: _showModel,
-            onSpeechModel: _chooseSpeechModel,
             onLanguage: _chooseLanguage,
             onContributors: _showContributors,
             onLicences: _showLicences,

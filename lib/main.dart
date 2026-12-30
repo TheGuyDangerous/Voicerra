@@ -6,6 +6,7 @@ import 'package:voicerra/services/app_licences.dart';
 import 'package:voicerra/services/first_start.dart';
 import 'package:voicerra/services/models/download_updates.dart';
 import 'package:voicerra/services/models/model_downloads.dart';
+import 'package:voicerra/services/models/old_speech_model.dart';
 import 'package:voicerra/services/notes_lock/notes_lock.dart';
 import 'package:voicerra/services/translation/translation_support.dart';
 import 'package:voicerra/theme/app_theme.dart';
@@ -21,12 +22,17 @@ Future<void> main() async {
   await LiquidGlass.load();
   await TranslationSupport.load();
   final isFirstStart = await const FirstStart().isNow();
-  ModelDownloads.instance.restore().ignore();
+  _startDownloads().ignore();
   LicenseRegistry.addLicense(appLicences);
   final look = LookController();
   await look.load();
   await NotesLock.instance.load();
   runApp(MyApp(look: look, isFirstStart: isFirstStart));
+}
+
+Future<void> _startDownloads() async {
+  await ModelDownloads.instance.restore();
+  await ModelDownloads.instance.deleteOldSpeechModel();
 }
 
 class MyApp extends StatelessWidget {

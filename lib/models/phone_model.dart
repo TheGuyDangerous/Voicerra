@@ -20,5 +20,9 @@ class PhoneModel {
     required this.files,
   });
 
+  String get installedText => use == shortUse
+      ? 'It works without internet.'
+      : 'For${use.substring(shortUse.length + 1)}. It works without internet.';
+  String get shortUse => use.split(':').first;
   int get bytes => files.fold(0, (sum, file) => sum + file.bytes);
 }

@@ -4,7 +4,7 @@ import 'package:voicerra/models/source_text.dart';
 import 'package:voicerra/screens/voice/voice_controller.dart';
 import 'package:voicerra/services/models/model_downloads.dart';
 import 'package:voicerra/utils/messages.dart';
-import 'package:voicerra/widgets/models/model_sheet.dart';
+import 'package:voicerra/widgets/models/ask_for_speech.dart';
 import 'package:voicerra/widgets/voice/recording_picker.dart';
 
 Future<bool> takeRecording(

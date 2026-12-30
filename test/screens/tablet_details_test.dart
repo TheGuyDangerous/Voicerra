@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/screens/notes/note_screen.dart';
 import 'package:voicerra/services/app_licences.dart';
+import 'package:voicerra/services/models/tiny_languages.dart';
 import 'package:voicerra/widgets/common/split/entry_route.dart';
 
 import '../helpers/app_driver.dart';
@@ -20,9 +21,12 @@ void main() {
     tester.view.viewInsets = const FakeViewPadding(bottom: 420);
     await tester.pumpAndSettle();
 
-    await tester.drag(find.text('Arabic'), const Offset(0, -5000));
+    await tester.drag(find.text('Hinglish'), const Offset(0, -9000));
     await tester.pumpAndSettle();
-    expect(tester.getRect(find.text('Vietnamese')).bottom, lessThan(414));
+    expect(
+      tester.getRect(find.text(tinyLanguages.last.name)).bottom,
+      lessThan(414),
+    );
   });
 
   testWidgets('licences open in the style of the app', (tester) async {
@@ -30,7 +34,7 @@ void main() {
     LicenseRegistry.addLicense(appLicences);
     await pumpApp(tester, size: sideways);
     await openTab(tester, 'Settings');
-    await tester.drag(find.text('Speech to text'), const Offset(0, -900));
+    await tester.drag(find.text('Models'), const Offset(0, -900));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Licences'));
     await pumpFiles(tester);

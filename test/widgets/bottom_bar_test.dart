@@ -29,7 +29,7 @@ void main() {
       await tester.tapAt(box.center);
     }
 
-    expect(selected, [0, 1, 2, 3, 4]);
+    expect(selected, [0, 1, 2, 3, 4, 5]);
     expect(tester.takeException(), isNull);
   });
 }

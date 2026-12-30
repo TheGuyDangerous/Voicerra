@@ -8,28 +8,28 @@ import 'package:voicerra/services/models/speech_model.dart';
 import 'package:voicerra/services/models/tiny_languages.dart';
 
 class SpeechSettings extends ValueNotifier<SpokenLanguage> {
-  static const String _choiceKey = 'speech_model';
+  static const String _oldKey = 'spoken_language';
+  static const String _tinyKey = 'tiny_asr_language';
   static final SpeechSettings instance = SpeechSettings();
 
-  SpeechChoice choice = SpeechChoice.nemotron;
   bool needsLanguage = false;
 
-  SpeechSettings() : super(anyLanguage);
+  SpeechSettings() : super(canUseTinyAsr ? languageOf('en-US') : anyLanguage);
 
-  String get _languageKey => _isTiny ? 'tiny_asr_language' : 'spoken_language';
-  bool get _isTiny => choice == SpeechChoice.tiny;
+  SpeechChoice get choice =>
+      canUseTinyAsr ? SpeechChoice.tiny : SpeechChoice.nemotron;
 
   List<SpokenLanguage> get languages =>
-      _isTiny ? tinyLanguages : [anyLanguage, ...spokenLanguages];
+      canUseTinyAsr ? tinyLanguages : [anyLanguage, ...spokenLanguages];
 
   String codeFor(String? wanted) {
     final language = languageOf(wanted ?? value.code);
     if (languages.contains(language)) return language.code;
-    return _isTiny ? value.code : '';
+    return canUseTinyAsr ? value.code : '';
   }
 
   PhoneModel modelFor([String? wanted]) =>
-      _isTiny ? tinyPackOf(codeFor(wanted)).model : speechModel;
+      canUseTinyAsr ? tinyPackOf(codeFor(wanted)).model : speechModel;
 
   Future<PhoneModel> loadModel([String? wanted]) async {
     await load();
@@ -38,26 +38,25 @@ class SpeechSettings extends ValueNotifier<SpokenLanguage> {
 
   Future<SpokenLanguage> load() async {
     final prefs = await SharedPreferences.getInstance();
-    final isTiny = prefs.getString(_choiceKey) == SpeechChoice.tiny.name;
-    choice = isTiny && canUseTinyAsr
-        ? SpeechChoice.tiny
-        : SpeechChoice.nemotron;
-    final saved = languageOf(prefs.getString(_languageKey) ?? '');
+    final old = prefs.getString(_oldKey);
+    final code = canUseTinyAsr ? prefs.getString(_tinyKey) ?? old : old;
+    final saved = languageOf(code ?? '');
     needsLanguage = !languages.contains(saved);
-    return value = needsLanguage ? languageOf('en-US') : saved;
+    return value = needsLanguage ? _languageOfPhone() : saved;
   }
 
   Future<void> choose(SpokenLanguage language) async {
     value = language;
     needsLanguage = false;
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_languageKey, language.code);
+    await prefs.setString(canUseTinyAsr ? _tinyKey : _oldKey, language.code);
   }
 
-  Future<void> chooseModel(SpeechChoice next) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_choiceKey, next.name);
-    await load();
-    notifyListeners();
+  SpokenLanguage _languageOfPhone() {
+    final code = PlatformDispatcher.instance.locale.languageCode;
+    return languages.firstWhere(
+      (language) => language.code.split('-').first == code,
+      orElse: () => languageOf('en-US'),
+    );
   }
 }

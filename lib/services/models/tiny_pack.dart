@@ -40,8 +40,8 @@ class TinyPack {
       use: 'Speech to text: $names',
       about: 'Tiny ASR by Telegram',
       purpose:
-          'To write what you say, this device needs a small speech model '
-          'for: $names. After that it works without internet.',
+          'This download is for: $names. You need it once, then it works '
+          'without internet. Every other language has its own download.',
       files: [
         ModelFile(
           name: tinyModelFile,

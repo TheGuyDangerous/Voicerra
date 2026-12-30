@@ -14,7 +14,7 @@ import 'package:voicerra/utils/messages.dart';
 import 'package:voicerra/utils/permissions.dart';
 import 'package:voicerra/utils/share_text.dart';
 import 'package:voicerra/widgets/common/split/open_entry.dart';
-import 'package:voicerra/widgets/models/model_sheet.dart';
+import 'package:voicerra/widgets/models/ask_for_speech.dart';
 import 'package:voicerra/widgets/notes/note_actions.dart';
 import 'package:voicerra/widgets/notes/note_view.dart';
 
