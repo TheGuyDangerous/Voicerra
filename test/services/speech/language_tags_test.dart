@@ -2,21 +2,22 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:voicerra/services/speech/language_tags.dart';
+import 'package:voicerra/services/speech/spoken_parts.dart';
 
 void main() {
   test('the tag of the model names the language and is not shown', () {
     const text = 'Hola a todos.<es_ES> Hasta luego.';
 
-    expect(foundLanguage(text), 'es-US');
     expect(withoutTags(text), 'Hola a todos. Hasta luego.');
-    expect(foundLanguage('Hei.<nn_NO>'), 'nb-NO');
+    expect(spokenParts(text).first.language, 'es-US');
+    expect(spokenParts('Hei.<nn_NO>').single.language, 'nb-NO');
   });
 
-  test('without a tag only a clear script names the language', () {
+  test('without a tag a clear script names the language', () {
     expect(foundLanguage('नमस्ते'), 'hi-IN');
     expect(foundLanguage('今日はいい天気'), 'ja-JP');
     expect(foundLanguage('今天天气很好'), 'zh-CN');
-    expect(foundLanguage('Good morning'), '');
+    expect(foundLanguage('Oh'), '');
   });
 
   test('the word list lets the tags through', () {

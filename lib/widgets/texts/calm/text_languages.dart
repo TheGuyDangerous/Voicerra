@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:voicerra/models/saved_text.dart';
 import 'package:voicerra/screens/translation/text_translation.dart';
 import 'package:voicerra/utils/spoken_name.dart';
+import 'package:voicerra/utils/spoken_names.dart';
 import 'package:voicerra/widgets/common/calm/word_action.dart';
 import 'package:voicerra/widgets/common/calm/word_switch.dart';
 
@@ -25,7 +26,7 @@ class TextLanguages extends StatelessWidget {
     final spoken = spokenName(text, reading: reading);
     final isTranslated = translation?.isShown ?? false;
 
-    return Row(
+    final row = Row(
       spacing: 12,
       children: [
         Expanded(
@@ -51,6 +52,15 @@ class TextLanguages extends StatelessWidget {
             color: theme.colorScheme.onSurfaceVariant,
             icon: const Icon(Iconsax.translate_copy),
           ),
+      ],
+    );
+
+    if (text.languages.length < 2) return row;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        row,
+        Text(spokenNames(text.languages), style: theme.textTheme.bodyMedium),
       ],
     );
   }

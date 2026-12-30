@@ -5,6 +5,7 @@ import 'package:voicerra/models/spoken_languages.dart';
 import 'package:voicerra/screens/recorder/recording_texts.dart';
 import 'package:voicerra/utils/format.dart';
 import 'package:voicerra/utils/recording_text_label.dart';
+import 'package:voicerra/utils/spoken_names.dart';
 import 'package:voicerra/widgets/common/split/chosen_row.dart';
 import 'package:voicerra/widgets/common/studio/line_card.dart';
 import 'package:voicerra/widgets/languages/language_disc.dart';
@@ -30,8 +31,8 @@ class RecordingCard extends StatelessWidget {
         texts.library.stepOf(recording) != RecordingStep.written) {
       return '$length, ${recordingTextLabel(texts, recording)}';
     }
-    if (text.language.isEmpty) return length;
-    return '$length, ${languageOf(text.language).name}';
+    if (text.languages.isEmpty) return length;
+    return '$length, ${spokenNames(text.languages)}';
   }
 
   @override

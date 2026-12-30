@@ -1,5 +1,6 @@
 import 'package:voicerra/models/speech_piece.dart';
 import 'package:voicerra/models/speech_update.dart';
+import 'package:voicerra/utils/languages_of.dart';
 
 class Transcript {
   final List<SpeechPiece> pieces = [];
@@ -16,6 +17,8 @@ class Transcript {
     final known = pieces.where((piece) => piece.language.isNotEmpty);
     return known.isEmpty ? '' : known.last.language;
   }
+
+  List<String> get languages => languagesOf(allPieces);
 
   List<SpeechPiece> get allPieces => [
     ...pieces,
